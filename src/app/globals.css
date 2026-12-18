@@ -5,22 +5,459 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+/* =========================================
+   KHAAS FRAGRANCE - LIGHT THEME ANIMATIONS
+========================================= */
+
+/* Navbar Entrance */
+@keyframes kfNavEnter {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.kf-nav-enter {
+  animation: kfNavEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Announcement */
+@keyframes kfAnnouncement {
+  from { opacity: 0; letter-spacing: 0.05em; }
+  to { opacity: 1; letter-spacing: 0.2em; }
+}
+
+.kf-announcement {
+  animation: kfAnnouncement 0.9s ease-out both;
+}
+
+@keyframes kfSparkle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(18deg) scale(1.2); }
+}
+
+.kf-sparkle {
+  animation: kfSparkle 3s ease-in-out infinite;
+}
+
+/* Logo */
+.kf-brand-logo img {
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.kf-brand-logo:hover img {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 9px rgba(184, 149, 91, 0.25));
+}
+
+/* Navigation Underline */
+.kf-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  transition: color 0.3s ease;
+}
+
+.kf-nav-link:hover {
+  color: #B8955B;
+}
+
+.kf-nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #B8955B;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kf-nav-link:hover::after,
+.kf-nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Dropdown */
+.kf-dropdown {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.98);
+  transform-origin: top left;
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+.kf-dropdown-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s ease,
+    visibility 0s;
+}
+
+.kf-dropdown-link {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    padding-left 0.25s ease;
+}
+
+.kf-dropdown-link:hover {
+  color: #A78349;
+  background-color: rgba(184, 149, 91, 0.08);
+  padding-left: 24px;
+}
+
+/* Chevron */
+.kf-chevron {
+  transition: transform 0.3s ease;
+}
+
+.kf-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* Icons */
+.kf-icon-button {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.kf-icon-button:hover {
+  transform: rotate(5deg);
+}
+
+@keyframes kfIconPop {
+  from { opacity: 0; transform: scale(0.65) rotate(-25deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.kf-icon-pop {
+  animation: kfIconPop 0.25s ease-out both;
+}
+
+/* Search Panel */
+.kf-search-panel {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 16px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  background-color: #FFFDFA;
+  border-top: 1px solid transparent;
+  transition:
+    max-height 0.4s ease,
+    padding 0.4s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.4s;
+}
+
+.kf-search-panel-open {
+  max-height: 110px;
+  padding: 20px 16px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  border-top-color: rgba(184, 149, 91, 0.2);
+  transition:
+    max-height 0.4s ease,
+    padding 0.4s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s;
+}
+
+/* Mobile Menu */
+.kf-mobile-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    max-height 0.45s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.45s;
+}
+
+.kf-mobile-panel-open {
+  max-height: 900px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    max-height 0.45s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s;
+}
+
+/* Mobile Links */
+@keyframes kfMobileItem {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.kf-mobile-panel-open .kf-mobile-item {
+  animation: kfMobileItem 0.4s ease both;
+}
+
+.kf-mobile-panel-open nav > :nth-child(1) { animation-delay: 0.04s; }
+.kf-mobile-panel-open nav > :nth-child(2) { animation-delay: 0.09s; }
+.kf-mobile-panel-open nav > :nth-child(3) { animation-delay: 0.14s; }
+.kf-mobile-panel-open nav > :nth-child(4) { animation-delay: 0.19s; }
+.kf-mobile-panel-open nav > :nth-child(5) { animation-delay: 0.24s; }
+.kf-mobile-panel-open nav > :nth-child(6) { animation-delay: 0.29s; }
+.kf-mobile-panel-open nav > :nth-child(7) { animation-delay: 0.34s; }
+
+/* Mobile Submenu */
+.kf-mobile-submenu {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px);
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.35s;
+}
+
+.kf-mobile-submenu-open {
+  max-height: 260px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    max-height 0.35s ease,
+    opacity 0.25s ease,
+    transform 0.3s ease,
+    visibility 0s;
+}
+
+/* WhatsApp */
+.kf-whatsapp {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.kf-whatsapp:hover {
+  color: #FFFFFF;
+  background-color: #B8955B;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(184, 149, 91, 0.2);
+}
+
+.kf-mobile-cta {
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.kf-mobile-cta:hover {
+  background-color: #A78349;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(184, 149, 91, 0.2);
+}
+
+/* =========================================
+   HERO ANIMATIONS
+========================================= */
+
+@keyframes kfHeroEntrance {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.kf-hero-content {
+  animation: kfHeroEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes kfHeroImageReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+    clip-path: inset(8% 8% 8% 8%);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.kf-hero-image-frame {
+  animation: kfHeroImageReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.kf-hero-image {
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kf-hero-image-frame:hover .kf-hero-image {
+  transform: scale(1.045);
+}
+
+/* Gold Heading Glow */
+@keyframes kfGoldShimmer {
+  0%, 100% {
+    text-shadow: 0 0 0 rgba(184, 149, 91, 0);
+  }
+  50% {
+    text-shadow: 0 0 22px rgba(184, 149, 91, 0.25);
+  }
+}
+
+.kf-hero-highlight {
+  animation: kfGoldShimmer 4s ease-in-out 1.4s infinite;
+}
+
+/* Primary CTA Shine */
+.kf-hero-primary {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.kf-hero-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  transform: skewX(-22deg);
+  background: rgba(255, 255, 255, 0.25);
+  transition: left 0.6s ease;
+}
+
+.kf-hero-primary:hover::before {
+  left: 150%;
+}
+
+.kf-hero-primary:hover {
+  background-color: #A78349;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(184, 149, 91, 0.2);
+}
+
+.kf-hero-secondary {
+  transition: color 0.3s ease;
+}
+
+.kf-hero-secondary:hover {
+  color: #A78349;
+}
+
+/* Floating Label */
+@keyframes kfHeroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.kf-hero-floating {
+  animation:
+    kfHeroEntrance 0.8s ease-out 0.6s both,
+    kfHeroFloat 4s ease-in-out 1.5s infinite;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .kf-hero-image-frame {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .kf-nav-enter,
+  .kf-announcement,
+  .kf-sparkle,
+  .kf-mobile-panel-open .kf-mobile-item,
+  .kf-icon-pop,
+  .kf-hero-content,
+  .kf-hero-image-frame,
+  .kf-hero-floating,
+  .kf-hero-highlight {
+    animation: none !important;
+  }
+
+  .kf-dropdown,
+  .kf-search-panel,
+  .kf-mobile-panel,
+  .kf-mobile-submenu,
+  .kf-brand-logo img,
+  .kf-nav-link,
+  .kf-chevron,
+  .kf-whatsapp,
+  .kf-mobile-cta,
+  .kf-hero-image,
+  .kf-hero-primary,
+  .kf-hero-secondary {
+    transition: none !important;
+  }
+}
+
+@keyframes kfHeroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kf-hero-content {
+  animation: kfHeroEntrance 0.9s ease-out both;
+}
+
+.kf-hero-visual {
+  animation: kfHeroEntrance 1.1s ease-out 0.2s both;
+}
+
+.kf-hero-image {
+  transition: transform 1.2s ease;
+}
+
+.kf-hero-visual:hover .kf-hero-image {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kf-hero-content,
+  .kf-hero-visual {
+    animation: none;
+  }
+
+  .kf-hero-image {
+    transition: none;
+  }
 }
