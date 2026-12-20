@@ -1,9 +1,10 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   Search,
   Menu,
@@ -13,15 +14,28 @@ import {
   Sparkles,
   LogIn,
   UserPlus,
+  UserCircle,
+  LayoutDashboard,
+  LogOut,
 } from "lucide-react";
 
 const NavBar = () => {
+  const router = useRouter();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopShopOpen, setDesktopShopOpen] = useState(false);
   const [mobileShopOpen, setMobileShopOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  // Replace with your actual WhatsApp number.
+  // Authentication states
+  const [admin, setAdmin] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  // Profile dropdown
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  // WhatsApp
   const whatsappNumber = "923XXXXXXXXX";
 
   const whatsappMessage = encodeURIComponent(
@@ -30,6 +44,7 @@ const NavBar = () => {
 
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
+  // Navigation links
   const shopLinks = [
     { name: "All Perfumes", href: "/shop" },
     { name: "Best Sellers", href: "/shop/best-sellers" },
@@ -46,6 +61,75 @@ const NavBar = () => {
     { name: "Contact", href: "/contact" },
   ];
 
+  // ======================================
+  // CHECK ADMIN AUTHENTICATION
+  // ======================================
+
+  useEffect(() => {
+    const checkAuthentication = async () => {
+      try {
+        const response = await fetch("/api/auth/me", {
+          method: "GET",
+          credentials: "include",
+          cache: "no-store",
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success && data.admin) {
+          setAdmin(data.admin);
+        } else {
+          setAdmin(null);
+        }
+      } catch (error) {
+        console.error("Navbar Authentication Error:", error);
+        setAdmin(null);
+      } finally {
+        setAuthLoading(false);
+      }
+    };
+
+    checkAuthentication();
+  }, []);
+
+  // ======================================
+  // LOGOUT ADMIN
+  // ======================================
+
+  const handleLogout = async () => {
+    try {
+      setLoggingOut(true);
+
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Logout failed");
+      }
+
+      setAdmin(null);
+      setProfileOpen(false);
+      setMobileMenuOpen(false);
+
+      router.replace("/login");
+      router.refresh();
+
+    } catch (error) {
+      console.error("Navbar Logout Error:", error);
+      alert(error.message || "Unable to logout. Please try again.");
+    } finally {
+      setLoggingOut(false);
+    }
+  };
+
+  // ======================================
+  // CLOSE MOBILE MENU
+  // ======================================
+
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
     setMobileShopOpen(false);
@@ -55,6 +139,7 @@ const NavBar = () => {
     <header className="kf-nav-enter sticky top-0 z-50 w-full bg-[#F8F5EF] text-[#29251F] shadow-[0_4px_25px_rgba(50,40,25,0.07)]">
 
       {/* Announcement Bar */}
+
       <div className="kf-announcement hidden h-8 items-center justify-center bg-[#B8955B] px-4 text-center text-[10px] font-medium tracking-[0.2em] text-white sm:flex">
         <Sparkles size={12} className="kf-sparkle mr-2" />
         DISCOVER YOUR SIGNATURE FRAGRANCE
@@ -62,9 +147,11 @@ const NavBar = () => {
       </div>
 
       {/* Main Navbar */}
-      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
+
+      <div className="relative mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
 
         {/* Mobile Menu Button */}
+
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -80,6 +167,7 @@ const NavBar = () => {
         </button>
 
         {/* Brand Logo */}
+
         <Link
           href="/"
           className="kf-brand-logo flex items-center"
@@ -96,6 +184,7 @@ const NavBar = () => {
         </Link>
 
         {/* Desktop Navigation */}
+
         <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
 
           <Link href="/" className="kf-nav-link text-[#B8955B]">
@@ -103,6 +192,7 @@ const NavBar = () => {
           </Link>
 
           {/* Shop Dropdown */}
+
           <div
             className="relative"
             onMouseEnter={() => setDesktopShopOpen(true)}
@@ -148,6 +238,7 @@ const NavBar = () => {
           </div>
 
           {/* Other Navigation Links */}
+
           {navLinks.slice(1).map((item) => (
             <Link
               key={item.name}
@@ -160,27 +251,101 @@ const NavBar = () => {
         </nav>
 
         {/* Right Side Actions */}
+
         <div className="flex items-center gap-2 sm:gap-4">
 
-          {/* Login */}
-          <Link
-            href="/login"
-            className="hidden items-center gap-1.5 text-[10px] font-semibold tracking-[0.1em] text-[#94723D] transition hover:text-[#29251F] sm:flex"
-          >
-            <LogIn size={16} />
-            LOGIN
-          </Link>
+          {/* Login and Register - Only when logged out */}
 
-          {/* Register */}
-          <Link
-            href="/register"
-            className="hidden items-center gap-1.5 rounded-full bg-[#B8955B] px-3 py-2 text-[10px] font-semibold tracking-[0.1em] text-white transition hover:bg-[#94723D] sm:flex"
-          >
-            <UserPlus size={15} />
-            REGISTER
-          </Link>
+          {!authLoading && !admin && (
+            <>
+              <Link
+                href="/login"
+                className="hidden items-center gap-1.5 text-[10px] font-semibold tracking-[0.1em] text-[#94723D] transition hover:text-[#29251F] sm:flex"
+              >
+                <LogIn size={16} />
+                LOGIN
+              </Link>
+
+              <Link
+                href="/register"
+                className="hidden items-center gap-1.5 rounded-full bg-[#B8955B] px-3 py-2 text-[10px] font-semibold tracking-[0.1em] text-white transition hover:bg-[#94723D] sm:flex"
+              >
+                <UserPlus size={15} />
+                REGISTER
+              </Link>
+            </>
+          )}
+
+          {/* Profile Icon - Only when logged in */}
+
+          {!authLoading && admin && (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setProfileOpen(!profileOpen)}
+                className="flex items-center gap-2 rounded-full border border-[#B8955B]/40 p-2 text-[#94723D] transition hover:bg-[#B8955B]/10"
+                aria-label="Open profile menu"
+                aria-expanded={profileOpen}
+              >
+                <UserCircle size={23} />
+
+                <span className="hidden text-xs font-semibold sm:inline">
+                  {admin.name}
+                </span>
+
+                <ChevronDown
+                  size={14}
+                  className={`kf-chevron ${
+                    profileOpen ? "kf-chevron-open" : ""
+                  }`}
+                />
+              </button>
+
+              {/* Profile Dropdown */}
+
+              {profileOpen && (
+                <div className="absolute right-0 top-full mt-3 w-56 overflow-hidden rounded-xl border border-[#B8955B]/25 bg-[#FFFDFA] shadow-[0_12px_35px_rgba(50,40,25,0.15)]">
+
+                  <div className="border-b border-[#B8955B]/15 px-4 py-4">
+                    <p className="text-sm font-semibold text-[#29251F]">
+                      {admin.name}
+                    </p>
+
+                    <p className="mt-1 truncate text-xs text-[#8B8175]">
+                      {admin.email}
+                    </p>
+
+                    <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-[#B8955B]">
+                      Administrator
+                    </p>
+                  </div>
+
+                  <Link
+                    href="/admin/dashboard"
+                    onClick={() => setProfileOpen(false)}
+                    className="flex items-center gap-3 px-4 py-3 text-sm text-[#51483C] transition hover:bg-[#B8955B]/10"
+                  >
+                    <LayoutDashboard size={17} />
+                    Dashboard
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    disabled={loggingOut}
+                    className="flex w-full items-center gap-3 border-t border-[#B8955B]/15 px-4 py-3 text-sm text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+                  >
+                    <LogOut size={17} />
+                    {loggingOut ? "Logging out..." : "Logout"}
+                  </button>
+
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Search */}
+
           <button
             type="button"
             onClick={() => setSearchOpen(!searchOpen)}
@@ -196,6 +361,7 @@ const NavBar = () => {
           </button>
 
           {/* WhatsApp */}
+
           <a
             href={whatsappLink}
             target="_blank"
@@ -210,6 +376,7 @@ const NavBar = () => {
       </div>
 
       {/* Search Panel */}
+
       <div
         className={`kf-search-panel ${
           searchOpen ? "kf-search-panel-open" : ""
@@ -242,6 +409,7 @@ const NavBar = () => {
       </div>
 
       {/* Mobile Navigation */}
+
       <div
         className={`kf-mobile-panel lg:hidden ${
           mobileMenuOpen ? "kf-mobile-panel-open" : ""
@@ -260,6 +428,7 @@ const NavBar = () => {
           </Link>
 
           {/* Mobile Shop */}
+
           <div className="kf-mobile-item border-b border-[#B8955B]/15">
             <button
               type="button"
@@ -268,6 +437,7 @@ const NavBar = () => {
               aria-expanded={mobileShopOpen}
             >
               SHOP
+
               <ChevronDown
                 size={16}
                 className={`kf-chevron ${
@@ -299,6 +469,7 @@ const NavBar = () => {
           </div>
 
           {/* Other Links */}
+
           {navLinks.slice(1).map((item) => (
             <Link
               key={item.name}
@@ -311,29 +482,76 @@ const NavBar = () => {
             </Link>
           ))}
 
-          {/* Mobile Login */}
-          <Link
-            href="/login"
-            onClick={closeMobileMenu}
-            tabIndex={mobileMenuOpen ? 0 : -1}
-            className="mt-5 flex items-center justify-center gap-2 rounded-full border border-[#B8955B] py-3 text-xs font-semibold tracking-widest text-[#94723D] transition hover:bg-[#B8955B]/10"
-          >
-            <LogIn size={16} />
-            LOGIN
-          </Link>
+          {/* Mobile Authentication */}
 
-          {/* Mobile Register */}
-          <Link
-            href="/register"
-            onClick={closeMobileMenu}
-            tabIndex={mobileMenuOpen ? 0 : -1}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#B8955B] py-3 text-xs font-semibold tracking-widest text-white transition hover:bg-[#94723D]"
-          >
-            <UserPlus size={16} />
-            REGISTER
-          </Link>
+          {!authLoading && !admin && (
+            <>
+              <Link
+                href="/login"
+                onClick={closeMobileMenu}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                className="mt-5 flex items-center justify-center gap-2 rounded-full border border-[#B8955B] py-3 text-xs font-semibold tracking-widest text-[#94723D] transition hover:bg-[#B8955B]/10"
+              >
+                <LogIn size={16} />
+                LOGIN
+              </Link>
+
+              <Link
+                href="/register"
+                onClick={closeMobileMenu}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#B8955B] py-3 text-xs font-semibold tracking-widest text-white transition hover:bg-[#94723D]"
+              >
+                <UserPlus size={16} />
+                REGISTER
+              </Link>
+            </>
+          )}
+
+          {/* Mobile Logged-in Profile */}
+
+          {!authLoading && admin && (
+            <div className="mt-5 rounded-xl border border-[#B8955B]/25 bg-[#F8F5EF] p-4">
+
+              <div className="mb-4 flex items-center gap-3">
+                <UserCircle size={28} className="text-[#B8955B]" />
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[#29251F]">
+                    {admin.name}
+                  </p>
+
+                  <p className="truncate text-xs text-[#8B8175]">
+                    {admin.email}
+                  </p>
+                </div>
+              </div>
+
+              <Link
+                href="/admin/dashboard"
+                onClick={closeMobileMenu}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                className="flex items-center gap-3 border-t border-[#B8955B]/15 py-3 text-sm text-[#51483C]"
+              >
+                <LayoutDashboard size={17} />
+                Dashboard
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="flex w-full items-center gap-3 border-t border-[#B8955B]/15 py-3 text-sm text-red-600 disabled:opacity-50"
+              >
+                <LogOut size={17} />
+                {loggingOut ? "Logging out..." : "Logout"}
+              </button>
+
+            </div>
+          )}
 
           {/* Mobile WhatsApp */}
+
           <a
             href={whatsappLink}
             target="_blank"

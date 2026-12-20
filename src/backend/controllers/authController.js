@@ -58,9 +58,26 @@ export const registerAdmin = async ({
 }) => {
   await connectDB();
 
-  if (!name || !email || !password || !setupKey) {
+  // ------------------------------------
+  // Validate required fields
+  // ------------------------------------
+
+  if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof password !== "string" ||
+    typeof setupKey !== "string" ||
+    !name.trim() ||
+    !email.trim() ||
+    !password ||
+    !setupKey.trim()
+  ) {
     throw authError("All fields are required", 400);
   }
+
+  // ------------------------------------
+  // Verify admin setup key
+  // ------------------------------------
 
   const adminSetupKey = process.env.ADMIN_SETUP_KEY;
 
@@ -68,33 +85,86 @@ export const registerAdmin = async ({
     throw new Error("ADMIN_SETUP_KEY is not configured");
   }
 
-  if (setupKey !== adminSetupKey) {
+  const normalizedSetupKey = setupKey.trim();
+  const normalizedAdminSetupKey = adminSetupKey.trim();
+
+  // Safe debugging: never print actual secrets
+  console.log("ADMIN SETUP KEY DEBUG:", {
+    receivedKey: Boolean(setupKey),
+    envKeyLoaded: Boolean(adminSetupKey),
+    receivedLength: normalizedSetupKey.length,
+    envLength: normalizedAdminSetupKey.length,
+    keysMatch: normalizedSetupKey === normalizedAdminSetupKey,
+  });
+
+  if (normalizedSetupKey !== normalizedAdminSetupKey) {
     throw authError("Invalid admin setup key", 403);
   }
+
+  // ------------------------------------
+  // Normalize name and email
+  // ------------------------------------
 
   const normalizedName = name.trim();
   const normalizedEmail = email.trim().toLowerCase();
 
-  if (normalizedName.length < 2 || normalizedName.length > 50) {
-    throw authError("Name must be between 2 and 50 characters", 400);
+  // ------------------------------------
+  // Validate name
+  // ------------------------------------
+
+  if (
+    normalizedName.length < 2 ||
+    normalizedName.length > 50
+  ) {
+    throw authError(
+      "Name must be between 2 and 50 characters",
+      400
+    );
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+  // ------------------------------------
+  // Validate email
+  // ------------------------------------
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(normalizedEmail)) {
     throw authError("Invalid email address", 400);
   }
 
+  // ------------------------------------
+  // Validate password
+  // ------------------------------------
+
   if (password.length < 8) {
-    throw authError("Password must be at least 8 characters", 400);
+    throw authError(
+      "Password must be at least 8 characters",
+      400
+    );
   }
 
-  // Only one admin account is allowed
+  // ------------------------------------
+  // Check existing admin
+  // ------------------------------------
+
   const existingAdmin = await Admin.findOne();
 
   if (existingAdmin) {
-    throw authError("Admin account already exists", 409);
+    throw authError(
+      "Admin account already exists",
+      409
+    );
   }
 
+  // ------------------------------------
+  // Hash password
+  // ------------------------------------
+
   const hashedPassword = await bcrypt.hash(password, 12);
+
+  // ------------------------------------
+  // Create admin
+  // ------------------------------------
 
   try {
     const admin = await Admin.create({
@@ -104,9 +174,13 @@ export const registerAdmin = async ({
     });
 
     return formatAdmin(admin);
+
   } catch (error) {
     if (error.code === 11000) {
-      throw authError("Admin email already exists", 409);
+      throw authError(
+        "Admin email already exists",
+        409
+      );
     }
 
     throw error;
@@ -120,33 +194,55 @@ export const registerAdmin = async ({
 export const loginAdmin = async ({ email, password }) => {
   await connectDB();
 
-  if (!email || !password) {
-    throw authError("Email and password are required", 400);
+  // Validate input
+  if (
+    typeof email !== "string" ||
+    typeof password !== "string" ||
+    !email.trim() ||
+    !password
+  ) {
+    throw authError(
+      "Email and password are required",
+      400
+    );
   }
 
   const normalizedEmail = email.trim().toLowerCase();
 
+  // Find admin and include password
   const admin = await Admin.findOne({
     email: normalizedEmail,
   }).select("+password");
 
   if (!admin) {
-    throw authError("Invalid email or password", 401);
+    throw authError(
+      "Invalid email or password",
+      401
+    );
   }
 
+  // Check account status
   if (!admin.isActive) {
-    throw authError("Admin account is inactive", 403);
+    throw authError(
+      "Admin account is inactive",
+      403
+    );
   }
 
+  // Compare password
   const isPasswordValid = await bcrypt.compare(
     password,
     admin.password
   );
 
   if (!isPasswordValid) {
-    throw authError("Invalid email or password", 401);
+    throw authError(
+      "Invalid email or password",
+      401
+    );
   }
 
+  // Generate JWT
   const token = generateToken(admin._id);
 
   return {
@@ -160,8 +256,8 @@ export const loginAdmin = async ({ email, password }) => {
 // ======================================
 
 export const logoutAdmin = async () => {
-  // Actual HTTP-only cookie clearing is performed
-  // by the Next.js logout Route Handler.
+  // Actual HTTP-only cookie clearing
+  // is handled by the Next.js logout route.
 
   return {
     success: true,
@@ -177,17 +273,26 @@ export const getCurrentAdmin = async (adminId) => {
   await connectDB();
 
   if (!adminId) {
-    throw authError("Admin ID is required", 400);
+    throw authError(
+      "Admin ID is required",
+      400
+    );
   }
 
   const admin = await Admin.findById(adminId);
 
   if (!admin) {
-    throw authError("Admin account not found", 404);
+    throw authError(
+      "Admin account not found",
+      404
+    );
   }
 
   if (!admin.isActive) {
-    throw authError("Admin account is inactive", 403);
+    throw authError(
+      "Admin account is inactive",
+      403
+    );
   }
 
   return formatAdmin(admin);
@@ -201,91 +306,56 @@ export const verifyAdmin = async (token) => {
   await connectDB();
 
   if (!token) {
-    throw authError("Authentication token is required", 401);
+    throw authError(
+      "Authentication token is required",
+      401
+    );
   }
 
   let decoded;
 
   try {
-    decoded = jwt.verify(token, getJWTSecret());
+    decoded = jwt.verify(
+      token,
+      getJWTSecret()
+    );
+
   } catch (error) {
     if (
       error.name === "TokenExpiredError" ||
       error.name === "JsonWebTokenError"
     ) {
-      throw authError("Invalid or expired token", 401);
+      throw authError(
+        "Invalid or expired token",
+        401
+      );
     }
 
     throw error;
   }
 
   if (!decoded.id) {
-    throw authError("Invalid authentication token", 401);
+    throw authError(
+      "Invalid authentication token",
+      401
+    );
   }
 
   const admin = await Admin.findById(decoded.id);
 
   if (!admin) {
-    throw authError("Admin account not found", 401);
+    throw authError(
+      "Admin account not found",
+      401
+    );
   }
 
   if (!admin.isActive) {
-    throw authError("Admin account is inactive", 403);
+    throw authError(
+      "Admin account is inactive",
+      403
+    );
   }
 
   return formatAdmin(admin);
-};
-
-// ======================================
-// 6. CHANGE ADMIN PASSWORD
-// ======================================
-
-export const changePassword = async ({
-  adminId,
-  currentPassword,
-  newPassword,
-}) => {
-  await connectDB();
-
-  if (!adminId || !currentPassword || !newPassword) {
-    throw authError("All password fields are required", 400);
-  }
-
-  if (newPassword.length < 8) {
-    throw authError(
-      "New password must be at least 8 characters",
-      400
-    );
-  }
-
-  if (currentPassword === newPassword) {
-    throw authError(
-      "New password must be different from current password",
-      400
-    );
-  }
-
-  const admin = await Admin.findById(adminId).select("+password");
-
-  if (!admin) {
-    throw authError("Admin account not found", 404);
-  }
-
-  const isPasswordValid = await bcrypt.compare(
-    currentPassword,
-    admin.password
-  );
-
-  if (!isPasswordValid) {
-    throw authError("Current password is incorrect", 401);
-  }
-
-  admin.password = await bcrypt.hash(newPassword, 12);
-
-  await admin.save();
-
-  return {
-    success: true,
-    message: "Password changed successfully",
-  };
 };
