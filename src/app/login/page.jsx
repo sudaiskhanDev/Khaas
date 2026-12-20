@@ -12,7 +12,6 @@ import {
   ArrowRight,
   ShieldCheck,
   Loader2,
-  Sparkles,
 } from "lucide-react";
 
 const LoginPage = () => {
@@ -40,6 +39,7 @@ const LoginPage = () => {
     }));
 
     setError("");
+    setSuccess("");
   };
 
   // Handle login
@@ -107,95 +107,108 @@ const LoginPage = () => {
   };
 
   return (
-    <main className="min-h-screen bg-[#f8f5ef] flex items-center justify-center px-4 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-4 py-10 sm:px-6 lg:px-8">
 
-      <div className="w-full max-w-6xl grid lg:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#e8dfd0]">
+      {/* Login Container */}
+
+      <div className="grid w-full max-w-5xl overflow-hidden border border-neutral-200 bg-white lg:grid-cols-2">
 
         {/* LEFT SIDE - BRAND SECTION */}
 
-        <div className="hidden lg:flex relative flex-col justify-between bg-[#211810] text-[#f8f1e5] p-12 overflow-hidden">
+        <section className="hidden flex-col justify-between border-r border-neutral-200 bg-neutral-50 p-10 lg:flex xl:p-14">
 
-          <div className="absolute inset-0 opacity-20">
-            <div className="absolute w-80 h-80 rounded-full border border-[#c8a46a] -top-20 -left-20" />
-            <div className="absolute w-96 h-96 rounded-full border border-[#c8a46a] -bottom-32 -right-20" />
-            <div className="absolute w-64 h-64 rounded-full border border-[#c8a46a] top-1/3 left-1/3" />
-          </div>
+          {/* Brand */}
 
-          <div className="relative z-10">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-full border border-[#c8a46a] flex items-center justify-center">
-                <Sparkles className="w-6 h-6 text-[#c8a46a]" />
-              </div>
+          <Link
+            href="/"
+            aria-label="Khaas Fragrance Home"
+            className="inline-flex w-fit flex-col"
+          >
+            <span className="font-serif text-3xl font-medium tracking-[0.18em] text-neutral-950">
+              KHAAS
+            </span>
 
-              <div>
-                <h1 className="text-2xl font-serif tracking-[0.25em]">
-                  KHAAS
-                </h1>
-                <p className="text-[9px] tracking-[0.4em] text-[#c8a46a]">
-                  FRAGRANCE
-                </p>
-              </div>
-            </div>
-          </div>
+            <span className="mt-1 text-[9px] font-medium tracking-[0.42em] text-neutral-500">
+              FRAGRANCE
+            </span>
+          </Link>
 
-          <div className="relative z-10 max-w-md">
-            <p className="text-xs tracking-[0.4em] text-[#c8a46a] uppercase mb-5">
-              Welcome Back
+          {/* Brand Message */}
+
+          <div className="my-14 max-w-md">
+
+            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
+              Administration Portal
             </p>
 
-            <h2 className="text-5xl font-serif leading-tight mb-6">
+            <h1 className="font-serif text-4xl font-normal leading-[1.2] tracking-tight text-neutral-950 xl:text-5xl">
               Manage Your
-              <span className="block italic text-[#c8a46a]">
-                Fragrance Empire.
+
+              <span className="mt-2 block italic text-neutral-500">
+                Fragrance Business.
               </span>
-            </h2>
+            </h1>
 
-            <p className="text-[#c7bcae] leading-8 text-sm">
-              Access your exclusive administration panel and manage
-              your products, orders, customers, and business operations
-              with confidence.
+            <p className="mt-7 max-w-sm text-sm font-light leading-8 text-neutral-500">
+              Access your administration panel to manage your
+              products, orders, customers and business operations
+              in one place.
             </p>
-          </div>
 
-          <div className="relative z-10 flex items-center gap-3 text-xs text-[#b9aa96]">
-            <ShieldCheck className="w-5 h-5 text-[#c8a46a]" />
-            <span>Secure Administrator Access</span>
-          </div>
+            {/* Brand Detail */}
 
-        </div>
-
-        {/* RIGHT SIDE - LOGIN FORM */}
-
-        <div className="p-7 sm:p-12 lg:p-16 flex flex-col justify-center">
-
-          {/* Mobile Brand */}
-
-          <div className="lg:hidden flex justify-center mb-10">
-            <div className="text-center">
-              <div className="w-14 h-14 mx-auto rounded-full bg-[#211810] flex items-center justify-center mb-3">
-                <Sparkles className="w-7 h-7 text-[#c8a46a]" />
-              </div>
-
-              <h1 className="text-2xl font-serif tracking-[0.25em] text-[#211810]">
-                KHAAS
-              </h1>
-
-              <p className="text-[9px] tracking-[0.4em] text-[#a88752]">
-                FRAGRANCE
+            <div className="mt-10 border-t border-neutral-200 pt-6">
+              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+                Simplicity. Quality. Elegance.
               </p>
             </div>
           </div>
 
+          {/* Security Footer */}
+
+          <div className="flex items-center gap-3 text-neutral-500">
+            <ShieldCheck size={18} strokeWidth={1.5} />
+
+            <span className="text-xs tracking-wide">
+              Secure Administrator Access
+            </span>
+          </div>
+        </section>
+
+        {/* RIGHT SIDE - LOGIN FORM */}
+
+        <section className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-12 xl:px-16">
+
+          {/* Mobile Brand */}
+
+          <div className="mb-12 text-center lg:hidden">
+            <Link
+              href="/"
+              aria-label="Khaas Fragrance Home"
+              className="inline-flex flex-col"
+            >
+              <span className="font-serif text-3xl font-medium tracking-[0.18em] text-neutral-950">
+                KHAAS
+              </span>
+
+              <span className="mt-1 text-[9px] font-medium tracking-[0.42em] text-neutral-500">
+                FRAGRANCE
+              </span>
+            </Link>
+          </div>
+
+          {/* Form Heading */}
+
           <div className="mb-9">
-            <p className="text-xs font-semibold tracking-[0.3em] text-[#a88752] uppercase mb-3">
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
               Admin Portal
             </p>
 
-            <h2 className="text-4xl font-serif text-[#211810] mb-3">
+            <h2 className="font-serif text-4xl font-normal tracking-tight text-neutral-950 sm:text-5xl">
               Sign In
             </h2>
 
-            <p className="text-sm text-[#82776b]">
+            <p className="mt-4 text-sm leading-6 text-neutral-500">
               Enter your administrator credentials to continue.
             </p>
           </div>
@@ -203,7 +216,11 @@ const LoginPage = () => {
           {/* Error Message */}
 
           {error && (
-            <div className="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+            <div
+              role="alert"
+              aria-live="polite"
+              className="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            >
               {error}
             </div>
           )}
@@ -211,7 +228,11 @@ const LoginPage = () => {
           {/* Success Message */}
 
           {success && (
-            <div className="mb-5 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm">
+            <div
+              role="status"
+              aria-live="polite"
+              className="mb-6 border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700"
+            >
               {success}
             </div>
           )}
@@ -225,13 +246,18 @@ const LoginPage = () => {
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-[#493a2d] mb-2"
+                className="mb-2 block text-xs font-medium tracking-wide text-neutral-800"
               >
                 Email Address
               </label>
 
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#a88752]" />
+
+                <Mail
+                  size={18}
+                  strokeWidth={1.6}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400"
+                />
 
                 <input
                   id="email"
@@ -242,8 +268,10 @@ const LoginPage = () => {
                   value={formData.email}
                   onChange={handleChange}
                   disabled={loading}
-                  className="w-full h-14 pl-12 pr-4 rounded-xl border border-[#e2d8c9] bg-[#fcfaf7] text-[#211810] outline-none focus:border-[#a88752] focus:ring-2 focus:ring-[#a88752]/20 transition"
+                  required
+                  className="h-13 w-full border border-neutral-200 bg-white pl-12 pr-4 text-sm text-neutral-950 outline-none transition-all duration-200 placeholder:text-neutral-400 hover:border-neutral-300 focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950 disabled:cursor-not-allowed disabled:bg-neutral-50"
                 />
+
               </div>
             </div>
 
@@ -252,13 +280,18 @@ const LoginPage = () => {
             <div>
               <label
                 htmlFor="password"
-                className="block text-sm font-medium text-[#493a2d] mb-2"
+                className="mb-2 block text-xs font-medium tracking-wide text-neutral-800"
               >
                 Password
               </label>
 
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#a88752]" />
+
+                <Lock
+                  size={18}
+                  strokeWidth={1.6}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400"
+                />
 
                 <input
                   id="password"
@@ -269,23 +302,26 @@ const LoginPage = () => {
                   value={formData.password}
                   onChange={handleChange}
                   disabled={loading}
-                  className="w-full h-14 pl-12 pr-12 rounded-xl border border-[#e2d8c9] bg-[#fcfaf7] text-[#211810] outline-none focus:border-[#a88752] focus:ring-2 focus:ring-[#a88752]/20 transition"
+                  required
+                  className="h-13 w-full border border-neutral-200 bg-white pl-12 pr-12 text-sm text-neutral-950 outline-none transition-all duration-200 placeholder:text-neutral-400 hover:border-neutral-300 focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950 disabled:cursor-not-allowed disabled:bg-neutral-50"
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-[#a88752] hover:text-[#211810]"
+                  disabled={loading}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 transition-colors duration-200 hover:text-neutral-950 disabled:cursor-not-allowed"
                   aria-label={
                     showPassword ? "Hide password" : "Show password"
                   }
                 >
                   {showPassword ? (
-                    <EyeOff className="w-5 h-5" />
+                    <EyeOff size={19} strokeWidth={1.6} />
                   ) : (
-                    <Eye className="w-5 h-5" />
+                    <Eye size={19} strokeWidth={1.6} />
                   )}
                 </button>
+
               </div>
             </div>
 
@@ -294,17 +330,22 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-14 flex items-center justify-center gap-3 rounded-xl bg-[#211810] text-white font-medium tracking-wide hover:bg-[#3a2a1d] transition disabled:opacity-60 disabled:cursor-not-allowed"
+              className="group flex h-13 w-full items-center justify-center gap-3 border border-neutral-950 bg-neutral-950 px-6 text-xs font-medium tracking-[0.12em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-neutral-700 hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
             >
               {loading ? (
                 <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  Signing In...
+                  <Loader2 size={18} className="animate-spin" />
+                  SIGNING IN...
                 </>
               ) : (
                 <>
-                  Sign In to Dashboard
-                  <ArrowRight className="w-5 h-5" />
+                  SIGN IN TO DASHBOARD
+
+                  <ArrowRight
+                    size={17}
+                    strokeWidth={1.7}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
                 </>
               )}
             </button>
@@ -313,26 +354,30 @@ const LoginPage = () => {
 
           {/* Register Link */}
 
-          <div className="mt-9 pt-7 border-t border-[#eee6da] text-center">
-            <p className="text-sm text-[#82776b]">
+          <div className="mt-9 border-t border-neutral-200 pt-7 text-center">
+            <p className="text-sm text-neutral-500">
               Don't have an admin account?{" "}
+
               <Link
                 href="/register"
-                className="font-semibold text-[#a88752] hover:text-[#211810] transition"
+                className="font-semibold text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors duration-200 hover:decoration-neutral-950"
               >
                 Register
               </Link>
             </p>
           </div>
 
-          {/* Footer */}
+          {/* Security Footer */}
 
-          <div className="mt-8 flex items-center justify-center gap-2 text-xs text-[#a69a8b]">
-            <ShieldCheck className="w-4 h-4" />
-            Protected Administrator Authentication
+          <div className="mt-8 flex items-center justify-center gap-2 text-neutral-400">
+            <ShieldCheck size={15} strokeWidth={1.6} />
+
+            <span className="text-[10px] tracking-wide">
+              Protected Administrator Authentication
+            </span>
           </div>
 
-        </div>
+        </section>
       </div>
     </main>
   );

@@ -1,120 +1,97 @@
 
-import Image from "next/image";
 import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="w-full overflow-hidden bg-[#F8F5EF]">
-      <div className="relative h-[620px] min-h-[620px] w-full sm:h-[720px] lg:h-[820px]">
+    <section className="relative flex min-h-[640px] w-full items-center overflow-hidden border-b border-neutral-100 bg-white text-neutral-950 sm:min-h-[700px] lg:min-h-[760px]">
 
-        {/* Your Actual Public Folder Image */}
-        <Image
-          src="/Khaas%20Fragrances%20Luxury%20Logo.png"
-          alt="Khaas Fragrance Luxury"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+      <div className="mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 sm:py-28 lg:px-20 lg:py-32">
 
-        {/* Cinematic Overlays */}
-        <div className="absolute inset-0 bg-black/25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#17120D]/80 via-[#17120D]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10" />
+        <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
 
-        {/* Elegant Frame */}
-        <div className="pointer-events-none absolute inset-4 z-10 border border-white/25 sm:inset-7 lg:inset-9" />
+          {/* Eyebrow */}
 
-        {/* Hero Content */}
-        <div className="relative z-20 mx-auto flex h-full max-w-[1440px] items-center px-8 sm:px-14 lg:px-24">
-          <div className="max-w-3xl text-white">
+          <div className="mb-8 flex items-center gap-4 sm:mb-10">
+            <span className="h-px w-8 bg-neutral-300 sm:w-12" />
 
-            {/* Brand Intro */}
-            <div className="mb-7 flex items-center gap-4">
-              <span className="h-px w-12 bg-[#C6A15B]" />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.42em] text-[#E1C58F] sm:text-xs">
-                The Essence of Luxury
-              </p>
-            </div>
-
-            {/* Main Heading */}
-            <h1 className="font-serif text-5xl font-medium uppercase leading-[1.05] tracking-[0.10em] drop-shadow-lg sm:text-7xl lg:text-[100px]">
-              Khaas
-              <span className="mt-3 block font-normal italic tracking-[0.04em] text-[#D6B475]">
-                Fragrance
-              </span>
-            </h1>
-
-            {/* Gold Divider */}
-            <div className="my-8 flex items-center gap-3">
-              <span className="h-[2px] w-16 bg-[#C6A15B]" />
-              <span className="h-1.5 w-1.5 rotate-45 border border-[#C6A15B]" />
-              <span className="h-px w-10 bg-white/50" />
-            </div>
-
-            {/* Tagline */}
-            <h2 className="max-w-2xl font-serif text-2xl leading-snug tracking-wide sm:text-3xl lg:text-[38px]">
-              A Fragrance That Makes You
-              <span className="block italic text-[#D6B475]">
-                Unforgettable.
-              </span>
-            </h2>
-
-            {/* Description */}
-            <p className="mt-6 max-w-lg text-sm font-light leading-8 tracking-wide text-white/85 sm:text-base">
-              Discover the art of exceptional perfumery.
-              Explore captivating scents that express your
-              personality, elevate your presence and leave
-              a lasting impression.
+            <p className="text-[9px] font-medium uppercase tracking-[0.3em] text-neutral-500 sm:text-[11px] sm:tracking-[0.4em]">
+              The Essence of Luxury
             </p>
 
-            {/* Action Buttons */}
-            <div className="mt-9 flex flex-wrap items-center gap-5">
-              <Link
-                href="/shop"
-                className="group inline-flex items-center gap-4 border border-[#C6A15B] bg-[#987137] px-8 py-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-white transition-all duration-300 hover:bg-[#795925] sm:text-xs"
-              >
-                Explore Collection
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  →
-                </span>
-              </Link>
+            <span className="h-px w-8 bg-neutral-300 sm:w-12" />
+          </div>
 
-              <Link
-                href="/about"
-                className="border-b border-white/60 py-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-white transition-colors duration-300 hover:border-[#D6B475] hover:text-[#D6B475] sm:text-xs"
-              >
-                Discover Our Story
-              </Link>
-            </div>
+          {/* Brand Heading */}
 
-            {/* Bottom Brand Detail */}
-            <div className="mt-12 flex items-center gap-4">
-              <span className="h-9 w-px bg-[#C6A15B]" />
-              <div>
-                <p className="text-[9px] uppercase tracking-[0.3em] text-white/60">
-                  Created for those who stand apart
-                </p>
-                <p className="mt-1 text-xs font-medium tracking-[0.2em] text-[#D6B475]">
-                  ELEGANCE IN EVERY DROP
-                </p>
-              </div>
-            </div>
+          <h1 className="font-serif text-[clamp(3.8rem,10vw,8.5rem)] font-medium leading-[0.95] tracking-[-0.045em]">
+            Khaas
+
+            <span className="mt-2 block font-normal italic tracking-[-0.025em] text-neutral-500 sm:mt-4">
+              Fragrance
+            </span>
+          </h1>
+
+          {/* Divider */}
+
+          <div className="my-8 h-px w-16 bg-neutral-300 sm:my-10 sm:w-20" />
+
+          {/* Main Tagline */}
+
+          <h2 className="max-w-2xl font-serif text-2xl font-normal leading-snug tracking-wide text-neutral-800 sm:text-3xl lg:text-4xl">
+            A Fragrance That Makes You
+
+            <span className="block italic text-neutral-500">
+              Unforgettable.
+            </span>
+          </h2>
+
+          {/* Description */}
+
+          <p className="mt-6 max-w-xl text-sm font-light leading-7 text-neutral-500 sm:mt-7 sm:text-base sm:leading-8">
+            Discover the art of exceptional perfumery.
+            Explore captivating scents that express your
+            personality, elevate your presence and leave
+            a lasting impression.
+          </p>
+
+          {/* Action Buttons */}
+
+          <div className="mt-9 flex w-full flex-col items-center justify-center gap-5 sm:mt-11 sm:w-auto sm:flex-row">
+
+            <Link
+              href="/shop"
+              className="group inline-flex w-full items-center justify-center gap-4 border border-neutral-950 bg-neutral-950 px-8 py-4 text-[10px] font-medium uppercase tracking-[0.18em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-700 hover:border-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-4 sm:w-auto sm:min-w-[210px] sm:text-[11px]"
+            >
+              Explore Collection
+
+              <span className="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+
+            <Link
+              href="/about"
+              className="group inline-flex items-center gap-2 border-b border-neutral-300 py-3 text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-700 transition-colors duration-300 hover:border-neutral-950 hover:text-neutral-950 sm:text-[11px]"
+            >
+              Discover Our Story
+            </Link>
+          </div>
+
+          {/* Brand Statement */}
+
+          <div className="mt-16 flex flex-col items-center gap-3 border-t border-neutral-200 pt-7 sm:mt-20 sm:pt-8">
+
+            <p className="text-[9px] font-medium uppercase tracking-[0.25em] text-neutral-400 sm:text-[10px]">
+              Created for those who stand apart
+            </p>
+
+            <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-neutral-700 sm:text-[11px]">
+              Elegance in Every Drop
+            </p>
 
           </div>
-        </div>
 
-        {/* Bottom Right Detail */}
-        <div className="absolute bottom-14 right-14 z-20 hidden text-right md:block">
-          <p className="font-serif text-2xl italic text-white/90">
-            Simply Khaas.
-          </p>
-          <div className="ml-auto mt-3 h-px w-16 bg-[#C6A15B]" />
-          <p className="mt-3 text-[9px] uppercase tracking-[0.3em] text-white/60">
-            Luxury · Identity · Elegance
-          </p>
         </div>
-
       </div>
     </section>
   );
