@@ -11,6 +11,8 @@ import {
   ChevronDown,
   MessageCircle,
   Sparkles,
+  LogIn,
+  UserPlus,
 } from "lucide-react";
 
 const NavBar = () => {
@@ -160,6 +162,24 @@ const NavBar = () => {
         {/* Right Side Actions */}
         <div className="flex items-center gap-2 sm:gap-4">
 
+          {/* Login */}
+          <Link
+            href="/login"
+            className="hidden items-center gap-1.5 text-[10px] font-semibold tracking-[0.1em] text-[#94723D] transition hover:text-[#29251F] sm:flex"
+          >
+            <LogIn size={16} />
+            LOGIN
+          </Link>
+
+          {/* Register */}
+          <Link
+            href="/register"
+            className="hidden items-center gap-1.5 rounded-full bg-[#B8955B] px-3 py-2 text-[10px] font-semibold tracking-[0.1em] text-white transition hover:bg-[#94723D] sm:flex"
+          >
+            <UserPlus size={15} />
+            REGISTER
+          </Link>
+
           {/* Search */}
           <button
             type="button"
@@ -290,6 +310,28 @@ const NavBar = () => {
               {item.name.toUpperCase()}
             </Link>
           ))}
+
+          {/* Mobile Login */}
+          <Link
+            href="/login"
+            onClick={closeMobileMenu}
+            tabIndex={mobileMenuOpen ? 0 : -1}
+            className="mt-5 flex items-center justify-center gap-2 rounded-full border border-[#B8955B] py-3 text-xs font-semibold tracking-widest text-[#94723D] transition hover:bg-[#B8955B]/10"
+          >
+            <LogIn size={16} />
+            LOGIN
+          </Link>
+
+          {/* Mobile Register */}
+          <Link
+            href="/register"
+            onClick={closeMobileMenu}
+            tabIndex={mobileMenuOpen ? 0 : -1}
+            className="mt-3 flex items-center justify-center gap-2 rounded-full bg-[#B8955B] py-3 text-xs font-semibold tracking-widest text-white transition hover:bg-[#94723D]"
+          >
+            <UserPlus size={16} />
+            REGISTER
+          </Link>
 
           {/* Mobile WhatsApp */}
           <a
