@@ -36,7 +36,7 @@ const NavBar = () => {
   const [loggingOut, setLoggingOut] = useState(false);
 
   // WhatsApp
-  const whatsappNumber = "923XXXXXXXXX";
+  const whatsappNumber = "923129169799";
 
   const whatsappMessage = encodeURIComponent(
     "Assalam o Alaikum! I would like to know more about Khaas Fragrance."
