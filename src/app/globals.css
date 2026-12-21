@@ -461,3 +461,170 @@
     transition: none;
   }
 }
+
+/* =========================================
+   KHAAS FRAGRANCE - HERO ANIMATIONS
+========================================= */
+
+/* Main Fade and Up Animation */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Heading Reveal */
+
+@keyframes heroHeadingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Divider Animation */
+
+@keyframes heroLineReveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* General Hero Reveal */
+
+.hero-reveal {
+  opacity: 0;
+  animation: heroFadeUp 800ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* Staggered Animation Delays */
+
+.hero-delay-1 {
+  animation-delay: 100ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 220ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 340ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 460ms;
+}
+
+.hero-delay-5 {
+  animation-delay: 580ms;
+}
+
+.hero-delay-6 {
+  animation-delay: 720ms;
+}
+
+/* Heading */
+
+.hero-heading-line {
+  opacity: 0;
+  animation: heroHeadingReveal 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: 180ms;
+}
+
+.hero-heading-second {
+  animation-delay: 360ms;
+}
+
+/* Divider */
+
+.hero-divider {
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: heroLineReveal 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 520ms forwards;
+}
+
+/* Primary Button */
+
+.hero-primary-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-primary-button:hover {
+  transform: translateY(-3px);
+  background-color: #404040;
+  border-color: #404040;
+}
+
+.hero-primary-button:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button */
+
+.hero-secondary-button:hover {
+  transform: translateY(-2px);
+}
+
+/* Button Focus */
+
+.hero-primary-button:focus-visible,
+.hero-secondary-button:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 4px;
+}
+
+/* Responsive Animation Adjustment */
+
+@media (max-width: 640px) {
+  .hero-heading-line {
+    animation-duration: 850ms;
+  }
+
+  .hero-reveal {
+    animation-duration: 700ms;
+  }
+
+  .hero-divider {
+    animation-duration: 700ms;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-heading-line,
+  .hero-divider {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .hero-primary-button,
+  .hero-secondary-button,
+  .hero-button-arrow {
+    transition: none !important;
+  }
+}
