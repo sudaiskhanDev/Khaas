@@ -47,8 +47,7 @@ export default function Hero() {
 
           <h2 className="hero-reveal hero-delay-3 max-w-2xl font-serif text-2xl font-normal leading-snug tracking-wide text-neutral-800 sm:text-3xl lg:text-4xl">
 
-            A Fragrance That Makes You
-
+            Khushbu Jo Pehchaan Bany
             <span className="mt-1 block italic text-neutral-500 sm:mt-2">
               Unforgettable.
             </span>
