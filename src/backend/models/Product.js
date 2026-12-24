@@ -40,6 +40,13 @@ const productSchema = new mongoose.Schema(
       enum: ["Men", "Women", "Unisex"],
     },
 
+    // PRODUCT PRICE
+    price: {
+      type: Number,
+      required: [true, "Product price is required"],
+      min: [0, "Price cannot be negative"],
+    },
+
     // SHORT DESCRIPTION
     shortDescription: {
       type: String,

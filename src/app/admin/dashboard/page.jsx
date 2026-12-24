@@ -1,6 +1,131 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+// ============================================
+// ADMIN NAVBAR
+// ============================================
+
+function AdminNavbar({ onMenuClick }) {
+  const router = useRouter();
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    if (loggingOut) return;
+
+    try {
+      setLoggingOut(true);
+
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.message || "Logout failed. Please try again.");
+      }
+
+      router.replace("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Admin logout error:", error);
+      window.alert(error.message || "Unable to logout. Please try again.");
+      setLoggingOut(false);
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur-xl">
+      <div className="flex min-h-16 items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={onMenuClick}
+          aria-label="Open admin menu"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-neutral-600 transition hover:bg-neutral-100 lg:hidden"
+        >
+          <svg
+            className="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <Link
+          href="/"
+          className="flex shrink-0 flex-col leading-none"
+          aria-label="Khaas Fragrance home"
+        >
+          <span className="font-serif text-lg font-bold tracking-[0.16em] text-neutral-950 sm:text-xl">
+            KHAAS
+          </span>
+
+          <span className="mt-1 text-[8px] tracking-[0.35em] text-neutral-500">
+            FRAGRANCE
+          </span>
+        </Link>
+
+        <div className="mx-2 hidden h-8 w-px bg-neutral-200 sm:block" />
+
+        <nav
+          aria-label="Admin navigation"
+          className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4"
+        >
+          <Link
+            href="/"
+            className="rounded-lg px-2.5 py-2 text-xs font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-neutral-950 sm:px-3 sm:text-sm"
+          >
+            Home
+          </Link>
+
+          <span
+            aria-current="page"
+            className="rounded-lg bg-neutral-900 px-2.5 py-2 text-xs font-medium text-white sm:px-3 sm:text-sm"
+          >
+            Products
+          </span>
+        </nav>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          disabled={loggingOut}
+          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-neutral-900 px-3 py-2 text-xs font-medium text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-60 sm:px-4 sm:text-sm"
+        >
+          <svg
+            className="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <path d="m16 17 5-5-5-5M21 12H9" />
+          </svg>
+
+          <span>{loggingOut ? "Logging out..." : "Logout"}</span>
+        </button>
+      </div>
+    </header>
+  );
+}
+
+// ============================================
+// INITIAL FORM
+// ============================================
 
 const initialForm = {
   name: "",
@@ -8,9 +133,14 @@ const initialForm = {
   brand: "",
   category: "",
   gender: "",
+  price: "",
   shortDescription: "",
   fullDescription: "",
 };
+
+// ============================================
+// ICON COMPONENT
+// ============================================
 
 function Icon({ name, className = "h-4 w-4" }) {
   const common = {
@@ -30,12 +160,14 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="m20 20-3.5-3.5" />
         </svg>
       );
+
     case "plus":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
           <path d="M12 5v14M5 12h14" />
         </svg>
       );
+
     case "refresh":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -43,6 +175,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M21 3v6h-6M3 21v-6h6" />
         </svg>
       );
+
     case "edit":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -50,6 +183,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
         </svg>
       );
+
     case "trash":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -59,6 +193,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M10 11v6M14 11v6" />
         </svg>
       );
+
     case "upload":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -67,12 +202,14 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M4 20h16" />
         </svg>
       );
+
     case "x":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
           <path d="M18 6 6 18M6 6l12 12" />
         </svg>
       );
+
     case "package":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -81,6 +218,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M3.3 8.5 12 13.5l8.7-5" />
         </svg>
       );
+
     case "image":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -89,6 +227,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="m21 15-5-5L5 21" />
         </svg>
       );
+
     case "tag":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -96,6 +235,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <circle cx="7.5" cy="7.5" r="1" />
         </svg>
       );
+
     case "users":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -105,6 +245,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
       );
+
     case "bell":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -112,12 +253,14 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
       );
+
     case "check":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
           <path d="m20 6-11 11-5-5" />
         </svg>
       );
+
     case "alert":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -126,6 +269,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
         </svg>
       );
+
     case "trend-up":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -133,6 +277,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M14 7h7v7" />
         </svg>
       );
+
     case "sparkle":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -140,12 +285,14 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="m19 15-.7 2.3L16 18l2.3.7L19 21l.7-2.3L22 18l-2.3-.7Z" />
         </svg>
       );
+
     case "menu":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
           <path d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       );
+
     case "chart":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -153,6 +300,7 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M7 15v3M11 10v8M15 13v5M19 8v10" />
         </svg>
       );
+
     case "logout":
       return (
         <svg className={className} viewBox="0 0 24 24" {...common}>
@@ -161,10 +309,15 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="M21 12H9" />
         </svg>
       );
+
     default:
       return null;
   }
 }
+
+// ============================================
+// SIDEBAR
+// ============================================
 
 function SidebarContent({ onNavigate }) {
   const items = [
@@ -181,6 +334,7 @@ function SidebarContent({ onNavigate }) {
         <div className="grid h-9 w-9 place-items-center rounded-xl bg-neutral-900 text-white">
           <Icon name="sparkle" className="h-4 w-4" />
         </div>
+
         <span className="text-sm font-semibold tracking-tight text-neutral-900">
           Catalog OS
         </span>
@@ -209,9 +363,14 @@ function SidebarContent({ onNavigate }) {
           <div className="grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-sm font-semibold text-white">
             N
           </div>
+
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-neutral-900">Nina</p>
-            <p className="truncate text-xs text-neutral-500">Admin</p>
+            <p className="truncate text-sm font-medium text-neutral-900">
+              Nina
+            </p>
+            <p className="truncate text-xs text-neutral-500">
+              Admin
+            </p>
           </div>
         </div>
       </div>
@@ -219,22 +378,35 @@ function SidebarContent({ onNavigate }) {
   );
 }
 
+// ============================================
+// STAT CARD
+// ============================================
+
 function StatCard({ icon, label, value, hint }) {
   return (
     <div className="rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-neutral-300">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-neutral-500">{label}</span>
+        <span className="text-sm font-medium text-neutral-500">
+          {label}
+        </span>
+
         <div className="grid h-9 w-9 place-items-center rounded-lg bg-neutral-100 text-neutral-600">
           <Icon name={icon} className="h-4 w-4" />
         </div>
       </div>
+
       <p className="mt-4 text-3xl font-semibold tracking-tight text-neutral-900">
         {value}
       </p>
+
       <p className="mt-1 text-xs text-neutral-500">{hint}</p>
     </div>
   );
 }
+
+// ============================================
+// FORM FIELD
+// ============================================
 
 function Field({ label, children, className = "" }) {
   return (
@@ -242,10 +414,15 @@ function Field({ label, children, className = "" }) {
       <span className="mb-1.5 block text-xs font-medium text-neutral-700">
         {label}
       </span>
+
       {children}
     </label>
   );
 }
+
+// ============================================
+// MAIN PRODUCTS PAGE
+// ============================================
 
 export default function ProductsPage() {
   const [products, setProducts] = useState([]);
@@ -278,23 +455,38 @@ export default function ProductsPage() {
   const fieldClass =
     "w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-400 focus:ring-4 focus:ring-neutral-900/5";
 
+  // ============================================
+  // IMAGE PREVIEWS
+  // ============================================
+
   useEffect(() => {
-    const urls = selectedImages.map((file) => URL.createObjectURL(file));
+    const urls = selectedImages.map((file) =>
+      URL.createObjectURL(file)
+    );
+
     setPreviewUrls(urls);
+
     return () => {
       urls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, [selectedImages]);
 
+  // ============================================
+  // FETCH PRODUCTS
+  // ============================================
+
   const fetchProducts = async () => {
     try {
       setFetching(true);
       setError("");
+
       const response = await fetch("/api/products");
       const data = await response.json();
+
       if (!response.ok) {
         throw new Error(data.message || "Failed to fetch products");
       }
+
       setProducts(data.products || []);
     } catch (err) {
       setError(err.message);
@@ -307,40 +499,76 @@ export default function ProductsPage() {
     fetchProducts();
   }, []);
 
+  // ============================================
+  // FORM DRAWER ANIMATION
+  // ============================================
+
   useEffect(() => {
     if (formOpen) {
       setFormMounted(true);
-      const id = requestAnimationFrame(() => setFormVisible(true));
+
+      const id = requestAnimationFrame(() =>
+        setFormVisible(true)
+      );
+
       return () => cancelAnimationFrame(id);
     }
+
     setFormVisible(false);
+
     const t = setTimeout(() => setFormMounted(false), 300);
+
     return () => clearTimeout(t);
   }, [formOpen]);
 
+  // ============================================
+  // BODY SCROLL
+  // ============================================
+
   useEffect(() => {
     document.body.style.overflow = formOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
   }, [formOpen]);
 
+  // ============================================
+  // ESCAPE KEY
+  // ============================================
+
   useEffect(() => {
     if (!formOpen) return;
+
     const onKey = (e) => {
       if (e.key === "Escape") setFormOpen(false);
     };
+
     window.addEventListener("keydown", onKey);
+
     return () => window.removeEventListener("keydown", onKey);
   }, [formOpen]);
 
+  // ============================================
+  // FORM CHANGE HANDLER
+  // ============================================
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
+
+  // ============================================
+  // PRODUCT NAME AND SLUG
+  // ============================================
 
   const handleNameChange = (e) => {
     const name = e.target.value;
+
     setForm((prev) => ({
       ...prev,
       name,
@@ -354,8 +582,13 @@ export default function ProductsPage() {
     }));
   };
 
+  // ============================================
+  // IMAGE VALIDATION AND ADDITION
+  // ============================================
+
   const addImages = (files) => {
     if (!files.length) return;
+
     let hasInvalid = false;
 
     const validFiles = files.filter((file) => {
@@ -364,16 +597,21 @@ export default function ProductsPage() {
         hasInvalid = true;
         return false;
       }
+
       if (file.size > 10 * 1024 * 1024) {
         setError(`${file.name} exceeds the 10MB limit`);
         hasInvalid = true;
         return false;
       }
+
       return true;
     });
 
     if (
-      existingImages.length + selectedImages.length + validFiles.length > 10
+      existingImages.length +
+        selectedImages.length +
+        validFiles.length >
+      10
     ) {
       setError("Maximum 10 product images are allowed");
       return;
@@ -388,30 +626,54 @@ export default function ProductsPage() {
 
   const handleImageChange = (e) => {
     const files = Array.from(e.target.files || []);
+
     addImages(files);
+
     e.target.value = "";
   };
+
+  // ============================================
+  // IMAGE DROP
+  // ============================================
 
   const handleDrop = (e) => {
     e.preventDefault();
     setDragActive(false);
+
     const files = Array.from(e.dataTransfer.files || []);
+
     addImages(files);
   };
 
+  // ============================================
+  // REMOVE SELECTED IMAGE
+  // ============================================
+
   const removeSelectedImage = (index) => {
-    setSelectedImages((prev) => prev.filter((_, i) => i !== index));
+    setSelectedImages((prev) =>
+      prev.filter((_, i) => i !== index)
+    );
   };
+
+  // ============================================
+  // REMOVE EXISTING IMAGE
+  // ============================================
 
   const removeExistingImage = (publicId) => {
     setExistingImages((prev) =>
       prev.filter((image) => image.publicId !== publicId)
     );
+
     setImagesToRemove((prev) => [...prev, publicId]);
   };
 
+  // ============================================
+  // CREATE / UPDATE PRODUCT
+  // ============================================
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     try {
       setLoading(true);
       setError("");
@@ -419,7 +681,21 @@ export default function ProductsPage() {
 
       const editing = Boolean(editingId);
 
-      if (existingImages.length + selectedImages.length > 10) {
+      // Validate price
+      const price = Number(form.price);
+
+      if (
+        form.price === "" ||
+        !Number.isFinite(price) ||
+        price < 0
+      ) {
+        throw new Error("Please enter a valid product price");
+      }
+
+      if (
+        existingImages.length + selectedImages.length >
+        10
+      ) {
         throw new Error("Maximum 10 product images are allowed");
       }
 
@@ -429,10 +705,15 @@ export default function ProductsPage() {
         formData.append(key, value);
       });
 
+      // Explicitly send numeric price
+      formData.set("price", String(price));
+
+      // Append new images
       selectedImages.forEach((file) => {
         formData.append("images", file);
       });
 
+      // Append image removal data for updates
       if (editing) {
         formData.append(
           "removeImagePublicIds",
@@ -440,7 +721,9 @@ export default function ProductsPage() {
         );
       }
 
-      const url = editing ? `/api/products/${editingId}` : "/api/products";
+      const url = editing
+        ? `/api/products/${editingId}`
+        : "/api/products";
 
       const response = await fetch(url, {
         method: editing ? "PUT" : "POST",
@@ -458,7 +741,11 @@ export default function ProductsPage() {
           ? "Product updated successfully!"
           : "Product created successfully!"
       );
+
       setFormOpen(false);
+
+      resetForm();
+
       await fetchProducts();
     } catch (err) {
       setError(err.message);
@@ -466,6 +753,10 @@ export default function ProductsPage() {
       setLoading(false);
     }
   };
+
+  // ============================================
+  // RESET FORM
+  // ============================================
 
   const resetForm = () => {
     setForm(initialForm);
@@ -476,6 +767,10 @@ export default function ProductsPage() {
     setDragActive(false);
   };
 
+  // ============================================
+  // ADD NEW PRODUCT
+  // ============================================
+
   const handleAddNew = () => {
     resetForm();
     setError("");
@@ -483,58 +778,86 @@ export default function ProductsPage() {
     setFormOpen(true);
   };
 
+  // ============================================
+  // EDIT PRODUCT
+  // ============================================
+
   const handleEdit = (product) => {
     setEditingId(product._id);
+
     setForm({
       name: product.name || "",
       slug: product.slug || "",
       brand: product.brand || "",
       category: product.category || "",
       gender: product.gender || "",
+      price: product.price ?? "",
       shortDescription: product.shortDescription || "",
       fullDescription: product.fullDescription || "",
     });
+
     setSelectedImages([]);
     setExistingImages(product.images || []);
     setImagesToRemove([]);
+
     setError("");
     setSuccess("");
     setFormOpen(true);
   };
 
+  // ============================================
+  // DELETE PRODUCT
+  // ============================================
+
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this product?"
     );
+
     if (!confirmed) return;
 
     try {
       setError("");
       setSuccess("");
+
       const response = await fetch(`/api/products/${id}`, {
         method: "DELETE",
       });
+
       const data = await response.json();
+
       if (!response.ok) {
         throw new Error(data.message || "Delete failed");
       }
+
       setSuccess("Product deleted successfully!");
+
       if (editingId === id) resetForm();
+
       await fetchProducts();
     } catch (err) {
       setError(err.message);
     }
   };
 
+  // ============================================
+  // DASHBOARD STATISTICS
+  // ============================================
+
   const stats = useMemo(() => {
-    const brands = new Set(products.map((p) => p.brand).filter(Boolean));
+    const brands = new Set(
+      products.map((p) => p.brand).filter(Boolean)
+    );
+
     const categories = new Set(
       products.map((p) => p.category).filter(Boolean)
     );
+
     const images = products.reduce(
       (total, p) => total + (p.images?.length || 0),
       0
     );
+
     return {
       total: products.length,
       images,
@@ -542,6 +865,10 @@ export default function ProductsPage() {
       categories: categories.size,
     };
   }, [products]);
+
+  // ============================================
+  // CATEGORY FILTER OPTIONS
+  // ============================================
 
   const categories = useMemo(
     () =>
@@ -551,99 +878,93 @@ export default function ProductsPage() {
     [products]
   );
 
+  // ============================================
+  // FILTER PRODUCTS
+  // ============================================
+
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
       const q = search.trim().toLowerCase();
+
       const matchesSearch =
         !q ||
         p.name?.toLowerCase().includes(q) ||
         p.brand?.toLowerCase().includes(q) ||
         p.slug?.toLowerCase().includes(q) ||
         p.shortDescription?.toLowerCase().includes(q);
+
       const matchesCategory =
-        categoryFilter === "all" || p.category === categoryFilter;
+        categoryFilter === "all" ||
+        p.category === categoryFilter;
+
       const matchesGender =
-        genderFilter === "all" || p.gender === genderFilter;
-      return matchesSearch && matchesCategory && matchesGender;
+        genderFilter === "all" ||
+        p.gender === genderFilter;
+
+      return (
+        matchesSearch &&
+        matchesCategory &&
+        matchesGender
+      );
     });
   }, [products, search, categoryFilter, genderFilter]);
 
-  const imageCount = existingImages.length + selectedImages.length;
+  const imageCount =
+    existingImages.length + selectedImages.length;
+
+  // ============================================
+  // MAIN JSX
+  // ============================================
 
   return (
     <div className="min-h-screen bg-neutral-50 text-neutral-900">
+
       {/* DESKTOP SIDEBAR */}
+
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-neutral-200 bg-white p-4 lg:block">
         <SidebarContent />
       </aside>
 
       {/* MOBILE SIDEBAR */}
+
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
             className="absolute inset-0 bg-neutral-950/30"
             onClick={() => setSidebarOpen(false)}
           />
+
           <aside className="absolute inset-y-0 left-0 w-64 bg-white p-4 shadow-xl">
-            <SidebarContent onNavigate={() => setSidebarOpen(false)} />
+            <SidebarContent
+              onNavigate={() => setSidebarOpen(false)}
+            />
           </aside>
         </div>
       )}
 
       {/* MAIN AREA */}
+
       <div className="lg:pl-60">
-        {/* TOP NAVBAR */}
-        <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white/80 backdrop-blur">
-          <div className="flex items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open menu"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-neutral-600 transition hover:bg-neutral-100 lg:hidden"
-            >
-              <Icon name="menu" className="h-5 w-5" />
-            </button>
 
-            <nav className="flex min-w-0 flex-1 items-center gap-1.5 text-xs text-neutral-400">
-              <span className="hidden sm:inline">Catalog</span>
-              <span className="hidden sm:inline">/</span>
-              <span className="truncate text-neutral-700">Products</span>
-            </nav>
+        {/* ADMIN NAVBAR */}
 
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                aria-label="Notifications"
-                className="relative grid h-9 w-9 place-items-center rounded-lg text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
-              >
-                <Icon name="bell" className="h-4 w-4" />
-                <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-orange-500" />
-              </button>
-
-              <button
-                type="button"
-                aria-label="Log out"
-                className="hidden h-9 w-9 place-items-center rounded-lg text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900 sm:grid"
-              >
-                <Icon name="logout" className="h-4 w-4" />
-              </button>
-
-              <div className="ml-1 grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-sm font-semibold text-white">
-                N
-              </div>
-            </div>
-          </div>
-        </header>
+        <AdminNavbar
+          onMenuClick={() => setSidebarOpen(true)}
+        />
 
         <main className="px-5 py-8 lg:px-8">
+
           {/* PAGE HEADER */}
+
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">
                 Products
               </h1>
+
               <p className="mt-1 text-sm text-neutral-500">
-                {stats.total} {stats.total === 1 ? "product" : "products"} in
+                {stats.total}{" "}
+                {stats.total === 1 ? "product" : "products"} in
                 your catalog
               </p>
             </div>
@@ -657,6 +978,7 @@ export default function ProductsPage() {
                 <Icon name="refresh" className="h-4 w-4" />
                 Refresh
               </button>
+
               <button
                 type="button"
                 onClick={handleAddNew}
@@ -669,6 +991,7 @@ export default function ProductsPage() {
           </div>
 
           {/* ALERTS */}
+
           {(error || success) && (
             <div className="mt-6 space-y-3">
               {error && (
@@ -676,16 +999,25 @@ export default function ProductsPage() {
                   role="alert"
                   className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
                 >
-                  <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
+                  <Icon
+                    name="alert"
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                  />
+
                   <span>{error}</span>
                 </div>
               )}
+
               {success && (
                 <div
                   role="status"
                   className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
                 >
-                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" />
+                  <Icon
+                    name="check"
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                  />
+
                   <span>{success}</span>
                 </div>
               )}
@@ -693,6 +1025,7 @@ export default function ProductsPage() {
           )}
 
           {/* STATS */}
+
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <StatCard
               icon="package"
@@ -700,18 +1033,21 @@ export default function ProductsPage() {
               value={stats.total}
               hint="Total catalog records"
             />
+
             <StatCard
               icon="image"
               label="Images"
               value={stats.images}
               hint="Uploaded media"
             />
+
             <StatCard
               icon="tag"
               label="Brands"
               value={stats.brands}
               hint="Unique brand names"
             />
+
             <StatCard
               icon="users"
               label="Categories"
@@ -720,14 +1056,19 @@ export default function ProductsPage() {
             />
           </div>
 
-          {/* LIBRARY */}
+          {/* PRODUCT LIBRARY */}
+
           <section className="mt-8 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+
+            {/* SEARCH AND FILTERS */}
+
             <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 p-4">
               <div className="relative min-w-[200px] flex-1">
                 <Icon
                   name="search"
                   className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
                 />
+
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -738,11 +1079,14 @@ export default function ProductsPage() {
 
               <select
                 value={categoryFilter}
-                onChange={(e) => setCategoryFilter(e.target.value)}
+                onChange={(e) =>
+                  setCategoryFilter(e.target.value)
+                }
                 aria-label="Filter by category"
                 className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-4 focus:ring-neutral-900/5"
               >
                 <option value="all">All categories</option>
+
                 {categories.map((category) => (
                   <option key={category} value={category}>
                     {category}
@@ -752,7 +1096,9 @@ export default function ProductsPage() {
 
               <select
                 value={genderFilter}
-                onChange={(e) => setGenderFilter(e.target.value)}
+                onChange={(e) =>
+                  setGenderFilter(e.target.value)
+                }
                 aria-label="Filter by gender"
                 className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-4 focus:ring-neutral-900/5"
               >
@@ -763,6 +1109,8 @@ export default function ProductsPage() {
               </select>
             </div>
 
+            {/* PRODUCTS */}
+
             <div className="p-4">
               {fetching ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -772,6 +1120,7 @@ export default function ProductsPage() {
                       className="overflow-hidden rounded-xl border border-neutral-200 bg-white"
                     >
                       <div className="aspect-[4/3] animate-pulse bg-neutral-100" />
+
                       <div className="space-y-2 p-4">
                         <div className="h-4 w-2/3 animate-pulse rounded bg-neutral-100" />
                         <div className="h-3 w-1/3 animate-pulse rounded bg-neutral-100" />
@@ -785,16 +1134,19 @@ export default function ProductsPage() {
                   <div className="grid h-12 w-12 place-items-center rounded-xl bg-neutral-100 text-neutral-500">
                     <Icon name="package" className="h-5 w-5" />
                   </div>
+
                   <h3 className="mt-4 text-sm font-semibold text-neutral-900">
                     {products.length === 0
                       ? "No products yet"
                       : "No products match your filters"}
                   </h3>
+
                   <p className="mt-1 max-w-xs text-sm text-neutral-500">
                     {products.length === 0
                       ? "Add your first product to start building the catalog."
                       : "Try adjusting your search or filter criteria."}
                   </p>
+
                   {products.length === 0 && (
                     <button
                       type="button"
@@ -810,7 +1162,8 @@ export default function ProductsPage() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {filteredProducts.map((product) => {
                     const image =
-                      product.mainImage || product.images?.[0]?.url;
+                      product.mainImage ||
+                      product.images?.[0]?.url;
 
                     return (
                       <article
@@ -834,6 +1187,7 @@ export default function ProductsPage() {
                             <span className="rounded-md bg-white/95 px-2 py-0.5 text-[11px] font-medium text-neutral-700 backdrop-blur">
                               {product.category || "Uncategorized"}
                             </span>
+
                             <span className="rounded-md bg-neutral-900/80 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur">
                               {product.gender || "Unisex"}
                             </span>
@@ -845,8 +1199,22 @@ export default function ProductsPage() {
                             <h3 className="truncate text-sm font-semibold text-neutral-900">
                               {product.name}
                             </h3>
+
                             <p className="mt-0.5 truncate text-xs text-neutral-500">
                               {product.brand}
+                            </p>
+                          </div>
+
+                          {/* PRODUCT PRICE */}
+
+                          <div className="mt-3">
+                            <p className="text-base font-semibold text-neutral-900">
+                              {product.price !== undefined &&
+                              product.price !== null
+                                ? `Rs. ${Number(
+                                    product.price
+                                  ).toLocaleString("en-PK")}`
+                                : "Price not set"}
                             </p>
                           </div>
 
@@ -858,6 +1226,7 @@ export default function ProductsPage() {
                             <span className="text-[11px] font-medium text-neutral-400">
                               {product.images?.length || 0} images
                             </span>
+
                             <div className="flex items-center gap-1">
                               <button
                                 type="button"
@@ -865,15 +1234,24 @@ export default function ProductsPage() {
                                 aria-label={`Edit ${product.name}`}
                                 className="grid h-8 w-8 place-items-center rounded-lg text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
                               >
-                                <Icon name="edit" className="h-4 w-4" />
+                                <Icon
+                                  name="edit"
+                                  className="h-4 w-4"
+                                />
                               </button>
+
                               <button
                                 type="button"
-                                onClick={() => handleDelete(product._id)}
+                                onClick={() =>
+                                  handleDelete(product._id)
+                                }
                                 aria-label={`Delete ${product.name}`}
                                 className="grid h-8 w-8 place-items-center rounded-lg text-neutral-500 transition hover:bg-red-50 hover:text-red-600"
                               >
-                                <Icon name="trash" className="h-4 w-4" />
+                                <Icon
+                                  name="trash"
+                                  className="h-4 w-4"
+                                />
                               </button>
                             </div>
                           </div>
@@ -888,7 +1266,10 @@ export default function ProductsPage() {
         </main>
       </div>
 
+      {/* ====================================== */}
       {/* PRODUCT FORM DRAWER */}
+      {/* ====================================== */}
+
       {formMounted && (
         <div className="fixed inset-0 z-50">
           <div
@@ -900,18 +1281,26 @@ export default function ProductsPage() {
 
           <aside
             className={`absolute inset-y-0 right-0 flex w-full max-w-xl flex-col bg-white shadow-2xl transition-transform duration-300 ease-out ${
-              formVisible ? "translate-x-0" : "translate-x-full"
+              formVisible
+                ? "translate-x-0"
+                : "translate-x-full"
             }`}
           >
+            {/* DRAWER HEADER */}
+
             <header className="flex items-start justify-between gap-4 border-b border-neutral-200 px-6 py-5">
               <div>
                 <p className="text-xs font-medium text-orange-600">
                   {isEditing ? "Editing product" : "New product"}
                 </p>
+
                 <h2 className="mt-0.5 text-lg font-semibold tracking-tight text-neutral-900">
-                  {isEditing ? "Update product" : "Add new product"}
+                  {isEditing
+                    ? "Update product"
+                    : "Add new product"}
                 </h2>
               </div>
+
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
@@ -922,18 +1311,23 @@ export default function ProductsPage() {
               </button>
             </header>
 
+            {/* FORM */}
+
             <form
               onSubmit={handleSubmit}
               className="flex flex-1 flex-col overflow-hidden"
             >
               <div className="flex-1 space-y-5 overflow-y-auto px-6 py-6">
+
+                {/* PRODUCT NAME AND SLUG */}
+
                 <div className="grid grid-cols-2 gap-4">
                   <Field label="Product name">
                     <input
                       name="name"
                       value={form.name}
                       onChange={handleNameChange}
-                      placeholder="e.g. Aurora Runner"
+                      placeholder="e.g. Oud Royale"
                       required
                       className={fieldClass}
                     />
@@ -944,12 +1338,14 @@ export default function ProductsPage() {
                       name="slug"
                       value={form.slug}
                       onChange={handleChange}
-                      placeholder="aurora-runner"
+                      placeholder="oud-royale"
                       required
                       className={fieldClass}
                     />
                   </Field>
                 </div>
+
+                {/* BRAND AND CATEGORY */}
 
                 <div className="grid grid-cols-2 gap-4">
                   <Field label="Brand">
@@ -957,7 +1353,7 @@ export default function ProductsPage() {
                       name="brand"
                       value={form.brand}
                       onChange={handleChange}
-                      placeholder="Brand name"
+                      placeholder="Khaas Fragrance"
                       required
                       className={fieldClass}
                     />
@@ -968,12 +1364,14 @@ export default function ProductsPage() {
                       name="category"
                       value={form.category}
                       onChange={handleChange}
-                      placeholder="Sneakers"
+                      placeholder="Eau de Parfum"
                       required
                       className={fieldClass}
                     />
                   </Field>
                 </div>
+
+                {/* GENDER AND SHORT DESCRIPTION */}
 
                 <div className="grid grid-cols-2 gap-4">
                   <Field label="Gender">
@@ -1003,23 +1401,54 @@ export default function ProductsPage() {
                   </Field>
                 </div>
 
+                {/* REGULAR PRICE */}
+
+                <Field label="Regular Price (PKR)">
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-neutral-500">
+                      Rs.
+                    </span>
+
+                    <input
+                      type="number"
+                      name="price"
+                      value={form.price}
+                      onChange={handleChange}
+                      placeholder="4500"
+                      min="0"
+                      step="1"
+                      required
+                      className={`${fieldClass} pl-11`}
+                    />
+                  </div>
+
+                  <p className="mt-1.5 text-xs text-neutral-400">
+                    Enter the product selling price in Pakistani Rupees.
+                  </p>
+                </Field>
+
+                {/* FULL DESCRIPTION */}
+
                 <Field label="Full description">
                   <textarea
                     name="fullDescription"
                     value={form.fullDescription}
                     onChange={handleChange}
-                    placeholder="Write a detailed description..."
+                    placeholder="Write a detailed product description..."
                     rows={4}
                     required
                     className={`${fieldClass} min-h-[110px] resize-y`}
                   />
                 </Field>
 
+                {/* PRODUCT IMAGES */}
+
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <h3 className="text-sm font-medium text-neutral-900">
                       Product images
                     </h3>
+
                     <span className="text-xs text-neutral-500">
                       {imageCount}/10
                     </span>
@@ -1045,17 +1474,25 @@ export default function ProductsPage() {
                       onChange={handleImageChange}
                       className="sr-only"
                     />
+
                     <div className="grid h-10 w-10 place-items-center rounded-lg bg-white text-neutral-500 shadow-sm ring-1 ring-neutral-200">
-                      <Icon name="upload" className="h-4 w-4" />
+                      <Icon
+                        name="upload"
+                        className="h-4 w-4"
+                      />
                     </div>
+
                     <p className="mt-3 text-sm font-medium text-neutral-700">
                       Drop images here or click to upload
                     </p>
+
                     <p className="mt-1 text-xs text-neutral-500">
                       PNG, JPG, WEBP · up to 10MB each
                     </p>
                   </label>
                 </div>
+
+                {/* EXISTING IMAGES */}
 
                 {existingImages.length > 0 && (
                   <div>
@@ -1063,10 +1500,12 @@ export default function ProductsPage() {
                       <h3 className="text-sm font-medium text-neutral-900">
                         Existing images
                       </h3>
+
                       <span className="text-xs text-neutral-500">
                         {existingImages.length} saved
                       </span>
                     </div>
+
                     <div className="grid grid-cols-3 gap-3">
                       {existingImages.map((image) => (
                         <div
@@ -1078,6 +1517,7 @@ export default function ProductsPage() {
                             alt="Product"
                             className="h-24 w-full object-cover"
                           />
+
                           <button
                             type="button"
                             aria-label="Remove existing image"
@@ -1086,7 +1526,10 @@ export default function ProductsPage() {
                             }
                             className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-neutral-950/80 text-white opacity-0 transition group-hover:opacity-100 hover:bg-red-600"
                           >
-                            <Icon name="x" className="h-3.5 w-3.5" />
+                            <Icon
+                              name="x"
+                              className="h-3.5 w-3.5"
+                            />
                           </button>
                         </div>
                       ))}
@@ -1094,16 +1537,20 @@ export default function ProductsPage() {
                   </div>
                 )}
 
+                {/* NEW IMAGE PREVIEWS */}
+
                 {previewUrls.length > 0 && (
                   <div>
                     <div className="mb-2 flex items-center justify-between">
                       <h3 className="text-sm font-medium text-neutral-900">
                         New image previews
                       </h3>
+
                       <span className="text-xs text-neutral-500">
                         {previewUrls.length} ready
                       </span>
                     </div>
+
                     <div className="grid grid-cols-3 gap-3">
                       {previewUrls.map((url, index) => (
                         <div
@@ -1115,13 +1562,19 @@ export default function ProductsPage() {
                             alt="New product preview"
                             className="h-24 w-full object-cover"
                           />
+
                           <button
                             type="button"
                             aria-label="Remove selected image"
-                            onClick={() => removeSelectedImage(index)}
+                            onClick={() =>
+                              removeSelectedImage(index)
+                            }
                             className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-neutral-950/80 text-white opacity-0 transition group-hover:opacity-100 hover:bg-red-600"
                           >
-                            <Icon name="x" className="h-3.5 w-3.5" />
+                            <Icon
+                              name="x"
+                              className="h-3.5 w-3.5"
+                            />
                           </button>
                         </div>
                       ))}
@@ -1129,6 +1582,8 @@ export default function ProductsPage() {
                   </div>
                 )}
               </div>
+
+              {/* DRAWER FOOTER */}
 
               <footer className="flex items-center gap-3 border-t border-neutral-200 bg-neutral-50 px-6 py-4">
                 <button
@@ -1144,10 +1599,14 @@ export default function ProductsPage() {
                         name={isEditing ? "check" : "plus"}
                         className="h-4 w-4"
                       />
-                      {isEditing ? "Update product" : "Add product"}
+
+                      {isEditing
+                        ? "Update product"
+                        : "Add product"}
                     </>
                   )}
                 </button>
+
                 <button
                   type="button"
                   onClick={() => setFormOpen(false)}

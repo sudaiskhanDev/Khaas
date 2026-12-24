@@ -6,32 +6,71 @@ import {
   deleteImage,
 } from "../config/cloudinary";
 
+// ============================================
+// CUSTOM ERROR
+// ============================================
+
+const createError = (message, statusCode = 400) => {
+  const error = new Error(message);
+  error.statusCode = statusCode;
+  return error;
+};
+
+// ============================================
+// PRICE VALIDATION
+// ============================================
+
+const validatePrice = (price) => {
+  if (
+    price === undefined ||
+    price === null ||
+    (typeof price === "string" && price.trim() === "") ||
+    !["string", "number"].includes(typeof price)
+  ) {
+    throw createError("A valid product price is required");
+  }
+
+  const numericPrice = Number(price);
+
+  if (!Number.isFinite(numericPrice) || numericPrice < 0) {
+    throw createError("Price must be a valid non-negative number");
+  }
+
+  return numericPrice;
+};
+
+// ============================================
 // IMAGE VALIDATION
+// ============================================
+
 const validateImages = (images) => {
   if (!Array.isArray(images)) {
-    throw new Error("Images must be an array");
+    throw createError("Images must be an array");
   }
 
   if (images.length > 10) {
-    throw new Error("Maximum 10 product images are allowed");
+    throw createError("Maximum 10 product images are allowed");
   }
 
   for (const file of images) {
     if (!file || typeof file.arrayBuffer !== "function") {
-      throw new Error("Invalid image file");
+      throw createError("Invalid image file");
     }
 
     if (!file.type?.startsWith("image/")) {
-      throw new Error("Only image files are allowed");
+      throw createError("Only image files are allowed");
     }
 
     if (file.size > 10 * 1024 * 1024) {
-      throw new Error("Each image must be smaller than 10MB");
+      throw createError("Each image must be smaller than 10MB");
     }
   }
 };
 
+// ============================================
 // UPLOAD MULTIPLE IMAGES
+// ============================================
+
 const uploadProductImages = async (images = []) => {
   validateImages(images);
 
@@ -45,17 +84,23 @@ const uploadProductImages = async (images = []) => {
 
     return uploadedImages;
   } catch (error) {
-    // Cleanup already uploaded images if another upload fails
     await Promise.allSettled(
-      uploadedImages.map((image) => deleteImage(image.publicId))
+      uploadedImages.map((image) =>
+        deleteImage(image.publicId)
+      )
     );
 
     throw error;
   }
 };
 
+// ============================================
 // DELETE CLOUDINARY IMAGES
+// ============================================
+
 const removeCloudinaryImages = async (images = []) => {
+  if (!images.length) return;
+
   const results = await Promise.allSettled(
     images.map((image) => deleteImage(image.publicId))
   );
@@ -72,7 +117,10 @@ const removeCloudinaryImages = async (images = []) => {
   }
 };
 
+// ============================================
 // CREATE PRODUCT
+// ============================================
+
 export const createProduct = async (productData) => {
   await connectDB();
 
@@ -82,18 +130,23 @@ export const createProduct = async (productData) => {
     brand,
     category,
     gender,
+    price,
     shortDescription,
     fullDescription,
     images = [],
   } = productData;
 
+  const validatedPrice = validatePrice(price);
+
   const existingProduct = await Product.findOne({ slug });
 
   if (existingProduct) {
-    throw new Error("Product with this slug already exists");
+    throw createError(
+      "Product with this slug already exists",
+      409
+    );
   }
 
-  // Upload images to Cloudinary
   const uploadedImages = await uploadProductImages(images);
 
   try {
@@ -103,6 +156,7 @@ export const createProduct = async (productData) => {
       brand,
       category,
       gender,
+      price: validatedPrice,
       shortDescription,
       fullDescription,
       images: uploadedImages,
@@ -111,14 +165,15 @@ export const createProduct = async (productData) => {
 
     return product;
   } catch (error) {
-    // Remove uploaded images if MongoDB creation fails
     await removeCloudinaryImages(uploadedImages);
-
     throw error;
   }
 };
 
+// ============================================
 // GET ALL PRODUCTS
+// ============================================
+
 export const getProducts = async () => {
   await connectDB();
 
@@ -129,20 +184,26 @@ export const getProducts = async () => {
   return products;
 };
 
+// ============================================
 // GET SINGLE PRODUCT
+// ============================================
+
 export const getProductById = async (productId) => {
   await connectDB();
 
   const product = await Product.findById(productId).lean();
 
   if (!product) {
-    throw new Error("Product not found");
+    throw createError("Product not found", 404);
   }
 
   return product;
 };
 
+// ============================================
 // UPDATE PRODUCT
+// ============================================
+
 export const updateProduct = async (productId, updateData) => {
   await connectDB();
 
@@ -152,12 +213,14 @@ export const updateProduct = async (productId, updateData) => {
     ...productFields
   } = updateData;
 
+  // Only these fields can be updated
   const allowedFields = [
     "name",
     "slug",
     "brand",
     "category",
     "gender",
+    "price",
     "shortDescription",
     "fullDescription",
   ];
@@ -166,14 +229,19 @@ export const updateProduct = async (productId, updateData) => {
 
   for (const field of allowedFields) {
     if (productFields[field] !== undefined) {
-      filteredData[field] = productFields[field];
+      if (field === "price") {
+        filteredData.price = validatePrice(productFields.price);
+      } else {
+        filteredData[field] = productFields[field];
+      }
     }
   }
 
+  // Find existing product
   const existingProduct = await Product.findById(productId);
 
   if (!existingProduct) {
-    throw new Error("Product not found");
+    throw createError("Product not found", 404);
   }
 
   // Check duplicate slug
@@ -184,31 +252,40 @@ export const updateProduct = async (productId, updateData) => {
     });
 
     if (duplicateProduct) {
-      throw new Error("This slug is already in use");
+      throw createError(
+        "This slug is already in use",
+        409
+      );
     }
   }
 
   // Validate new images
   validateImages(images);
 
+  // Validate image removal data
   if (!Array.isArray(removeImagePublicIds)) {
-    throw new Error("removeImagePublicIds must be an array");
+    throw createError(
+      "removeImagePublicIds must be an array"
+    );
   }
 
   // Find images requested for removal
-  const imagesToRemove = existingProduct.images.filter((image) =>
-    removeImagePublicIds.includes(image.publicId)
+  const imagesToRemove = existingProduct.images.filter(
+    (image) =>
+      removeImagePublicIds.includes(image.publicId)
   );
 
-  // Keep remaining existing images
+  // Keep remaining images
   const remainingImages = existingProduct.images.filter(
     (image) =>
       !removeImagePublicIds.includes(image.publicId)
   );
 
-  // Check maximum image limit
+  // Check total image limit
   if (remainingImages.length + images.length > 10) {
-    throw new Error("Maximum 10 product images are allowed");
+    throw createError(
+      "Maximum 10 product images are allowed"
+    );
   }
 
   // Upload new images
@@ -237,36 +314,38 @@ export const updateProduct = async (productId, updateData) => {
     );
 
     if (!product) {
-      await removeCloudinaryImages(uploadedImages);
-      throw new Error("Product not found");
+      throw createError("Product not found", 404);
     }
 
-    // Delete removed images only after successful database update
+    // Delete old images only after successful database update
     await removeCloudinaryImages(imagesToRemove);
 
     return product;
   } catch (error) {
-    // Cleanup newly uploaded images if database update fails
+    // Delete newly uploaded images if database update fails
     await removeCloudinaryImages(uploadedImages);
 
     throw error;
   }
 };
 
+// ============================================
 // DELETE PRODUCT
+// ============================================
+
 export const deleteProduct = async (productId) => {
   await connectDB();
 
   const product = await Product.findById(productId);
 
   if (!product) {
-    throw new Error("Product not found");
+    throw createError("Product not found", 404);
   }
 
-  // Delete product from MongoDB
+  // Delete from MongoDB
   await Product.findByIdAndDelete(productId);
 
-  // Delete all associated Cloudinary images
+  // Delete associated Cloudinary images
   await removeCloudinaryImages(product.images);
 
   return {

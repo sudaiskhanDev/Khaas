@@ -52,11 +52,13 @@ export async function PUT(request, { params }) {
       );
     }
 
+    // ADMIN AUTHENTICATION
     const cookieStore = await cookies();
     const token = cookieStore.get("adminToken")?.value;
 
     await authorizeAdmin(token);
 
+    // READ FORMDATA
     const formData = await request.formData();
 
     let removeImagePublicIds = [];
@@ -79,15 +81,21 @@ export async function PUT(request, { params }) {
       );
     }
 
+    // EXTRACT UPDATED PRODUCT DATA
     const updateData = {
       name: formData.get("name"),
       slug: formData.get("slug"),
       brand: formData.get("brand"),
       category: formData.get("category"),
       gender: formData.get("gender"),
+
+      // PRODUCT PRICE
+      price: formData.get("price"),
+
       shortDescription: formData.get("shortDescription"),
       fullDescription: formData.get("fullDescription"),
 
+      // GET NEW IMAGES
       images: formData
         .getAll("images")
         .filter(
@@ -100,6 +108,7 @@ export async function PUT(request, { params }) {
       removeImagePublicIds,
     };
 
+    // UPDATE PRODUCT
     const product = await updateProduct(id, updateData);
 
     return NextResponse.json(
@@ -140,11 +149,13 @@ export async function DELETE(request, { params }) {
       );
     }
 
+    // ADMIN AUTHENTICATION
     const cookieStore = await cookies();
     const token = cookieStore.get("adminToken")?.value;
 
     await authorizeAdmin(token);
 
+    // DELETE PRODUCT
     const result = await deleteProduct(id);
 
     return NextResponse.json(

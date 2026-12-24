@@ -28,6 +28,10 @@ export async function POST(request) {
       brand: formData.get("brand"),
       category: formData.get("category"),
       gender: formData.get("gender"),
+
+      // PRODUCT PRICE
+      price: formData.get("price"),
+
       shortDescription: formData.get("shortDescription"),
       fullDescription: formData.get("fullDescription"),
 
