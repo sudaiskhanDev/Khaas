@@ -140,24 +140,98 @@ function Icon({ name, className = "h-4 w-4" }) {
           <path d="m19 15-.7 2.3L16 18l2.3.7L19 21l.7-2.3L22 18l-2.3-.7Z" />
         </svg>
       );
+    case "menu":
+      return (
+        <svg className={className} viewBox="0 0 24 24" {...common}>
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      );
+    case "chart":
+      return (
+        <svg className={className} viewBox="0 0 24 24" {...common}>
+          <path d="M3 3v18h18" />
+          <path d="M7 15v3M11 10v8M15 13v5M19 8v10" />
+        </svg>
+      );
+    case "logout":
+      return (
+        <svg className={className} viewBox="0 0 24 24" {...common}>
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <path d="m16 17 5-5-5-5" />
+          <path d="M21 12H9" />
+        </svg>
+      );
     default:
       return null;
   }
 }
 
-function StatCard({ icon, label, value, hint }) {
+function SidebarContent({ onNavigate }) {
+  const items = [
+    { label: "Dashboard", icon: "chart" },
+    { label: "Products", icon: "package", active: true },
+    { label: "Media", icon: "image" },
+    { label: "Activity", icon: "sparkle" },
+    { label: "Reports", icon: "trend-up" },
+  ];
+
   return (
-    <div className="rounded-3xl bg-white p-5 shadow-[0_18px_40px_-22px_rgba(120,50,0,0.35)] ring-1 ring-stone-200/70 transition hover:-translate-y-0.5 hover:shadow-[0_22px_50px_-22px_rgba(120,50,0,0.45)]">
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-sm font-medium text-stone-600">{label}</p>
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-orange-50 text-orange-600">
-          <Icon name={icon} className="h-4 w-4" />
+    <div className="flex h-full flex-col">
+      <div className="flex items-center gap-2.5 px-2">
+        <div className="grid h-9 w-9 place-items-center rounded-xl bg-neutral-900 text-white">
+          <Icon name="sparkle" className="h-4 w-4" />
+        </div>
+        <span className="text-sm font-semibold tracking-tight text-neutral-900">
+          Catalog OS
         </span>
       </div>
-      <p className="mt-3 text-3xl font-semibold tracking-tight text-stone-950">
+
+      <nav className="mt-8 flex-1 space-y-1">
+        {items.map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            onClick={onNavigate}
+            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+              item.active
+                ? "bg-neutral-900 text-white"
+                : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+            }`}
+          >
+            <Icon name={item.icon} className="h-4 w-4" />
+            {item.label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="border-t border-neutral-200 pt-4">
+        <div className="flex items-center gap-3 rounded-lg p-2">
+          <div className="grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-sm font-semibold text-white">
+            N
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium text-neutral-900">Nina</p>
+            <p className="truncate text-xs text-neutral-500">Admin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ icon, label, value, hint }) {
+  return (
+    <div className="rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-neutral-300">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-medium text-neutral-500">{label}</span>
+        <div className="grid h-9 w-9 place-items-center rounded-lg bg-neutral-100 text-neutral-600">
+          <Icon name={icon} className="h-4 w-4" />
+        </div>
+      </div>
+      <p className="mt-4 text-3xl font-semibold tracking-tight text-neutral-900">
         {value}
       </p>
-      <p className="mt-1 text-xs text-stone-500">{hint}</p>
+      <p className="mt-1 text-xs text-neutral-500">{hint}</p>
     </div>
   );
 }
@@ -165,7 +239,7 @@ function StatCard({ icon, label, value, hint }) {
 function Field({ label, children, className = "" }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500">
+      <span className="mb-1.5 block text-xs font-medium text-neutral-700">
         {label}
       </span>
       {children}
@@ -189,18 +263,21 @@ export default function ProductsPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // UI-only state
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [genderFilter, setGenderFilter] = useState("all");
   const [dragActive, setDragActive] = useState(false);
 
+  const [formOpen, setFormOpen] = useState(false);
+  const [formMounted, setFormMounted] = useState(false);
+  const [formVisible, setFormVisible] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const isEditing = Boolean(editingId);
 
   const fieldClass =
-    "w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 shadow-sm outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-500/10";
+    "w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-400 focus:ring-4 focus:ring-neutral-900/5";
 
-  // CREATE IMAGE PREVIEWS
   useEffect(() => {
     const urls = selectedImages.map((file) => URL.createObjectURL(file));
     setPreviewUrls(urls);
@@ -209,7 +286,6 @@ export default function ProductsPage() {
     };
   }, [selectedImages]);
 
-  // READ ALL PRODUCTS
   const fetchProducts = async () => {
     try {
       setFetching(true);
@@ -231,13 +307,38 @@ export default function ProductsPage() {
     fetchProducts();
   }, []);
 
-  // HANDLE INPUT
+  useEffect(() => {
+    if (formOpen) {
+      setFormMounted(true);
+      const id = requestAnimationFrame(() => setFormVisible(true));
+      return () => cancelAnimationFrame(id);
+    }
+    setFormVisible(false);
+    const t = setTimeout(() => setFormMounted(false), 300);
+    return () => clearTimeout(t);
+  }, [formOpen]);
+
+  useEffect(() => {
+    document.body.style.overflow = formOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [formOpen]);
+
+  useEffect(() => {
+    if (!formOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setFormOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [formOpen]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  // AUTO GENERATE SLUG FROM NAME
   const handleNameChange = (e) => {
     const name = e.target.value;
     setForm((prev) => ({
@@ -253,7 +354,6 @@ export default function ProductsPage() {
     }));
   };
 
-  // SHARED VALIDATION + ADDITION FOR FILES
   const addImages = (files) => {
     if (!files.length) return;
     let hasInvalid = false;
@@ -286,14 +386,12 @@ export default function ProductsPage() {
     if (!hasInvalid) setError("");
   };
 
-  // HANDLE IMAGE SELECTION
   const handleImageChange = (e) => {
     const files = Array.from(e.target.files || []);
     addImages(files);
     e.target.value = "";
   };
 
-  // HANDLE DRAG & DROP
   const handleDrop = (e) => {
     e.preventDefault();
     setDragActive(false);
@@ -301,12 +399,10 @@ export default function ProductsPage() {
     addImages(files);
   };
 
-  // REMOVE SELECTED IMAGE
   const removeSelectedImage = (index) => {
     setSelectedImages((prev) => prev.filter((_, i) => i !== index));
   };
 
-  // MARK EXISTING IMAGE FOR REMOVAL
   const removeExistingImage = (publicId) => {
     setExistingImages((prev) =>
       prev.filter((image) => image.publicId !== publicId)
@@ -314,7 +410,6 @@ export default function ProductsPage() {
     setImagesToRemove((prev) => [...prev, publicId]);
   };
 
-  // CREATE / UPDATE PRODUCT
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -363,8 +458,7 @@ export default function ProductsPage() {
           ? "Product updated successfully!"
           : "Product created successfully!"
       );
-
-      resetForm();
+      setFormOpen(false);
       await fetchProducts();
     } catch (err) {
       setError(err.message);
@@ -373,7 +467,22 @@ export default function ProductsPage() {
     }
   };
 
-  // EDIT PRODUCT
+  const resetForm = () => {
+    setForm(initialForm);
+    setEditingId(null);
+    setSelectedImages([]);
+    setExistingImages([]);
+    setImagesToRemove([]);
+    setDragActive(false);
+  };
+
+  const handleAddNew = () => {
+    resetForm();
+    setError("");
+    setSuccess("");
+    setFormOpen(true);
+  };
+
   const handleEdit = (product) => {
     setEditingId(product._id);
     setForm({
@@ -390,27 +499,9 @@ export default function ProductsPage() {
     setImagesToRemove([]);
     setError("");
     setSuccess("");
-    scrollToForm();
+    setFormOpen(true);
   };
 
-  // RESET FORM
-  const resetForm = () => {
-    setForm(initialForm);
-    setEditingId(null);
-    setSelectedImages([]);
-    setExistingImages([]);
-    setImagesToRemove([]);
-    setDragActive(false);
-  };
-
-  // CANCEL EDIT
-  const handleCancelEdit = () => {
-    resetForm();
-    setError("");
-    setSuccess("");
-  };
-
-  // DELETE PRODUCT
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this product?"
@@ -435,13 +526,6 @@ export default function ProductsPage() {
     }
   };
 
-  const scrollToForm = () => {
-    document
-      .getElementById("product-form")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  // DERIVED DATA
   const stats = useMemo(() => {
     const brands = new Set(products.map((p) => p.brand).filter(Boolean));
     const categories = new Set(
@@ -487,270 +571,439 @@ export default function ProductsPage() {
   const imageCount = existingImages.length + selectedImages.length;
 
   return (
-    <main className="min-h-screen bg-[#f6f1ea] text-stone-950">
-      {/* HERO */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-[#2b0a08] via-[#8a230a] to-[#ff7c1a]">
-        <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-orange-300/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 left-1/4 h-96 w-96 rounded-full bg-red-500/25 blur-3xl" />
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+      {/* DESKTOP SIDEBAR */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-neutral-200 bg-white p-4 lg:block">
+        <SidebarContent />
+      </aside>
 
-        <div className="relative mx-auto max-w-7xl px-5 pt-6 md:px-10">
-          {/* NAV */}
-          <nav className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-white/15 text-white ring-1 ring-white/25">
-                <Icon name="sparkle" className="h-5 w-5" />
+      {/* MOBILE SIDEBAR */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="absolute inset-0 bg-neutral-950/30"
+            onClick={() => setSidebarOpen(false)}
+          />
+          <aside className="absolute inset-y-0 left-0 w-64 bg-white p-4 shadow-xl">
+            <SidebarContent onNavigate={() => setSidebarOpen(false)} />
+          </aside>
+        </div>
+      )}
+
+      {/* MAIN AREA */}
+      <div className="lg:pl-60">
+        {/* TOP NAVBAR */}
+        <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white/80 backdrop-blur">
+          <div className="flex items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Open menu"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-neutral-600 transition hover:bg-neutral-100 lg:hidden"
+            >
+              <Icon name="menu" className="h-5 w-5" />
+            </button>
+
+            <nav className="flex min-w-0 flex-1 items-center gap-1.5 text-xs text-neutral-400">
+              <span className="hidden sm:inline">Catalog</span>
+              <span className="hidden sm:inline">/</span>
+              <span className="truncate text-neutral-700">Products</span>
+            </nav>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Notifications"
+                className="relative grid h-9 w-9 place-items-center rounded-lg text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
+              >
+                <Icon name="bell" className="h-4 w-4" />
+                <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-orange-500" />
+              </button>
+
+              <button
+                type="button"
+                aria-label="Log out"
+                className="hidden h-9 w-9 place-items-center rounded-lg text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900 sm:grid"
+              >
+                <Icon name="logout" className="h-4 w-4" />
+              </button>
+
+              <div className="ml-1 grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-sm font-semibold text-white">
+                N
               </div>
-              <span className="hidden text-sm font-semibold tracking-[0.18em] text-white/80 sm:block">
-                CATALOG OS
-              </span>
             </div>
+          </div>
+        </header>
 
-            <div className="hidden items-center gap-1 rounded-full bg-white/10 p-1 ring-1 ring-white/15 md:flex">
-              {["Dashboard", "Products", "Media", "Activity", "Reports"].map(
-                (item) => (
-                  <span
-                    key={item}
-                    className={`cursor-default rounded-full px-4 py-2 text-xs font-semibold transition ${
-                      item === "Products"
-                        ? "bg-white text-stone-950"
-                        : "text-white/70 hover:bg-white/10 hover:text-white"
-                    }`}
-                  >
-                    {item}
-                  </span>
-                )
-              )}
+        <main className="px-5 py-8 lg:px-8">
+          {/* PAGE HEADER */}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">
+                Products
+              </h1>
+              <p className="mt-1 text-sm text-neutral-500">
+                {stats.total} {stats.total === 1 ? "product" : "products"} in
+                your catalog
+              </p>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                aria-label="Notifications"
-                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 transition hover:bg-white/20"
+                onClick={fetchProducts}
+                className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-50"
               >
-                <Icon name="bell" className="h-4 w-4" />
+                <Icon name="refresh" className="h-4 w-4" />
+                Refresh
               </button>
-              <div className="grid h-10 w-10 place-items-center rounded-full bg-white text-sm font-bold text-stone-900 ring-2 ring-white/40">
-                N
-              </div>
-            </div>
-          </nav>
-
-          {/* HERO CONTENT */}
-          <div className="relative mt-10 grid gap-8 pb-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-            <div>
-              <p className="text-sm font-medium text-orange-200/90">
-                Track your products, media, and catalog activity
-              </p>
-              <h1 className="mt-3 text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-5xl">
-                Welcome back,
-                <br />
-                to your catalog!
-              </h1>
-
-              <div className="mt-7 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={scrollToForm}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-stone-950 shadow-lg shadow-black/10 transition hover:bg-orange-50"
-                >
-                  <Icon name="plus" className="h-4 w-4" />
-                  Add product
-                </button>
-                <button
-                  type="button"
-                  onClick={fetchProducts}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
-                >
-                  <Icon name="refresh" className="h-4 w-4" />
-                  Sync catalog
-                </button>
-              </div>
-            </div>
-
-            {/* GLASS CATALOG CARD */}
-            <div className="relative">
-              <div className="rounded-[28px] border border-white/20 bg-white/15 p-5 shadow-2xl shadow-black/20 backdrop-blur-xl">
-                <div className="flex items-center justify-between text-xs font-semibold tracking-[0.14em] text-white/70">
-                  <span>•••• {String(stats.total).padStart(4, "0")}</span>
-                  <span>CATALOG</span>
-                </div>
-
-                <p className="mt-6 text-4xl font-semibold tracking-tight text-white">
-                  {stats.total}
-                </p>
-                <p className="text-sm text-white/60">products in workspace</p>
-
-                <div className="mt-5 grid grid-cols-2 gap-3 text-sm">
-                  <div className="rounded-2xl bg-black/15 p-3">
-                    <p className="text-white/55">Images</p>
-                    <p className="mt-1 font-semibold text-white">
-                      {stats.images}
-                    </p>
-                  </div>
-                  <div className="rounded-2xl bg-black/15 p-3">
-                    <p className="text-white/55">Brands</p>
-                    <p className="mt-1 font-semibold text-white">
-                      {stats.brands}
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={handleAddNew}
+                className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800"
+              >
+                <Icon name="plus" className="h-4 w-4" />
+                Add product
+              </button>
             </div>
           </div>
-        </div>
-      </header>
 
-      {/* OVERLAPPING STAT CARDS */}
-      <div className="relative mx-auto -mt-16 max-w-7xl px-4 md:px-8">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <StatCard
-            icon="package"
-            label="Products"
-            value={stats.total}
-            hint="Total catalog records"
-          />
-          <StatCard
-            icon="image"
-            label="Images"
-            value={stats.images}
-            hint="Uploaded media"
-          />
-          <StatCard
-            icon="tag"
-            label="Brands"
-            value={stats.brands}
-            hint="Unique brand names"
-          />
-          <StatCard
-            icon="users"
-            label="Categories"
-            value={stats.categories}
-            hint="Active product groups"
-          />
-        </div>
+          {/* ALERTS */}
+          {(error || success) && (
+            <div className="mt-6 space-y-3">
+              {error && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                >
+                  <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
+              {success && (
+                <div
+                  role="status"
+                  className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
+                >
+                  <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{success}</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* STATS */}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <StatCard
+              icon="package"
+              label="Products"
+              value={stats.total}
+              hint="Total catalog records"
+            />
+            <StatCard
+              icon="image"
+              label="Images"
+              value={stats.images}
+              hint="Uploaded media"
+            />
+            <StatCard
+              icon="tag"
+              label="Brands"
+              value={stats.brands}
+              hint="Unique brand names"
+            />
+            <StatCard
+              icon="users"
+              label="Categories"
+              value={stats.categories}
+              hint="Active product groups"
+            />
+          </div>
+
+          {/* LIBRARY */}
+          <section className="mt-8 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+            <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 p-4">
+              <div className="relative min-w-[200px] flex-1">
+                <Icon
+                  name="search"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                />
+                <input
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search products, brands, slugs..."
+                  className="w-full rounded-lg border border-neutral-200 bg-neutral-50 py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-neutral-400 focus:border-neutral-400 focus:bg-white focus:ring-4 focus:ring-neutral-900/5"
+                />
+              </div>
+
+              <select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                aria-label="Filter by category"
+                className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-4 focus:ring-neutral-900/5"
+              >
+                <option value="all">All categories</option>
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={genderFilter}
+                onChange={(e) => setGenderFilter(e.target.value)}
+                aria-label="Filter by gender"
+                className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-4 focus:ring-neutral-900/5"
+              >
+                <option value="all">All genders</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Unisex">Unisex</option>
+              </select>
+            </div>
+
+            <div className="p-4">
+              {fetching ? (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {Array.from({ length: 6 }).map((_, index) => (
+                    <div
+                      key={index}
+                      className="overflow-hidden rounded-xl border border-neutral-200 bg-white"
+                    >
+                      <div className="aspect-[4/3] animate-pulse bg-neutral-100" />
+                      <div className="space-y-2 p-4">
+                        <div className="h-4 w-2/3 animate-pulse rounded bg-neutral-100" />
+                        <div className="h-3 w-1/3 animate-pulse rounded bg-neutral-100" />
+                        <div className="h-3 w-full animate-pulse rounded bg-neutral-100" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : filteredProducts.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                  <div className="grid h-12 w-12 place-items-center rounded-xl bg-neutral-100 text-neutral-500">
+                    <Icon name="package" className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 text-sm font-semibold text-neutral-900">
+                    {products.length === 0
+                      ? "No products yet"
+                      : "No products match your filters"}
+                  </h3>
+                  <p className="mt-1 max-w-xs text-sm text-neutral-500">
+                    {products.length === 0
+                      ? "Add your first product to start building the catalog."
+                      : "Try adjusting your search or filter criteria."}
+                  </p>
+                  {products.length === 0 && (
+                    <button
+                      type="button"
+                      onClick={handleAddNew}
+                      className="mt-5 inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800"
+                    >
+                      <Icon name="plus" className="h-4 w-4" />
+                      Add product
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredProducts.map((product) => {
+                    const image =
+                      product.mainImage || product.images?.[0]?.url;
+
+                    return (
+                      <article
+                        key={product._id}
+                        className="group overflow-hidden rounded-xl border border-neutral-200 bg-white transition hover:border-neutral-300 hover:shadow-sm"
+                      >
+                        <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+                          {image ? (
+                            <img
+                              src={image}
+                              alt={product.name}
+                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div className="grid h-full place-items-center text-neutral-300">
+                              <Icon name="image" className="h-8 w-8" />
+                            </div>
+                          )}
+
+                          <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                            <span className="rounded-md bg-white/95 px-2 py-0.5 text-[11px] font-medium text-neutral-700 backdrop-blur">
+                              {product.category || "Uncategorized"}
+                            </span>
+                            <span className="rounded-md bg-neutral-900/80 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur">
+                              {product.gender || "Unisex"}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="p-4">
+                          <div className="min-w-0">
+                            <h3 className="truncate text-sm font-semibold text-neutral-900">
+                              {product.name}
+                            </h3>
+                            <p className="mt-0.5 truncate text-xs text-neutral-500">
+                              {product.brand}
+                            </p>
+                          </div>
+
+                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-neutral-500">
+                            {product.shortDescription}
+                          </p>
+
+                          <div className="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3">
+                            <span className="text-[11px] font-medium text-neutral-400">
+                              {product.images?.length || 0} images
+                            </span>
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => handleEdit(product)}
+                                aria-label={`Edit ${product.name}`}
+                                className="grid h-8 w-8 place-items-center rounded-lg text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
+                              >
+                                <Icon name="edit" className="h-4 w-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(product._id)}
+                                aria-label={`Delete ${product.name}`}
+                                className="grid h-8 w-8 place-items-center rounded-lg text-neutral-500 transition hover:bg-red-50 hover:text-red-600"
+                              >
+                                <Icon name="trash" className="h-4 w-4" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </section>
+        </main>
       </div>
 
-      {/* ALERTS */}
-      <div className="mx-auto mt-6 max-w-7xl space-y-3 px-4 md:px-8">
-        {error && (
+      {/* PRODUCT FORM DRAWER */}
+      {formMounted && (
+        <div className="fixed inset-0 z-50">
           <div
-            role="alert"
-            className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 shadow-sm"
-          >
-            <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-        {success && (
-          <div
-            role="status"
-            className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 shadow-sm"
-          >
-            <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{success}</span>
-          </div>
-        )}
-      </div>
+            className={`absolute inset-0 bg-neutral-950/30 transition-opacity duration-300 ${
+              formVisible ? "opacity-100" : "opacity-0"
+            }`}
+            onClick={() => setFormOpen(false)}
+          />
 
-      {/* WORKSPACE */}
-      <div className="mx-auto mt-6 max-w-7xl px-4 pb-16 md:px-8">
-        <div className="grid gap-6 xl:grid-cols-[440px_minmax(0,1fr)]">
-          {/* PRODUCT FORM */}
-          <section
-            id="product-form"
-            className="self-start rounded-[28px] bg-white p-6 shadow-[0_18px_40px_-25px_rgba(120,50,0,0.35)] ring-1 ring-stone-200/70 md:p-7"
+          <aside
+            className={`absolute inset-y-0 right-0 flex w-full max-w-xl flex-col bg-white shadow-2xl transition-transform duration-300 ease-out ${
+              formVisible ? "translate-x-0" : "translate-x-full"
+            }`}
           >
-            <div className="flex items-start justify-between gap-4">
+            <header className="flex items-start justify-between gap-4 border-b border-neutral-200 px-6 py-5">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-600">
+                <p className="text-xs font-medium text-orange-600">
                   {isEditing ? "Editing product" : "New product"}
                 </p>
-                <h2 className="mt-1 text-2xl font-semibold tracking-tight">
+                <h2 className="mt-0.5 text-lg font-semibold tracking-tight text-neutral-900">
                   {isEditing ? "Update product" : "Add new product"}
                 </h2>
-                <p className="mt-1 text-sm text-stone-500">
-                  Fill in the details and upload up to 10 images.
-                </p>
               </div>
-              <span className="shrink-0 rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">
-                {imageCount}/10
-              </span>
-            </div>
+              <button
+                type="button"
+                onClick={() => setFormOpen(false)}
+                aria-label="Close"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700"
+              >
+                <Icon name="x" className="h-4 w-4" />
+              </button>
+            </header>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <Field label="Product name">
-                  <input
-                    name="name"
-                    value={form.name}
-                    onChange={handleNameChange}
-                    placeholder="e.g. Aurora Runner"
-                    required
-                    className={fieldClass}
-                  />
-                </Field>
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-1 flex-col overflow-hidden"
+            >
+              <div className="flex-1 space-y-5 overflow-y-auto px-6 py-6">
+                <div className="grid grid-cols-2 gap-4">
+                  <Field label="Product name">
+                    <input
+                      name="name"
+                      value={form.name}
+                      onChange={handleNameChange}
+                      placeholder="e.g. Aurora Runner"
+                      required
+                      className={fieldClass}
+                    />
+                  </Field>
 
-                <Field label="Slug">
-                  <input
-                    name="slug"
-                    value={form.slug}
-                    onChange={handleChange}
-                    placeholder="aurora-runner"
-                    required
-                    className={fieldClass}
-                  />
-                </Field>
+                  <Field label="Slug">
+                    <input
+                      name="slug"
+                      value={form.slug}
+                      onChange={handleChange}
+                      placeholder="aurora-runner"
+                      required
+                      className={fieldClass}
+                    />
+                  </Field>
+                </div>
 
-                <Field label="Brand">
-                  <input
-                    name="brand"
-                    value={form.brand}
-                    onChange={handleChange}
-                    placeholder="Brand name"
-                    required
-                    className={fieldClass}
-                  />
-                </Field>
+                <div className="grid grid-cols-2 gap-4">
+                  <Field label="Brand">
+                    <input
+                      name="brand"
+                      value={form.brand}
+                      onChange={handleChange}
+                      placeholder="Brand name"
+                      required
+                      className={fieldClass}
+                    />
+                  </Field>
 
-                <Field label="Category">
-                  <input
-                    name="category"
-                    value={form.category}
-                    onChange={handleChange}
-                    placeholder="Sneakers"
-                    required
-                    className={fieldClass}
-                  />
-                </Field>
+                  <Field label="Category">
+                    <input
+                      name="category"
+                      value={form.category}
+                      onChange={handleChange}
+                      placeholder="Sneakers"
+                      required
+                      className={fieldClass}
+                    />
+                  </Field>
+                </div>
 
-                <Field label="Gender">
-                  <select
-                    name="gender"
-                    value={form.gender}
-                    onChange={handleChange}
-                    required
-                    className={fieldClass}
-                  >
-                    <option value="">Select gender</option>
-                    <option value="Men">Men</option>
-                    <option value="Women">Women</option>
-                    <option value="Unisex">Unisex</option>
-                  </select>
-                </Field>
+                <div className="grid grid-cols-2 gap-4">
+                  <Field label="Gender">
+                    <select
+                      name="gender"
+                      value={form.gender}
+                      onChange={handleChange}
+                      required
+                      className={fieldClass}
+                    >
+                      <option value="">Select gender</option>
+                      <option value="Men">Men</option>
+                      <option value="Women">Women</option>
+                      <option value="Unisex">Unisex</option>
+                    </select>
+                  </Field>
 
-                <Field label="Short description">
-                  <input
-                    name="shortDescription"
-                    value={form.shortDescription}
-                    onChange={handleChange}
-                    placeholder="One-line summary"
-                    required
-                    className={fieldClass}
-                  />
-                </Field>
+                  <Field label="Short description">
+                    <input
+                      name="shortDescription"
+                      value={form.shortDescription}
+                      onChange={handleChange}
+                      placeholder="One-line summary"
+                      required
+                      className={fieldClass}
+                    />
+                  </Field>
+                </div>
 
-                <Field label="Full description" className="sm:col-span-2">
+                <Field label="Full description">
                   <textarea
                     name="fullDescription"
                     value={form.fullDescription}
@@ -758,134 +1011,130 @@ export default function ProductsPage() {
                     placeholder="Write a detailed description..."
                     rows={4}
                     required
-                    className={`${fieldClass} min-h-[120px] resize-y`}
+                    className={`${fieldClass} min-h-[110px] resize-y`}
                   />
                 </Field>
-              </div>
 
-              {/* IMAGE UPLOAD */}
-              <div>
-                <div className="mb-2 flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-stone-800">
-                    Product images
-                  </h3>
-                  <span className="text-xs text-stone-500">
-                    Max 10 · 10MB each
-                  </span>
-                </div>
-
-                <label
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setDragActive(true);
-                  }}
-                  onDragLeave={() => setDragActive(false)}
-                  onDrop={handleDrop}
-                  className={`group relative flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed p-6 text-center transition ${
-                    dragActive
-                      ? "border-orange-500 bg-orange-50"
-                      : "border-stone-200 bg-stone-50 hover:border-orange-300 hover:bg-orange-50/50"
-                  }`}
-                >
-                  <input
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    onChange={handleImageChange}
-                    className="sr-only"
-                  />
-                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-orange-600 shadow-sm ring-1 ring-stone-200 transition group-hover:scale-105">
-                    <Icon name="upload" className="h-5 w-5" />
-                  </div>
-                  <p className="mt-3 text-sm font-semibold text-stone-800">
-                    Drop images here or click to upload
-                  </p>
-                  <p className="mt-1 text-xs text-stone-500">
-                    PNG, JPG, WEBP · multiple selection supported
-                  </p>
-                </label>
-              </div>
-
-              {/* EXISTING IMAGES */}
-              {existingImages.length > 0 && (
                 <div>
-                  <div className="mb-3 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-stone-800">
-                      Existing images
+                  <div className="mb-2 flex items-center justify-between">
+                    <h3 className="text-sm font-medium text-neutral-900">
+                      Product images
                     </h3>
-                    <span className="text-xs text-stone-500">
-                      {existingImages.length} saved
+                    <span className="text-xs text-neutral-500">
+                      {imageCount}/10
                     </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-3">
-                    {existingImages.map((image) => (
-                      <div
-                        key={image.publicId}
-                        className="group relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-50"
-                      >
-                        <img
-                          src={image.url}
-                          alt="Product"
-                          className="h-24 w-full object-cover"
-                        />
-                        <button
-                          type="button"
-                          aria-label="Remove existing image"
-                          onClick={() =>
-                            removeExistingImage(image.publicId)
-                          }
-                          className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-stone-950/80 text-white transition hover:bg-red-600"
-                        >
-                          <Icon name="x" className="h-4 w-4" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
 
-              {/* NEW PREVIEWS */}
-              {previewUrls.length > 0 && (
-                <div>
-                  <div className="mb-3 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-stone-800">
-                      New image previews
-                    </h3>
-                    <span className="text-xs text-stone-500">
-                      {previewUrls.length} ready
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-3">
-                    {previewUrls.map((url, index) => (
-                      <div
-                        key={url}
-                        className="group relative overflow-hidden rounded-2xl border border-stone-200 bg-stone-50"
-                      >
-                        <img
-                          src={url}
-                          alt="New product preview"
-                          className="h-24 w-full object-cover"
-                        />
-                        <button
-                          type="button"
-                          aria-label="Remove selected image"
-                          onClick={() => removeSelectedImage(index)}
-                          className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-stone-950/80 text-white transition hover:bg-red-600"
-                        >
-                          <Icon name="x" className="h-4 w-4" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
+                  <label
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setDragActive(true);
+                    }}
+                    onDragLeave={() => setDragActive(false)}
+                    onDrop={handleDrop}
+                    className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition ${
+                      dragActive
+                        ? "border-orange-400 bg-orange-50"
+                        : "border-neutral-200 bg-neutral-50 hover:border-neutral-300 hover:bg-neutral-100"
+                    }`}
+                  >
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleImageChange}
+                      className="sr-only"
+                    />
+                    <div className="grid h-10 w-10 place-items-center rounded-lg bg-white text-neutral-500 shadow-sm ring-1 ring-neutral-200">
+                      <Icon name="upload" className="h-4 w-4" />
+                    </div>
+                    <p className="mt-3 text-sm font-medium text-neutral-700">
+                      Drop images here or click to upload
+                    </p>
+                    <p className="mt-1 text-xs text-neutral-500">
+                      PNG, JPG, WEBP · up to 10MB each
+                    </p>
+                  </label>
                 </div>
-              )}
 
-              {/* BUTTONS */}
-              <div className="flex flex-wrap gap-3 pt-2">
+                {existingImages.length > 0 && (
+                  <div>
+                    <div className="mb-2 flex items-center justify-between">
+                      <h3 className="text-sm font-medium text-neutral-900">
+                        Existing images
+                      </h3>
+                      <span className="text-xs text-neutral-500">
+                        {existingImages.length} saved
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-3">
+                      {existingImages.map((image) => (
+                        <div
+                          key={image.publicId}
+                          className="group relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50"
+                        >
+                          <img
+                            src={image.url}
+                            alt="Product"
+                            className="h-24 w-full object-cover"
+                          />
+                          <button
+                            type="button"
+                            aria-label="Remove existing image"
+                            onClick={() =>
+                              removeExistingImage(image.publicId)
+                            }
+                            className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-neutral-950/80 text-white opacity-0 transition group-hover:opacity-100 hover:bg-red-600"
+                          >
+                            <Icon name="x" className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {previewUrls.length > 0 && (
+                  <div>
+                    <div className="mb-2 flex items-center justify-between">
+                      <h3 className="text-sm font-medium text-neutral-900">
+                        New image previews
+                      </h3>
+                      <span className="text-xs text-neutral-500">
+                        {previewUrls.length} ready
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-3">
+                      {previewUrls.map((url, index) => (
+                        <div
+                          key={url}
+                          className="group relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50"
+                        >
+                          <img
+                            src={url}
+                            alt="New product preview"
+                            className="h-24 w-full object-cover"
+                          />
+                          <button
+                            type="button"
+                            aria-label="Remove selected image"
+                            onClick={() => removeSelectedImage(index)}
+                            className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-neutral-950/80 text-white opacity-0 transition group-hover:opacity-100 hover:bg-red-600"
+                          >
+                            <Icon name="x" className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <footer className="flex items-center gap-3 border-t border-neutral-200 bg-neutral-50 px-6 py-4">
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-stone-950 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-black/10 transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {loading ? (
                     "Please wait..."
@@ -899,203 +1148,18 @@ export default function ProductsPage() {
                     </>
                   )}
                 </button>
-
-                {isEditing && (
-                  <button
-                    type="button"
-                    onClick={handleCancelEdit}
-                    className="inline-flex items-center justify-center rounded-full border border-stone-200 bg-white px-6 py-3 text-sm font-semibold text-stone-700 transition hover:bg-stone-50"
-                  >
-                    Cancel
-                  </button>
-                )}
-              </div>
-            </form>
-          </section>
-
-          {/* PRODUCT LIBRARY */}
-          <section className="min-w-0">
-            <div className="rounded-[28px] bg-white p-5 shadow-[0_18px_40px_-25px_rgba(120,50,0,0.35)] ring-1 ring-stone-200/70 md:p-6">
-              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-600">
-                    Product library
-                  </p>
-                  <h2 className="mt-1 text-2xl font-semibold tracking-tight">
-                    All products{" "}
-                    <span className="text-stone-400">
-                      ({filteredProducts.length}
-                      {filteredProducts.length !== products.length
-                        ? ` / ${products.length}`
-                        : ""}
-                      )
-                    </span>
-                  </h2>
-                </div>
-
                 <button
                   type="button"
-                  onClick={fetchProducts}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-stone-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-stone-800"
+                  onClick={() => setFormOpen(false)}
+                  className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-50"
                 >
-                  <Icon name="refresh" className="h-4 w-4" />
-                  Refresh
+                  Cancel
                 </button>
-              </div>
-
-              {/* FILTERS */}
-              <div className="mt-5 grid gap-3 md:grid-cols-[1fr_auto_auto]">
-                <div className="relative">
-                  <Icon
-                    name="search"
-                    className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"
-                  />
-                  <input
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search products, brands, slugs..."
-                    className="w-full rounded-full border border-stone-200 bg-stone-50 py-3 pl-11 pr-4 text-sm outline-none transition placeholder:text-stone-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
-                  />
-                </div>
-
-                <select
-                  value={categoryFilter}
-                  onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="rounded-full border border-stone-200 bg-stone-50 px-4 py-3 text-sm outline-none focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
-                >
-                  <option value="all">All categories</option>
-                  {categories.map((category) => (
-                    <option key={category} value={category}>
-                      {category}
-                    </option>
-                  ))}
-                </select>
-
-                <select
-                  value={genderFilter}
-                  onChange={(e) => setGenderFilter(e.target.value)}
-                  className="rounded-full border border-stone-200 bg-stone-50 px-4 py-3 text-sm outline-none focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-500/10"
-                >
-                  <option value="all">All genders</option>
-                  <option value="Men">Men</option>
-                  <option value="Women">Women</option>
-                  <option value="Unisex">Unisex</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="mt-5">
-              {fetching ? (
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {Array.from({ length: 4 }).map((_, index) => (
-                    <div
-                      key={index}
-                      className="h-80 animate-pulse rounded-3xl bg-white ring-1 ring-stone-200/70"
-                    />
-                  ))}
-                </div>
-              ) : filteredProducts.length === 0 ? (
-                <div className="rounded-3xl border border-dashed border-stone-300 bg-white/70 p-10 text-center">
-                  <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-orange-50 text-orange-600">
-                    <Icon name="package" className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-4 text-lg font-semibold">
-                    {products.length === 0
-                      ? "No products yet"
-                      : "No products match your filters"}
-                  </h3>
-                  <p className="mx-auto mt-1 max-w-sm text-sm text-stone-500">
-                    {products.length === 0
-                      ? "Add your first product using the form to start building the catalog."
-                      : "Try changing the search term, category, or gender filter."}
-                  </p>
-                </div>
-              ) : (
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {filteredProducts.map((product) => {
-                    const image =
-                      product.mainImage || product.images?.[0]?.url;
-
-                    return (
-                      <article
-                        key={product._id}
-                        className="group overflow-hidden rounded-3xl bg-white shadow-[0_18px_40px_-25px_rgba(120,50,0,0.35)] ring-1 ring-stone-200/70 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_50px_-25px_rgba(120,50,0,0.5)]"
-                      >
-                        <div className="relative h-44 overflow-hidden bg-stone-100">
-                          {image ? (
-                            <img
-                              src={image}
-                              alt={product.name}
-                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                            />
-                          ) : (
-                            <div className="grid h-full place-items-center text-stone-300">
-                              <Icon name="image" className="h-10 w-10" />
-                            </div>
-                          )}
-
-                          <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-                            <span className="rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-stone-700 backdrop-blur">
-                              {product.category || "Uncategorized"}
-                            </span>
-                            <span className="rounded-full bg-stone-950/80 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur">
-                              {product.gender || "Unisex"}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="p-5">
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <h3 className="truncate text-lg font-bold tracking-tight">
-                                {product.name}
-                              </h3>
-                              <p className="mt-1 text-sm text-stone-500">
-                                {product.brand}
-                              </p>
-                            </div>
-                            <span className="shrink-0 rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">
-                              {product.images?.length || 0} images
-                            </span>
-                          </div>
-
-                          <p className="mt-3 line-clamp-2 text-sm leading-6 text-stone-600">
-                            {product.shortDescription}
-                          </p>
-
-                          <div className="mt-4 flex items-center gap-2 rounded-xl bg-stone-50 px-3 py-2 text-xs text-stone-500">
-                            <Icon name="tag" className="h-3.5 w-3.5" />
-                            <span className="truncate">{product.slug}</span>
-                          </div>
-
-                          <div className="mt-5 flex gap-2">
-                            <button
-                              type="button"
-                              onClick={() => handleEdit(product)}
-                              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-stone-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-stone-800"
-                            >
-                              <Icon name="edit" className="h-4 w-4" />
-                              Edit
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDelete(product._id)}
-                              className="inline-flex items-center justify-center gap-2 rounded-full border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 transition hover:bg-red-100"
-                            >
-                              <Icon name="trash" className="h-4 w-4" />
-                              Delete
-                            </button>
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </section>
+              </footer>
+            </form>
+          </aside>
         </div>
-      </div>
-    </main>
+      )}
+    </div>
   );
 }
