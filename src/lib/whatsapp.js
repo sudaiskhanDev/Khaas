@@ -2,7 +2,7 @@
 // Pakistan country code 92 ke saath
 // Number mein +, spaces ya dashes nahi hone chahiye.
 
-export const WHATSAPP_NUMBER = "923129169799";
+export const WHATSAPP_NUMBER = "923189729476";
 
 // Generate WhatsApp message for a product
 
