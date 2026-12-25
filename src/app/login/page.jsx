@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -17,32 +16,27 @@ import {
 const LoginPage = () => {
   const router = useRouter();
 
-  // Form states
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
 
-  // UI states
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // Handle input changes
+  // ======================================
+  // HANDLERS
+  // ======================================
+
   const handleChange = (e) => {
     const { name, value } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
+    setFormData((prev) => ({ ...prev, [name]: value }));
     setError("");
     setSuccess("");
   };
 
-  // Handle login
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -52,7 +46,6 @@ const LoginPage = () => {
     const email = formData.email.trim().toLowerCase();
     const password = formData.password;
 
-    // Basic validation
     if (!email || !password) {
       setError("Please enter your email and password.");
       return;
@@ -63,14 +56,9 @@ const LoginPage = () => {
 
       const response = await fetch("/api/auth/login", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({
-          email,
-          password,
-        }),
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await response.json();
@@ -83,65 +71,79 @@ const LoginPage = () => {
 
       setSuccess("Login successful! Redirecting...");
 
-      // Clear password from form state
-      setFormData({
-        email: "",
-        password: "",
-      });
+      setFormData({ email: "", password: "" });
 
-      // Redirect to admin dashboard
       setTimeout(() => {
         router.replace("/admin/dashboard");
       }, 800);
-
     } catch (err) {
       console.error("Login Error:", err);
-
       setError(
         err.message || "Something went wrong. Please try again."
       );
-
     } finally {
       setLoading(false);
     }
   };
 
+  const inputClass =
+    "h-12 w-full rounded-xl border border-neutral-200 bg-white pl-11 pr-4 text-sm text-neutral-950 outline-none transition-all duration-200 placeholder:text-neutral-400 hover:border-neutral-300 focus:border-[#B8955B] focus:ring-4 focus:ring-[#B8955B]/15 disabled:cursor-not-allowed disabled:bg-neutral-50";
+
+  // ======================================
+  // UI
+  // ======================================
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-4 py-10 sm:px-6 lg:px-8">
+    <main className="flex min-h-screen items-center justify-center bg-white px-4 py-10 sm:px-6 lg:px-8">
 
-      {/* Login Container */}
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-[0_24px_70px_-40px_rgba(0,0,0,0.2)] lg:grid-cols-2">
 
-      <div className="grid w-full max-w-5xl overflow-hidden border border-neutral-200 bg-white lg:grid-cols-2">
+        {/* ======================================
+            LEFT — BRAND / VISUAL PANEL
+            (Hero / About cream frame style)
+        ====================================== */}
 
-        {/* LEFT SIDE - BRAND SECTION */}
+        <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F5EFE3] via-[#EFE9DC] to-[#E5DAC5] p-10 lg:flex xl:p-14">
 
-        <section className="hidden flex-col justify-between border-r border-neutral-200 bg-neutral-50 p-10 lg:flex xl:p-14">
+          {/* Soft gold glows */}
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#B8955B]/20 blur-3xl"
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-[#B8955B]/15 blur-3xl"
+          />
 
           {/* Brand */}
 
           <Link
             href="/"
             aria-label="Khaas Fragrance Home"
-            className="inline-flex w-fit flex-col"
+            className="relative inline-flex w-fit flex-col items-start leading-none"
           >
-            <span className="font-serif text-3xl font-medium tracking-[0.18em] text-neutral-950">
-              KHAAS
+            <span className="font-serif text-[26px] font-semibold tracking-[0.02em] text-neutral-950 sm:text-[28px]">
+              Khaas
             </span>
-
-            <span className="mt-1 text-[9px] font-medium tracking-[0.42em] text-neutral-500">
-              FRAGRANCE
+            <span className="mt-1.5 text-[8px] font-medium uppercase tracking-[0.42em] text-neutral-500 sm:text-[9px]">
+              Fragrance
             </span>
           </Link>
 
-          {/* Brand Message */}
+          {/* Brand message */}
 
-          <div className="my-14 max-w-md">
+          <div className="relative my-14 max-w-md">
 
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
-              Administration Portal
-            </p>
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-[#B8955B]" />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#B8955B] sm:text-[11px]">
+                Administration Portal
+              </p>
+            </div>
 
-            <h1 className="font-serif text-4xl font-normal leading-[1.2] tracking-tight text-neutral-950 xl:text-5xl">
+            <h1 className="text-balance font-serif text-4xl font-medium leading-[1.15] tracking-[-0.02em] text-neutral-950 xl:text-5xl">
               Manage Your
 
               <span className="mt-2 block italic text-neutral-500">
@@ -155,108 +157,115 @@ const LoginPage = () => {
               in one place.
             </p>
 
-            {/* Brand Detail */}
-
-            <div className="mt-10 border-t border-neutral-200 pt-6">
-              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">
-                Simplicity. Quality. Elegance.
+            <div className="mt-10 flex items-center gap-3">
+              <span className="h-px w-10 bg-neutral-950/25" />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-neutral-600">
+                Simplicity · Quality · Elegance
               </p>
             </div>
           </div>
 
-          {/* Security Footer */}
+          {/* Security footer */}
 
-          <div className="flex items-center gap-3 text-neutral-500">
-            <ShieldCheck size={18} strokeWidth={1.5} />
-
-            <span className="text-xs tracking-wide">
+          <div className="relative flex items-center gap-3 text-neutral-500">
+            <ShieldCheck size={17} strokeWidth={1.5} />
+            <span className="text-[11px] tracking-wide">
               Secure Administrator Access
             </span>
           </div>
+
         </section>
 
-        {/* RIGHT SIDE - LOGIN FORM */}
+        {/* ======================================
+            RIGHT — LOGIN FORM
+        ====================================== */}
 
-        <section className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-12 xl:px-16">
+        <section className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-10 xl:px-14">
 
-          {/* Mobile Brand */}
+          {/* Mobile brand */}
 
-          <div className="mb-12 text-center lg:hidden">
+          <div className="mb-10 text-center lg:hidden">
             <Link
               href="/"
               aria-label="Khaas Fragrance Home"
-              className="inline-flex flex-col"
+              className="inline-flex flex-col items-center leading-none"
             >
-              <span className="font-serif text-3xl font-medium tracking-[0.18em] text-neutral-950">
-                KHAAS
+              <span className="font-serif text-[24px] font-semibold tracking-[0.02em] text-neutral-950">
+                Khaas
               </span>
-
-              <span className="mt-1 text-[9px] font-medium tracking-[0.42em] text-neutral-500">
-                FRAGRANCE
+              <span className="mt-1.5 text-[8px] font-medium uppercase tracking-[0.42em] text-neutral-500">
+                Fragrance
               </span>
             </Link>
           </div>
 
-          {/* Form Heading */}
+          {/* Eyebrow */}
 
-          <div className="mb-9">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
+          <div className="hero-reveal hero-delay-1 mb-5 flex items-center gap-3">
+            <span className="h-px w-8 bg-[#B8955B]" />
+            <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#B8955B] sm:text-[11px]">
               Admin Portal
             </p>
+          </div>
 
-            <h2 className="font-serif text-4xl font-normal tracking-tight text-neutral-950 sm:text-5xl">
+          {/* Heading */}
+
+          <div className="hero-reveal hero-delay-2 mb-9">
+            <h2 className="font-serif text-4xl font-medium tracking-[-0.02em] text-neutral-950 sm:text-5xl">
               Sign In
             </h2>
 
-            <p className="mt-4 text-sm leading-6 text-neutral-500">
+            <p className="mt-4 text-sm font-light leading-7 text-neutral-500">
               Enter your administrator credentials to continue.
             </p>
           </div>
 
-          {/* Error Message */}
+          {/* Error */}
 
           {error && (
             <div
               role="alert"
               aria-live="polite"
-              className="mb-6 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
             >
               {error}
             </div>
           )}
 
-          {/* Success Message */}
+          {/* Success */}
 
           {success && (
             <div
               role="status"
               aria-live="polite"
-              className="mb-6 border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700"
+              className="mb-6 rounded-xl border border-[#B8955B]/30 bg-[#F5EFE3] px-4 py-3 text-sm text-neutral-700"
             >
               {success}
             </div>
           )}
 
-          {/* Login Form */}
+          {/* Form */}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form
+            onSubmit={handleSubmit}
+            className="hero-reveal hero-delay-3 space-y-5"
+          >
 
             {/* Email */}
 
             <div>
               <label
                 htmlFor="email"
-                className="mb-2 block text-xs font-medium tracking-wide text-neutral-800"
+                className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700"
               >
                 Email Address
               </label>
 
               <div className="relative">
-
                 <Mail
-                  size={18}
+                  size={17}
                   strokeWidth={1.6}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400"
                 />
 
                 <input
@@ -269,9 +278,8 @@ const LoginPage = () => {
                   onChange={handleChange}
                   disabled={loading}
                   required
-                  className="h-13 w-full border border-neutral-200 bg-white pl-12 pr-4 text-sm text-neutral-950 outline-none transition-all duration-200 placeholder:text-neutral-400 hover:border-neutral-300 focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950 disabled:cursor-not-allowed disabled:bg-neutral-50"
+                  className={inputClass}
                 />
-
               </div>
             </div>
 
@@ -280,17 +288,16 @@ const LoginPage = () => {
             <div>
               <label
                 htmlFor="password"
-                className="mb-2 block text-xs font-medium tracking-wide text-neutral-800"
+                className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700"
               >
                 Password
               </label>
 
               <div className="relative">
-
                 <Lock
-                  size={18}
+                  size={17}
                   strokeWidth={1.6}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400"
                 />
 
                 <input
@@ -303,46 +310,45 @@ const LoginPage = () => {
                   onChange={handleChange}
                   disabled={loading}
                   required
-                  className="h-13 w-full border border-neutral-200 bg-white pl-12 pr-12 text-sm text-neutral-950 outline-none transition-all duration-200 placeholder:text-neutral-400 hover:border-neutral-300 focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950 disabled:cursor-not-allowed disabled:bg-neutral-50"
+                  className={`${inputClass} pr-12`}
                 />
 
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
+                  onClick={() => setShowPassword((v) => !v)}
                   disabled={loading}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 transition-colors duration-200 hover:text-neutral-950 disabled:cursor-not-allowed"
+                  className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-neutral-400 transition-colors duration-200 hover:bg-neutral-100 hover:text-neutral-950 disabled:cursor-not-allowed"
                   aria-label={
                     showPassword ? "Hide password" : "Show password"
                   }
                 >
                   {showPassword ? (
-                    <EyeOff size={19} strokeWidth={1.6} />
+                    <EyeOff size={18} strokeWidth={1.6} />
                   ) : (
-                    <Eye size={19} strokeWidth={1.6} />
+                    <Eye size={18} strokeWidth={1.6} />
                   )}
                 </button>
-
               </div>
             </div>
 
-            {/* Submit Button */}
+            {/* Submit */}
 
             <button
               type="submit"
               disabled={loading}
-              className="group flex h-13 w-full items-center justify-center gap-3 border border-neutral-950 bg-neutral-950 px-6 text-xs font-medium tracking-[0.12em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-neutral-700 hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+              className="group mt-2 flex h-12 w-full items-center justify-center gap-3 rounded-full bg-neutral-950 px-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#B8955B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-neutral-950"
             >
               {loading ? (
                 <>
-                  <Loader2 size={18} className="animate-spin" />
-                  SIGNING IN...
+                  <Loader2 size={17} className="animate-spin" />
+                  Signing In...
                 </>
               ) : (
                 <>
-                  SIGN IN TO DASHBOARD
+                  Sign In To Dashboard
 
                   <ArrowRight
-                    size={17}
+                    size={16}
                     strokeWidth={1.7}
                     className="transition-transform duration-300 group-hover:translate-x-1"
                   />
@@ -352,29 +358,33 @@ const LoginPage = () => {
 
           </form>
 
-          {/* Register Link */}
+          {/* Register link */}
 
-          <div className="mt-9 border-t border-neutral-200 pt-7 text-center">
+          <div className="hero-reveal hero-delay-4 mt-8 border-t border-neutral-200 pt-6 text-center">
+
             <p className="text-sm text-neutral-500">
-              Don't have an admin account?{" "}
+              Don&apos;t have an admin account?{" "}
 
               <Link
                 href="/register"
-                className="font-semibold text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors duration-200 hover:decoration-neutral-950"
+                className="font-semibold text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors duration-200 hover:decoration-[#B8955B] hover:text-[#B8955B]"
               >
                 Register
               </Link>
             </p>
+
           </div>
 
-          {/* Security Footer */}
+          {/* Security */}
 
-          <div className="mt-8 flex items-center justify-center gap-2 text-neutral-400">
+          <div className="hero-reveal hero-delay-5 mt-7 flex items-center justify-center gap-2 text-neutral-400">
+
             <ShieldCheck size={15} strokeWidth={1.6} />
 
-            <span className="text-[10px] tracking-wide">
+            <span className="text-[10px] uppercase tracking-[0.18em]">
               Protected Administrator Authentication
             </span>
+
           </div>
 
         </section>

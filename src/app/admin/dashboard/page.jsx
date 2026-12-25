@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -40,20 +39,23 @@ function AdminNavbar({ onMenuClick }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur-xl">
-      <div className="flex min-h-16 items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur-md">
+      <div className="flex h-16 items-center gap-3 px-4 sm:h-[72px] sm:px-6 lg:px-8">
+
+        {/* MOBILE MENU */}
+
         <button
           type="button"
           onClick={onMenuClick}
           aria-label="Open admin menu"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-neutral-600 transition hover:bg-neutral-100 lg:hidden"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-neutral-700 transition-colors duration-200 hover:bg-neutral-100 lg:hidden"
         >
           <svg
             className="h-5 w-5"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="1.6"
             strokeLinecap="round"
             aria-hidden="true"
           >
@@ -61,53 +63,58 @@ function AdminNavbar({ onMenuClick }) {
           </svg>
         </button>
 
+        {/* BRAND */}
+
         <Link
           href="/"
-          className="flex shrink-0 flex-col leading-none"
+          className="flex shrink-0 flex-col items-start leading-none"
           aria-label="Khaas Fragrance home"
         >
-          <span className="font-serif text-lg font-bold tracking-[0.16em] text-neutral-950 sm:text-xl">
-            KHAAS
+          <span className="font-serif text-[22px] font-semibold tracking-[0.02em] text-neutral-950 sm:text-[24px]">
+            Khaas
           </span>
-
-          <span className="mt-1 text-[8px] tracking-[0.35em] text-neutral-500">
-            FRAGRANCE
+          <span className="mt-1 text-[7px] font-medium uppercase tracking-[0.42em] text-neutral-500 sm:text-[8px]">
+            Fragrance
           </span>
         </Link>
 
-        <div className="mx-2 hidden h-8 w-px bg-neutral-200 sm:block" />
+        <div className="mx-3 hidden h-8 w-px bg-neutral-200 sm:block" />
+
+        {/* NAV */}
 
         <nav
           aria-label="Admin navigation"
-          className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4"
+          className="flex min-w-0 flex-1 items-center gap-1 sm:gap-2"
         >
           <Link
             href="/"
-            className="rounded-lg px-2.5 py-2 text-xs font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-neutral-950 sm:px-3 sm:text-sm"
+            className="rounded-full px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500 transition-colors duration-200 hover:bg-neutral-100 hover:text-neutral-950 sm:px-4 sm:text-[11px]"
           >
             Home
           </Link>
 
           <span
             aria-current="page"
-            className="rounded-lg bg-neutral-900 px-2.5 py-2 text-xs font-medium text-white sm:px-3 sm:text-sm"
+            className="rounded-full bg-neutral-950 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white sm:px-4 sm:text-[11px]"
           >
             Products
           </span>
         </nav>
 
+        {/* LOGOUT */}
+
         <button
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-neutral-900 px-3 py-2 text-xs font-medium text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-60 sm:px-4 sm:text-sm"
+          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-neutral-950 px-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-[#B8955B] disabled:cursor-not-allowed disabled:opacity-60 sm:px-5 sm:text-[11px]"
         >
           <svg
             className="h-4 w-4"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
@@ -115,8 +122,9 @@ function AdminNavbar({ onMenuClick }) {
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <path d="m16 17 5-5-5-5M21 12H9" />
           </svg>
-
-          <span>{loggingOut ? "Logging out..." : "Logout"}</span>
+          <span className="hidden sm:inline">
+            {loggingOut ? "Logging out..." : "Logout"}
+          </span>
         </button>
       </div>
     </header>
@@ -330,26 +338,44 @@ function SidebarContent({ onNavigate }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2.5 px-2">
-        <div className="grid h-9 w-9 place-items-center rounded-xl bg-neutral-900 text-white">
+
+      {/* BRAND */}
+
+      <div className="flex items-center gap-3 px-2">
+
+        <div className="grid h-9 w-9 place-items-center rounded-full bg-[#F5EFE3] text-[#B8955B]">
           <Icon name="sparkle" className="h-4 w-4" />
         </div>
 
-        <span className="text-sm font-semibold tracking-tight text-neutral-900">
-          Catalog OS
-        </span>
+        <div className="flex flex-col leading-none">
+          <span className="font-serif text-[15px] font-semibold tracking-[0.02em] text-neutral-950">
+            Khaas
+          </span>
+          <span className="mt-1 text-[7px] font-medium uppercase tracking-[0.4em] text-neutral-500">
+            Catalog OS
+          </span>
+        </div>
+
       </div>
 
-      <nav className="mt-8 flex-1 space-y-1">
+      {/* SECTION LABEL */}
+
+      <p className="mt-8 px-2 text-[9px] font-semibold uppercase tracking-[0.28em] text-neutral-400">
+        Menu
+      </p>
+
+      {/* NAV */}
+
+      <nav className="mt-3 flex-1 space-y-1">
         {items.map((item) => (
           <button
             key={item.label}
             type="button"
             onClick={onNavigate}
-            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+            className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200 ${
               item.active
-                ? "bg-neutral-900 text-white"
-                : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                ? "bg-neutral-950 text-white"
+                : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
             }`}
           >
             <Icon name={item.icon} className="h-4 w-4" />
@@ -358,9 +384,11 @@ function SidebarContent({ onNavigate }) {
         ))}
       </nav>
 
+      {/* FOOTER — ADMIN PROFILE */}
+
       <div className="border-t border-neutral-200 pt-4">
-        <div className="flex items-center gap-3 rounded-lg p-2">
-          <div className="grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-sm font-semibold text-white">
+        <div className="flex items-center gap-3 rounded-xl bg-[#F8F5EF] p-2.5">
+          <div className="grid h-9 w-9 place-items-center rounded-full bg-neutral-950 text-sm font-semibold text-white">
             N
           </div>
 
@@ -368,12 +396,13 @@ function SidebarContent({ onNavigate }) {
             <p className="truncate text-sm font-medium text-neutral-900">
               Nina
             </p>
-            <p className="truncate text-xs text-neutral-500">
+            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B8955B]">
               Admin
             </p>
           </div>
         </div>
       </div>
+
     </div>
   );
 }
@@ -384,22 +413,28 @@ function SidebarContent({ onNavigate }) {
 
 function StatCard({ icon, label, value, hint }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-neutral-300">
+    <div className="rounded-2xl border border-neutral-200 bg-white p-5 transition-colors duration-200 hover:border-[#B8955B]/40">
+
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-neutral-500">
+
+        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
           {label}
         </span>
 
-        <div className="grid h-9 w-9 place-items-center rounded-lg bg-neutral-100 text-neutral-600">
+        <div className="grid h-9 w-9 place-items-center rounded-full bg-[#F5EFE3] text-[#B8955B]">
           <Icon name={icon} className="h-4 w-4" />
         </div>
+
       </div>
 
-      <p className="mt-4 text-3xl font-semibold tracking-tight text-neutral-900">
+      <p className="mt-4 font-serif text-3xl font-medium tracking-tight text-neutral-950">
         {value}
       </p>
 
-      <p className="mt-1 text-xs text-neutral-500">{hint}</p>
+      <p className="mt-1 text-[11px] leading-relaxed text-neutral-500">
+        {hint}
+      </p>
+
     </div>
   );
 }
@@ -411,7 +446,7 @@ function StatCard({ icon, label, value, hint }) {
 function Field({ label, children, className = "" }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-1.5 block text-xs font-medium text-neutral-700">
+      <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
         {label}
       </span>
 
@@ -453,7 +488,7 @@ export default function ProductsPage() {
   const isEditing = Boolean(editingId);
 
   const fieldClass =
-    "w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-neutral-400 focus:ring-4 focus:ring-neutral-900/5";
+    "w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 hover:border-neutral-300 focus:border-[#B8955B] focus:ring-4 focus:ring-[#B8955B]/15";
 
   // ============================================
   // IMAGE PREVIEWS
@@ -681,7 +716,6 @@ export default function ProductsPage() {
 
       const editing = Boolean(editingId);
 
-      // Validate price
       const price = Number(form.price);
 
       if (
@@ -705,15 +739,12 @@ export default function ProductsPage() {
         formData.append(key, value);
       });
 
-      // Explicitly send numeric price
       formData.set("price", String(price));
 
-      // Append new images
       selectedImages.forEach((file) => {
         formData.append("images", file);
       });
 
-      // Append image removal data for updates
       if (editing) {
         formData.append(
           "removeImagePublicIds",
@@ -917,11 +948,11 @@ export default function ProductsPage() {
   // ============================================
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+    <div className="min-h-screen bg-[#F8F5EF] text-neutral-900">
 
       {/* DESKTOP SIDEBAR */}
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-neutral-200 bg-white p-4 lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-neutral-200 bg-white p-5 lg:block">
         <SidebarContent />
       </aside>
 
@@ -934,7 +965,7 @@ export default function ProductsPage() {
             onClick={() => setSidebarOpen(false)}
           />
 
-          <aside className="absolute inset-y-0 left-0 w-64 bg-white p-4 shadow-xl">
+          <aside className="absolute inset-y-0 left-0 w-64 bg-white p-5 shadow-xl">
             <SidebarContent
               onNavigate={() => setSidebarOpen(false)}
             />
@@ -944,7 +975,7 @@ export default function ProductsPage() {
 
       {/* MAIN AREA */}
 
-      <div className="lg:pl-60">
+      <div className="lg:pl-64">
 
         {/* ADMIN NAVBAR */}
 
@@ -952,48 +983,63 @@ export default function ProductsPage() {
           onMenuClick={() => setSidebarOpen(true)}
         />
 
-        <main className="px-5 py-8 lg:px-8">
+        <main className="px-5 py-10 sm:px-6 lg:px-8 lg:py-12">
 
           {/* PAGE HEADER */}
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">
+
+              <div className="mb-4 flex items-center gap-3">
+                <span className="h-px w-8 bg-[#B8955B]" />
+                <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#B8955B] sm:text-[11px]">
+                  Catalog Management
+                </p>
+              </div>
+
+              <h1 className="font-serif text-[clamp(1.9rem,3.2vw,2.5rem)] font-medium leading-[1.05] tracking-[-0.02em] text-neutral-950">
+
                 Products
+
               </h1>
 
-              <p className="mt-1 text-sm text-neutral-500">
+              <p className="mt-2 text-sm font-light leading-7 text-neutral-500">
                 {stats.total}{" "}
-                {stats.total === 1 ? "product" : "products"} in
-                your catalog
+                {stats.total === 1 ? "product" : "products"} in your catalog
               </p>
+
             </div>
 
             <div className="flex items-center gap-2">
+
               <button
                 type="button"
                 onClick={fetchProducts}
-                className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-50"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-neutral-200 bg-white px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-700 transition-colors duration-200 hover:border-neutral-300"
               >
                 <Icon name="refresh" className="h-4 w-4" />
-                Refresh
+                <span className="hidden sm:inline">Refresh</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleAddNew}
-                className="inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-neutral-950 px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-[#B8955B]"
               >
                 <Icon name="plus" className="h-4 w-4" />
                 Add product
               </button>
+
             </div>
+
           </div>
 
           {/* ALERTS */}
 
           {(error || success) && (
-            <div className="mt-6 space-y-3">
+            <div className="mt-8 space-y-3">
+
               {error && (
                 <div
                   role="alert"
@@ -1011,22 +1057,24 @@ export default function ProductsPage() {
               {success && (
                 <div
                   role="status"
-                  className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
+                  className="flex items-start gap-3 rounded-xl border border-[#B8955B]/30 bg-[#F5EFE3] px-4 py-3 text-sm text-neutral-700"
                 >
                   <Icon
                     name="check"
-                    className="mt-0.5 h-4 w-4 shrink-0"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#B8955B]"
                   />
 
                   <span>{success}</span>
                 </div>
               )}
+
             </div>
           )}
 
           {/* STATS */}
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
             <StatCard
               icon="package"
               label="Products"
@@ -1054,6 +1102,7 @@ export default function ProductsPage() {
               value={stats.categories}
               hint="Active product groups"
             />
+
           </div>
 
           {/* PRODUCT LIBRARY */}
@@ -1063,18 +1112,21 @@ export default function ProductsPage() {
             {/* SEARCH AND FILTERS */}
 
             <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 p-4">
+
               <div className="relative min-w-[200px] flex-1">
+
                 <Icon
                   name="search"
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
                 />
 
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search products, brands, slugs..."
-                  className="w-full rounded-lg border border-neutral-200 bg-neutral-50 py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-neutral-400 focus:border-neutral-400 focus:bg-white focus:ring-4 focus:ring-neutral-900/5"
+                  className="w-full rounded-xl border border-neutral-200 bg-neutral-50 py-2.5 pl-10 pr-3 text-sm outline-none transition placeholder:text-neutral-400 focus:border-[#B8955B] focus:bg-white focus:ring-4 focus:ring-[#B8955B]/15"
                 />
+
               </div>
 
               <select
@@ -1083,7 +1135,7 @@ export default function ProductsPage() {
                   setCategoryFilter(e.target.value)
                 }
                 aria-label="Filter by category"
-                className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-4 focus:ring-neutral-900/5"
+                className="rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-[#B8955B] focus:bg-white focus:ring-4 focus:ring-[#B8955B]/15"
               >
                 <option value="all">All categories</option>
 
@@ -1092,6 +1144,7 @@ export default function ProductsPage() {
                     {category}
                   </option>
                 ))}
+
               </select>
 
               <select
@@ -1100,48 +1153,54 @@ export default function ProductsPage() {
                   setGenderFilter(e.target.value)
                 }
                 aria-label="Filter by gender"
-                className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-sm outline-none transition focus:border-neutral-400 focus:bg-white focus:ring-4 focus:ring-neutral-900/5"
+                className="rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-[#B8955B] focus:bg-white focus:ring-4 focus:ring-[#B8955B]/15"
               >
                 <option value="all">All genders</option>
                 <option value="Men">Men</option>
                 <option value="Women">Women</option>
                 <option value="Unisex">Unisex</option>
               </select>
+
             </div>
 
             {/* PRODUCTS */}
 
-            <div className="p-4">
+            <div className="p-4 sm:p-6">
+
               {fetching ? (
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
                   {Array.from({ length: 6 }).map((_, index) => (
                     <div
                       key={index}
-                      className="overflow-hidden rounded-xl border border-neutral-200 bg-white"
+                      className="overflow-hidden rounded-2xl border border-neutral-200 bg-white"
                     >
-                      <div className="aspect-[4/3] animate-pulse bg-neutral-100" />
+                      <div className="aspect-[4/3] animate-pulse bg-[#F5EFE3]" />
 
-                      <div className="space-y-2 p-4">
+                      <div className="space-y-2.5 p-4">
                         <div className="h-4 w-2/3 animate-pulse rounded bg-neutral-100" />
                         <div className="h-3 w-1/3 animate-pulse rounded bg-neutral-100" />
                         <div className="h-3 w-full animate-pulse rounded bg-neutral-100" />
                       </div>
                     </div>
                   ))}
+
                 </div>
               ) : filteredProducts.length === 0 ? (
+
                 <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <div className="grid h-12 w-12 place-items-center rounded-xl bg-neutral-100 text-neutral-500">
+
+                  <div className="grid h-14 w-14 place-items-center rounded-full bg-[#F5EFE3] text-[#B8955B]">
                     <Icon name="package" className="h-5 w-5" />
                   </div>
 
-                  <h3 className="mt-4 text-sm font-semibold text-neutral-900">
+                  <h3 className="mt-5 font-serif text-lg font-medium text-neutral-950">
                     {products.length === 0
                       ? "No products yet"
                       : "No products match your filters"}
                   </h3>
 
-                  <p className="mt-1 max-w-xs text-sm text-neutral-500">
+                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-neutral-500">
                     {products.length === 0
                       ? "Add your first product to start building the catalog."
                       : "Try adjusting your search or filter criteria."}
@@ -1151,16 +1210,20 @@ export default function ProductsPage() {
                     <button
                       type="button"
                       onClick={handleAddNew}
-                      className="mt-5 inline-flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800"
+                      className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-neutral-950 px-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-[#B8955B]"
                     >
                       <Icon name="plus" className="h-4 w-4" />
                       Add product
                     </button>
                   )}
+
                 </div>
               ) : (
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
                   {filteredProducts.map((product) => {
+
                     const image =
                       product.mainImage ||
                       product.images?.[0]?.url;
@@ -1168,14 +1231,18 @@ export default function ProductsPage() {
                     return (
                       <article
                         key={product._id}
-                        className="group overflow-hidden rounded-xl border border-neutral-200 bg-white transition hover:border-neutral-300 hover:shadow-sm"
+                        className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-colors duration-200 hover:border-[#B8955B]/40"
                       >
-                        <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
+
+                        {/* IMAGE */}
+
+                        <div className="relative aspect-[4/3] overflow-hidden bg-[#F5EFE3]">
+
                           {image ? (
                             <img
                               src={image}
                               alt={product.name}
-                              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
                           ) : (
                             <div className="grid h-full place-items-center text-neutral-300">
@@ -1184,31 +1251,33 @@ export default function ProductsPage() {
                           )}
 
                           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                            <span className="rounded-md bg-white/95 px-2 py-0.5 text-[11px] font-medium text-neutral-700 backdrop-blur">
+                            <span className="rounded-full bg-white/95 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-neutral-700 backdrop-blur">
                               {product.category || "Uncategorized"}
                             </span>
 
-                            <span className="rounded-md bg-neutral-900/80 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur">
+                            <span className="rounded-full bg-neutral-950/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur">
                               {product.gender || "Unisex"}
                             </span>
                           </div>
+
                         </div>
 
-                        <div className="p-4">
+                        {/* DETAILS */}
+
+                        <div className="flex flex-1 flex-col p-5">
+
                           <div className="min-w-0">
-                            <h3 className="truncate text-sm font-semibold text-neutral-900">
+                            <h3 className="truncate font-serif text-[15px] font-medium text-neutral-950">
                               {product.name}
                             </h3>
 
-                            <p className="mt-0.5 truncate text-xs text-neutral-500">
+                            <p className="mt-1 truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B8955B]">
                               {product.brand}
                             </p>
                           </div>
 
-                          {/* PRODUCT PRICE */}
-
                           <div className="mt-3">
-                            <p className="text-base font-semibold text-neutral-900">
+                            <p className="text-[15px] font-medium text-neutral-950">
                               {product.price !== undefined &&
                               product.price !== null
                                 ? `Rs. ${Number(
@@ -1218,21 +1287,23 @@ export default function ProductsPage() {
                             </p>
                           </div>
 
-                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-neutral-500">
+                          <p className="mt-2 line-clamp-2 text-[12px] leading-relaxed text-neutral-500">
                             {product.shortDescription}
                           </p>
 
-                          <div className="mt-4 flex items-center justify-between border-t border-neutral-100 pt-3">
-                            <span className="text-[11px] font-medium text-neutral-400">
+                          <div className="mt-auto flex items-center justify-between border-t border-neutral-200 pt-4">
+
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
                               {product.images?.length || 0} images
                             </span>
 
                             <div className="flex items-center gap-1">
+
                               <button
                                 type="button"
                                 onClick={() => handleEdit(product)}
                                 aria-label={`Edit ${product.name}`}
-                                className="grid h-8 w-8 place-items-center rounded-lg text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
+                                className="grid h-9 w-9 place-items-center rounded-full text-neutral-500 transition-colors duration-200 hover:bg-neutral-100 hover:text-neutral-950"
                               >
                                 <Icon
                                   name="edit"
@@ -1246,21 +1317,27 @@ export default function ProductsPage() {
                                   handleDelete(product._id)
                                 }
                                 aria-label={`Delete ${product.name}`}
-                                className="grid h-8 w-8 place-items-center rounded-lg text-neutral-500 transition hover:bg-red-50 hover:text-red-600"
+                                className="grid h-9 w-9 place-items-center rounded-full text-neutral-500 transition-colors duration-200 hover:bg-red-50 hover:text-red-600"
                               >
                                 <Icon
                                   name="trash"
                                   className="h-4 w-4"
                                 />
                               </button>
+
                             </div>
+
                           </div>
+
                         </div>
+
                       </article>
                     );
                   })}
+
                 </div>
               )}
+
             </div>
           </section>
         </main>
@@ -1272,6 +1349,7 @@ export default function ProductsPage() {
 
       {formMounted && (
         <div className="fixed inset-0 z-50">
+
           <div
             className={`absolute inset-0 bg-neutral-950/30 transition-opacity duration-300 ${
               formVisible ? "opacity-100" : "opacity-0"
@@ -1286,29 +1364,37 @@ export default function ProductsPage() {
                 : "translate-x-full"
             }`}
           >
+
             {/* DRAWER HEADER */}
 
             <header className="flex items-start justify-between gap-4 border-b border-neutral-200 px-6 py-5">
-              <div>
-                <p className="text-xs font-medium text-orange-600">
-                  {isEditing ? "Editing product" : "New product"}
-                </p>
 
-                <h2 className="mt-0.5 text-lg font-semibold tracking-tight text-neutral-900">
+              <div>
+
+                <div className="mb-2 flex items-center gap-2.5">
+                  <span className="h-px w-6 bg-[#B8955B]" />
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#B8955B]">
+                    {isEditing ? "Editing product" : "New product"}
+                  </p>
+                </div>
+
+                <h2 className="font-serif text-xl font-medium tracking-[-0.01em] text-neutral-950">
                   {isEditing
                     ? "Update product"
                     : "Add new product"}
                 </h2>
+
               </div>
 
               <button
                 type="button"
                 onClick={() => setFormOpen(false)}
                 aria-label="Close"
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-neutral-400 transition-colors duration-200 hover:bg-neutral-100 hover:text-neutral-700"
               >
                 <Icon name="x" className="h-4 w-4" />
               </button>
+
             </header>
 
             {/* FORM */}
@@ -1321,7 +1407,8 @@ export default function ProductsPage() {
 
                 {/* PRODUCT NAME AND SLUG */}
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
                   <Field label="Product name">
                     <input
                       name="name"
@@ -1343,11 +1430,13 @@ export default function ProductsPage() {
                       className={fieldClass}
                     />
                   </Field>
+
                 </div>
 
                 {/* BRAND AND CATEGORY */}
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
                   <Field label="Brand">
                     <input
                       name="brand"
@@ -1369,11 +1458,13 @@ export default function ProductsPage() {
                       className={fieldClass}
                     />
                   </Field>
+
                 </div>
 
                 {/* GENDER AND SHORT DESCRIPTION */}
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
                   <Field label="Gender">
                     <select
                       name="gender"
@@ -1399,13 +1490,15 @@ export default function ProductsPage() {
                       className={fieldClass}
                     />
                   </Field>
+
                 </div>
 
                 {/* REGULAR PRICE */}
 
                 <Field label="Regular Price (PKR)">
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-neutral-500">
+
+                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-medium text-neutral-500">
                       Rs.
                     </span>
 
@@ -1420,9 +1513,10 @@ export default function ProductsPage() {
                       required
                       className={`${fieldClass} pl-11`}
                     />
+
                   </div>
 
-                  <p className="mt-1.5 text-xs text-neutral-400">
+                  <p className="mt-1.5 text-[11px] text-neutral-400">
                     Enter the product selling price in Pakistani Rupees.
                   </p>
                 </Field>
@@ -1444,14 +1538,17 @@ export default function ProductsPage() {
                 {/* PRODUCT IMAGES */}
 
                 <div>
-                  <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-sm font-medium text-neutral-900">
+
+                  <div className="mb-3 flex items-center justify-between">
+
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
                       Product images
                     </h3>
 
-                    <span className="text-xs text-neutral-500">
+                    <span className="text-[11px] font-medium text-[#B8955B]">
                       {imageCount}/10
                     </span>
+
                   </div>
 
                   <label
@@ -1461,10 +1558,10 @@ export default function ProductsPage() {
                     }}
                     onDragLeave={() => setDragActive(false)}
                     onDrop={handleDrop}
-                    className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition ${
+                    className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-8 text-center transition ${
                       dragActive
-                        ? "border-orange-400 bg-orange-50"
-                        : "border-neutral-200 bg-neutral-50 hover:border-neutral-300 hover:bg-neutral-100"
+                        ? "border-[#B8955B] bg-[#F5EFE3]"
+                        : "border-neutral-200 bg-neutral-50 hover:border-[#B8955B]/50 hover:bg-[#F5EFE3]/50"
                     }`}
                   >
                     <input
@@ -1475,42 +1572,46 @@ export default function ProductsPage() {
                       className="sr-only"
                     />
 
-                    <div className="grid h-10 w-10 place-items-center rounded-lg bg-white text-neutral-500 shadow-sm ring-1 ring-neutral-200">
+                    <div className="grid h-11 w-11 place-items-center rounded-full bg-white text-[#B8955B] shadow-sm ring-1 ring-neutral-200">
                       <Icon
                         name="upload"
                         className="h-4 w-4"
                       />
                     </div>
 
-                    <p className="mt-3 text-sm font-medium text-neutral-700">
+                    <p className="mt-4 text-sm font-medium text-neutral-700">
                       Drop images here or click to upload
                     </p>
 
-                    <p className="mt-1 text-xs text-neutral-500">
+                    <p className="mt-1 text-[11px] text-neutral-500">
                       PNG, JPG, WEBP · up to 10MB each
                     </p>
+
                   </label>
+
                 </div>
 
                 {/* EXISTING IMAGES */}
 
                 {existingImages.length > 0 && (
                   <div>
-                    <div className="mb-2 flex items-center justify-between">
-                      <h3 className="text-sm font-medium text-neutral-900">
+
+                    <div className="mb-3 flex items-center justify-between">
+                      <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
                         Existing images
                       </h3>
 
-                      <span className="text-xs text-neutral-500">
+                      <span className="text-[11px] font-medium text-neutral-400">
                         {existingImages.length} saved
                       </span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-3">
+
                       {existingImages.map((image) => (
                         <div
                           key={image.publicId}
-                          className="group relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50"
+                          className="group relative overflow-hidden rounded-xl border border-neutral-200 bg-[#F5EFE3]"
                         >
                           <img
                             src={image.url}
@@ -1524,7 +1625,7 @@ export default function ProductsPage() {
                             onClick={() =>
                               removeExistingImage(image.publicId)
                             }
-                            className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-neutral-950/80 text-white opacity-0 transition group-hover:opacity-100 hover:bg-red-600"
+                            className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-neutral-950/85 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 hover:bg-red-600"
                           >
                             <Icon
                               name="x"
@@ -1533,7 +1634,9 @@ export default function ProductsPage() {
                           </button>
                         </div>
                       ))}
+
                     </div>
+
                   </div>
                 )}
 
@@ -1541,21 +1644,23 @@ export default function ProductsPage() {
 
                 {previewUrls.length > 0 && (
                   <div>
-                    <div className="mb-2 flex items-center justify-between">
-                      <h3 className="text-sm font-medium text-neutral-900">
+
+                    <div className="mb-3 flex items-center justify-between">
+                      <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
                         New image previews
                       </h3>
 
-                      <span className="text-xs text-neutral-500">
+                      <span className="text-[11px] font-medium text-[#B8955B]">
                         {previewUrls.length} ready
                       </span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-3">
+
                       {previewUrls.map((url, index) => (
                         <div
                           key={url}
-                          className="group relative overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50"
+                          className="group relative overflow-hidden rounded-xl border border-neutral-200 bg-[#F5EFE3]"
                         >
                           <img
                             src={url}
@@ -1569,7 +1674,7 @@ export default function ProductsPage() {
                             onClick={() =>
                               removeSelectedImage(index)
                             }
-                            className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-neutral-950/80 text-white opacity-0 transition group-hover:opacity-100 hover:bg-red-600"
+                            className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-neutral-950/85 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 hover:bg-red-600"
                           >
                             <Icon
                               name="x"
@@ -1578,18 +1683,22 @@ export default function ProductsPage() {
                           </button>
                         </div>
                       ))}
+
                     </div>
+
                   </div>
                 )}
+
               </div>
 
               {/* DRAWER FOOTER */}
 
-              <footer className="flex items-center gap-3 border-t border-neutral-200 bg-neutral-50 px-6 py-4">
+              <footer className="flex items-center gap-3 border-t border-neutral-200 bg-[#F8F5EF] px-6 py-4">
+
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-neutral-950 px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-[#B8955B] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {loading ? (
                     "Please wait..."
@@ -1610,11 +1719,13 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   onClick={() => setFormOpen(false)}
-                  className="inline-flex items-center justify-center rounded-lg border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-50"
+                  className="inline-flex h-11 items-center justify-center rounded-full border border-neutral-200 bg-white px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-700 transition-colors duration-200 hover:border-neutral-300"
                 >
                   Cancel
                 </button>
+
               </footer>
+
             </form>
           </aside>
         </div>
