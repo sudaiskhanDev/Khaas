@@ -225,13 +225,13 @@ const NavBar = () => {
                   LOGIN
                 </Link>
 
-                <Link
+                {/* <Link
                   href="/register"
                   className="hidden items-center gap-2 rounded-sm bg-neutral-900 px-4 py-2.5 text-[10px] font-medium tracking-[0.12em] text-white transition-all duration-300 hover:bg-neutral-700 sm:flex"
                 >
                   <UserPlus size={14} strokeWidth={1.7} />
                   REGISTER
-                </Link>
+                </Link> */}
               </>
             )}
 
