@@ -204,7 +204,7 @@ const LatestProducts = () => {
         <div className="text-center mt-14">
 
           <Link
-            href="/products"
+            href="/shop"
             className="inline-block border border-[#25221E] px-10 py-4 text-xs uppercase tracking-[0.2em] text-[#25221E] hover:bg-[#25221E] hover:text-white transition-all duration-300"
           >
             View All Products
