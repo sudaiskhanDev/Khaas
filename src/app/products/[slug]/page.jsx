@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { generateWhatsAppLink } from "@/lib/whatsapp";
 
 // =============================================
 // HELPERS
@@ -183,7 +184,7 @@ export default function ProductDetailPage() {
   const [error, setError] = useState("");
 
   // ---------------------------------------------
-  // Fetch product data
+  // FETCH PRODUCT DATA
   // ---------------------------------------------
 
   const loadProduct = useCallback(async () => {
@@ -243,7 +244,7 @@ export default function ProductDetailPage() {
   }, [loadProduct]);
 
   // ---------------------------------------------
-  // Product images
+  // PRODUCT IMAGES
   // ---------------------------------------------
 
   const images = useMemo(
@@ -252,7 +253,7 @@ export default function ProductDetailPage() {
   );
 
   // ---------------------------------------------
-  // Related products
+  // RELATED PRODUCTS
   // ---------------------------------------------
 
   const relatedProducts = useMemo(() => {
@@ -269,6 +270,29 @@ export default function ProductDetailPage() {
       )
       .slice(0, 4);
   }, [allProducts, product]);
+
+  // =============================================
+  // WHATSAPP ENQUIRY
+  // =============================================
+
+  const handleWhatsAppEnquiry = useCallback(() => {
+    if (!product) return;
+
+    const productUrl = `${window.location.origin}/products/${encodeURIComponent(
+      product.slug
+    )}`;
+
+    const whatsappLink = generateWhatsAppLink(
+      product,
+      productUrl
+    );
+
+    window.open(
+      whatsappLink,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }, [product]);
 
   // =============================================
   // LOADING STATE
@@ -346,9 +370,7 @@ export default function ProductDetailPage() {
   return (
     <main className="min-h-screen bg-[#fbfaf8] text-[#28231e]">
 
-      {/* =========================================
-          BREADCRUMB
-      ========================================== */}
+      {/* BREADCRUMB */}
 
       <div className="border-b border-[#eae5dd] bg-white">
         <div className="mx-auto max-w-7xl px-5 py-5 sm:px-6">
@@ -372,9 +394,7 @@ export default function ProductDetailPage() {
         </div>
       </div>
 
-      {/* =========================================
-          MAIN PRODUCT SECTION
-      ========================================== */}
+      {/* MAIN PRODUCT SECTION */}
 
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
@@ -393,6 +413,7 @@ export default function ProductDetailPage() {
           <div className="flex flex-col justify-center">
 
             {/* Brand */}
+
             {product.brand && (
               <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#a18b6c]">
                 {product.brand}
@@ -400,11 +421,13 @@ export default function ProductDetailPage() {
             )}
 
             {/* Product Name */}
+
             <h1 className="text-3xl font-semibold leading-tight text-[#28231e] sm:text-4xl lg:text-5xl">
               {product.name}
             </h1>
 
             {/* Category and Gender */}
+
             <div className="mt-5 flex flex-wrap gap-2">
               {product.category && (
                 <span className="rounded-full bg-[#eee8df] px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#655541]">
@@ -420,6 +443,7 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Price */}
+
             <div className="mt-8 border-y border-[#e7e0d6] py-6">
               <p className="text-xs uppercase tracking-[0.2em] text-[#928a80]">
                 Our Price
@@ -431,6 +455,7 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Short Description */}
+
             {product.shortDescription && (
               <div className="mt-8">
                 <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#514332]">
@@ -444,6 +469,7 @@ export default function ProductDetailPage() {
             )}
 
             {/* Full Description */}
+
             {product.fullDescription && (
               <div className="mt-7">
                 <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#514332]">
@@ -457,6 +483,7 @@ export default function ProductDetailPage() {
             )}
 
             {/* Product Details */}
+
             <div className="mt-8 border-t border-[#e7e0d6] pt-6">
               <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#514332]">
                 Product Information
@@ -499,10 +526,31 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            {/* Back to Shop */}
+            {/* WHATSAPP ENQUIRY BUTTON */}
+
+            <button
+              type="button"
+              onClick={handleWhatsAppEnquiry}
+              className="mt-8 flex w-full items-center justify-center gap-3 rounded-sm bg-[#25D366] px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white transition duration-300 hover:bg-[#1da851]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-5 w-5"
+                aria-hidden="true"
+              >
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.16 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.85 1.53h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.49ZM12.09 21.88h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.89 9.88Zm5.42-7.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.23-.65.08-.3-.15-1.26-.46-2.4-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.17.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.75-.72 2-1.42.25-.7.25-1.3.17-1.42-.08-.13-.27-.2-.57-.35Z" />
+              </svg>
+
+              Enquire on WhatsApp
+            </button>
+
+            {/* BACK TO SHOP */}
+
             <Link
               href="/shop"
-              className="mt-8 flex w-full items-center justify-center bg-[#30291f] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition duration-300 hover:bg-[#9a7950]"
+              className="mt-4 flex w-full items-center justify-center bg-[#30291f] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition duration-300 hover:bg-[#9a7950]"
             >
               Continue Shopping
             </Link>
@@ -511,9 +559,7 @@ export default function ProductDetailPage() {
         </div>
       </section>
 
-      {/* =========================================
-          RELATED PRODUCTS
-      ========================================== */}
+      {/* RELATED PRODUCTS */}
 
       {relatedProducts.length > 0 && (
         <section className="border-t border-[#eae5dd] bg-white">
