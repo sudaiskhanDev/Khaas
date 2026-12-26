@@ -13,7 +13,6 @@ const LatestProducts = () => {
   // ======================================
   // FETCH LATEST PRODUCTS
   // ======================================
-
   const loadProducts = useCallback(async () => {
     try {
       setLoading(true);
@@ -26,9 +25,7 @@ const LatestProducts = () => {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Unable to load products"
-        );
+        throw new Error(data.message || "Unable to load products");
       }
 
       setProducts((data.products || []).slice(0, 4));
@@ -47,7 +44,6 @@ const LatestProducts = () => {
   // ======================================
   // HELPERS
   // ======================================
-
   const formatPrice = (price) =>
     `Rs. ${Number(price).toLocaleString("en-PK")}`;
 
@@ -62,148 +58,110 @@ const LatestProducts = () => {
   // ======================================
   // UI
   // ======================================
-
   return (
-    <section className="relative w-full bg-white px-5 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
+    <section className="relative w-full bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      {/* Simple fade-up animation */}
+      <style>{`
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(14px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .lp-fade { animation: fadeUp 0.6s ease-out both; }
+      `}</style>
 
       <div className="mx-auto max-w-[1440px]">
-
         {/* ======================================
-            CENTERED SECTION HEADER
-            (Sepron "OUR BENEFITS" style)
+            CLEAN SECTION HEADER
         ====================================== */}
-
-        <div className="mx-auto mb-14 max-w-2xl text-center sm:mb-16">
-
-          <div className="mb-5 flex items-center justify-center gap-3">
-
-            <span className="h-px w-8 bg-[#B8955B] sm:w-10" />
-
-            <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#B8955B] sm:text-[11px]">
+        <div className="lp-fade mb-12 flex flex-col items-start justify-between gap-4 border-b border-[#EFECE6] pb-6 sm:mb-14 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#6F6C66]">
               Discover Our Collection
             </p>
-
-            <span className="h-px w-8 bg-[#B8955B] sm:w-10" />
-
+            <h2 className="mt-2 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-tight tracking-[-0.025em] text-[#1A1A1A]">
+              Latest Products
+            </h2>
           </div>
 
-          <h2 className="font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.025em] text-neutral-950">
-
-            Latest{" "}
-
-            <span className="italic text-neutral-500">
-              Products
-            </span>
-
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-xl text-sm font-light leading-7 text-neutral-500 sm:text-base sm:leading-8">
-            Explore our newest fragrance collection, carefully
-            selected for your everyday elegance.
+          <p className="max-w-md text-[14px] leading-6 text-[#6F6C66]">
+            Explore our newest fragrance collection, carefully selected for
+            your everyday elegance.
           </p>
-
         </div>
 
         {/* ======================================
-            LOADING STATE
+            LOADING STATE (WARM NEUTRAL SKELETON)
         ====================================== */}
-
         {loading && (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((item) => (
               <div key={item} className="animate-pulse">
+                <div className="aspect-[4/5] w-full rounded-xl bg-[#F3F1ED]" />
 
-                <div className="aspect-[4/5] w-full rounded-2xl bg-[#F5EFE3]" />
-
-                <div className="pt-5">
-
-                  <div className="h-2.5 w-1/3 bg-neutral-200" />
-
-                  <div className="mt-3 h-5 w-2/3 bg-neutral-200" />
-
-                  <div className="mt-3 h-3 w-full bg-neutral-200" />
-
-                  <div className="mt-5 h-4 w-1/2 bg-neutral-200" />
-
+                <div className="pt-4">
+                  <div className="h-2.5 w-1/3 rounded bg-[#E5E0D8]" />
+                  <div className="mt-2.5 h-4 w-2/3 rounded bg-[#E5E0D8]" />
+                  <div className="mt-2.5 h-3 w-full rounded bg-[#EFECE6]" />
+                  <div className="mt-4 h-4 w-1/2 rounded bg-[#E5E0D8]" />
                 </div>
-
               </div>
             ))}
-
           </div>
         )}
 
         {/* ======================================
             ERROR STATE
         ====================================== */}
-
         {!loading && error && (
-          <div className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-2xl border border-neutral-200 bg-[#F8F5EF] px-6 py-16 text-center">
-
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#B8955B]">
+          <div className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-xl border border-[#E5E0D8] bg-[#FAF9F7] px-6 py-14 text-center">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1A1A1A]">
               Something Went Wrong
             </p>
-
-            <p className="max-w-sm text-sm leading-7 text-neutral-500">
+            <p className="max-w-sm text-sm leading-6 text-[#6F6C66]">
               {error}
             </p>
-
             <button
               type="button"
               onClick={loadProducts}
-              className="mt-7 rounded-full bg-neutral-950 px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#B8955B]"
+              className="mt-6 rounded-lg bg-[#1A1A1A] px-6 py-3 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#333333]"
             >
               Try Again
             </button>
-
           </div>
         )}
 
         {/* ======================================
             EMPTY STATE
         ====================================== */}
-
         {!loading && !error && products.length === 0 && (
-          <div className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-2xl border border-neutral-200 bg-[#F8F5EF] px-6 py-16 text-center">
-
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#B8955B]">
+          <div className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-xl border border-[#E5E0D8] bg-[#FAF9F7] px-6 py-14 text-center">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1A1A1A]">
               Collection Coming Soon
             </p>
-
-            <p className="max-w-sm text-sm leading-7 text-neutral-500">
+            <p className="max-w-sm text-sm leading-6 text-[#6F6C66]">
               No products available at the moment.
             </p>
-
           </div>
         )}
 
         {/* ======================================
             PRODUCTS GRID
         ====================================== */}
-
         {!loading && !error && products.length > 0 && (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-7">
-
-            {products.map((product) => {
-
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {products.map((product, index) => {
               const image =
-                product.mainImage ||
-                product.images?.[0]?.url ||
-                "";
-
+                product.mainImage || product.images?.[0]?.url || "";
               const isWishlisted = wishlist.includes(product._id);
 
               return (
                 <article
                   key={product._id}
-                  className="group flex flex-col"
+                  style={{ animationDelay: `${index * 70}ms` }}
+                  className="lp-fade group flex flex-col"
                 >
-
-                  {/* IMAGE FRAME */}
-
-                  <div className="relative overflow-hidden rounded-2xl bg-[#F5EFE3]">
-
+                  {/* IMAGE FRAME (KORAVALAB WARM STONE BG) */}
+                  <div className="relative overflow-hidden rounded-xl border border-[#EFECE6] bg-[#F3F1ED]">
                     <Link
                       href={`/products/${product.slug}`}
                       className="block aspect-[4/5] w-full"
@@ -214,23 +172,21 @@ const LatestProducts = () => {
                           src={image}
                           alt={product.name}
                           loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-[0.2em] text-neutral-400">
+                        <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-[0.16em] text-[#8A8680]">
                           No Image
                         </div>
                       )}
                     </Link>
 
-                    {/* NEW ARRIVAL */}
-
-                    <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-neutral-800 backdrop-blur-sm">
+                    {/* NEW PILL (KORAVALAB DARK BADGE STYLE) */}
+                    <span className="pointer-events-none absolute left-3.5 top-3.5 rounded-md bg-[#1F1F1F] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
                       New
                     </span>
 
                     {/* WISHLIST */}
-
                     <button
                       type="button"
                       onClick={() => toggleWishlist(product._id)}
@@ -240,90 +196,74 @@ const LatestProducts = () => {
                           : `Add ${product.name} to wishlist`
                       }
                       aria-pressed={isWishlisted}
-                      className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-neutral-700 transition-colors duration-200 hover:bg-white hover:text-[#B8955B]"
+                      className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-[#E5E0D8] bg-white/95 text-[#1A1A1A] transition-colors hover:bg-white"
                     >
                       <Heart
                         size={15}
                         strokeWidth={1.7}
                         className={
                           isWishlisted
-                            ? "fill-[#B8955B] text-[#B8955B]"
+                            ? "fill-[#1A1A1A] text-[#1A1A1A]"
                             : ""
                         }
                       />
                     </button>
-
                   </div>
 
                   {/* DETAILS */}
-
-                  <div className="flex flex-1 flex-col pt-5">
-
+                  <div className="flex flex-1 flex-col pt-4">
                     {product.brand && (
-                      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#B8955B]">
+                      <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#6F6C66]">
                         {product.brand}
                       </p>
                     )}
 
                     <Link href={`/products/${product.slug}`}>
-                      <h3 className="font-serif text-lg leading-snug text-neutral-950 transition-colors duration-200 group-hover:text-[#B8955B]">
+                      <h3 className="text-[16px] font-semibold leading-snug text-[#1A1A1A] transition-colors group-hover:text-[#4A4742]">
                         {product.name}
                       </h3>
                     </Link>
 
                     {product.shortDescription && (
-                      <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-neutral-500">
+                      <p className="mt-1.5 line-clamp-2 text-[13px] leading-6 text-[#6F6C66]">
                         {product.shortDescription}
                       </p>
                     )}
 
-                    <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-
-                      <p className="text-[15px] font-medium text-neutral-950">
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                      <p className="text-[15px] font-semibold text-[#1A1A1A]">
                         {formatPrice(product.price)}
                       </p>
 
                       <Link
                         href={`/products/${product.slug}`}
-                        className="group/link inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-600 transition-colors duration-200 hover:text-[#B8955B]"
+                        className="inline-flex items-center gap-1 text-[12px] font-medium text-[#6F6C66] transition-colors hover:text-[#1A1A1A]"
                       >
                         View
-
-                        <span className="inline-block transition-transform duration-200 group-hover/link:translate-x-1">
+                        <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
                           →
                         </span>
                       </Link>
-
                     </div>
-
                   </div>
-
                 </article>
               );
             })}
-
           </div>
         )}
 
         {/* ======================================
             BOTTOM CTA
         ====================================== */}
-
-        <div className="mt-16 flex justify-center sm:mt-20">
-
+        <div className="mt-14 flex justify-center sm:mt-16">
           <Link
             href="/shop"
-            className="group inline-flex items-center justify-center gap-3 rounded-full bg-neutral-950 px-10 py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#B8955B] sm:text-[11px]"
+            className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#1A1A1A] px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#333333]"
           >
             View All Products
-
-            <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
+            <span aria-hidden="true">→</span>
           </Link>
-
         </div>
-
       </div>
     </section>
   );

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -60,7 +59,24 @@ function formatLabel(value) {
 }
 
 // =============================================
-// IMAGE GALLERY
+// CUSTOM WHATSAPP SVG ICON
+// =============================================
+
+const WhatsAppIcon = ({ size = 17 }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+  </svg>
+);
+
+// =============================================
+// IMAGE GALLERY (KORAVALAB STYLE)
 // =============================================
 
 function ProductGallery({ images, productName }) {
@@ -74,7 +90,8 @@ function ProductGallery({ images, productName }) {
 
   return (
     <div className="w-full">
-      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-xl bg-[#f3f0eb]">
+      {/* MAIN IMAGE FRAME */}
+      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl border border-[#EFECE6] bg-[#F3F1ED]">
         {currentImage ? (
           <img
             src={currentImage}
@@ -82,18 +99,15 @@ function ProductGallery({ images, productName }) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="text-center text-[#a69b8c]">
+          <div className="text-center text-[#8A8680]">
             <p className="text-sm">Product image not available</p>
           </div>
         )}
-
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#514536]">
-          Khaas Fragrance
-        </span>
       </div>
 
+      {/* THUMBNAILS (2-COL LARGE TILES LIKE REFERENCE) */}
       {images.length > 1 && (
-        <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5">
+        <div className="mt-3 grid grid-cols-2 gap-3">
           {images.map((image, index) => (
             <button
               key={`${image}-${index}`}
@@ -101,10 +115,10 @@ function ProductGallery({ images, productName }) {
               onClick={() => setActiveImage(index)}
               aria-label={`View product image ${index + 1}`}
               aria-pressed={activeImage === index}
-              className={`aspect-square overflow-hidden rounded-lg border-2 transition ${
+              className={`aspect-square overflow-hidden rounded-xl border-2 bg-[#F3F1ED] transition ${
                 activeImage === index
-                  ? "border-[#9a7950]"
-                  : "border-transparent hover:border-[#c7b59b]"
+                  ? "border-[#1A1A1A]"
+                  : "border-transparent hover:border-[#C9C3B8]"
               }`}
             >
               <img
@@ -130,18 +144,18 @@ function RelatedProductCard({ product }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group overflow-hidden rounded-xl border border-[#eae5dd] bg-white transition hover:-translate-y-1 hover:shadow-lg"
+      className="group flex flex-col overflow-hidden rounded-xl border border-[#EFECE6] bg-white transition-colors duration-200 hover:border-[#C9C3B8]"
     >
-      <div className="aspect-[4/5] overflow-hidden bg-[#f3f0eb]">
+      <div className="aspect-[4/5] overflow-hidden bg-[#F3F1ED]">
         {images[0] ? (
           <img
             src={images[0]}
             alt={product.name || "Fragrance"}
             loading="lazy"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-xs text-[#a69b8c]">
+          <div className="flex h-full items-center justify-center text-xs uppercase tracking-[0.14em] text-[#8A8680]">
             No image
           </div>
         )}
@@ -149,16 +163,16 @@ function RelatedProductCard({ product }) {
 
       <div className="p-4">
         {product.brand && (
-          <p className="mb-1 text-[10px] uppercase tracking-widest text-[#a18b6c]">
+          <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#6F6C66]">
             {product.brand}
           </p>
         )}
 
-        <h3 className="line-clamp-1 text-sm font-semibold text-[#28231e]">
+        <h3 className="line-clamp-1 text-[15px] font-semibold text-[#1A1A1A]">
           {product.name}
         </h3>
 
-        <p className="mt-2 text-sm font-bold text-[#514332]">
+        <p className="mt-1.5 text-[15px] font-semibold text-[#1A1A1A]">
           {formatPrice(product.price)}
         </p>
       </div>
@@ -278,11 +292,7 @@ export default function ProductDetailsClient({ slug }) {
 
     const whatsappLink = generateWhatsAppLink(product, productUrl);
 
-    window.open(
-      whatsappLink,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    window.open(whatsappLink, "_blank", "noopener,noreferrer");
   }, [product]);
 
   // =============================================
@@ -291,19 +301,32 @@ export default function ProductDetailsClient({ slug }) {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#fbfaf8] px-6 py-20">
-        <div className="mx-auto max-w-7xl animate-pulse">
-          <div className="mb-10 h-4 w-48 rounded bg-[#eae5dd]" />
+      <main className="min-h-screen bg-white px-5 py-10 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1440px] animate-pulse">
+          <div className="h-4 w-48 rounded bg-[#EFECE6]" />
 
-          <div className="grid gap-10 lg:grid-cols-2">
-            <div className="aspect-[4/5] rounded-xl bg-[#eae5dd]" />
+          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* LEFT SKELETON */}
+            <div className="order-2 space-y-5 lg:order-1 lg:col-span-7">
+              <div className="h-9 w-2/3 rounded bg-[#EFECE6]" />
+              <div className="h-4 w-1/3 rounded bg-[#EFECE6]" />
+              <div className="h-20 w-full rounded bg-[#FAF9F7]" />
+              <div className="h-32 w-full rounded-xl bg-[#F3F1ED]" />
+              <div className="h-24 w-full rounded-xl bg-[#FAF9F7]" />
+              <div className="h-12 w-full rounded-lg bg-[#EFECE6]" />
+            </div>
 
-            <div className="space-y-6 py-5">
-              <div className="h-4 w-1/3 rounded bg-[#eae5dd]" />
-              <div className="h-10 w-3/4 rounded bg-[#eae5dd]" />
-              <div className="h-6 w-1/2 rounded bg-[#eae5dd]" />
-              <div className="h-24 rounded bg-[#eae5dd]" />
-              <div className="h-12 rounded bg-[#eae5dd]" />
+            {/* RIGHT SKELETON */}
+            <div className="order-1 lg:order-2 lg:col-span-5">
+              <div className="aspect-[4/5] w-full rounded-2xl bg-[#F3F1ED]" />
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                {[1, 2, 3, 4].map((i) => (
+                  <div
+                    key={i}
+                    className="aspect-square rounded-xl bg-[#F3F1ED]"
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -317,26 +340,24 @@ export default function ProductDetailsClient({ slug }) {
 
   if (error || !product) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#fbfaf8] px-6">
-        <div className="max-w-md text-center">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#a18b6c]">
+      <main className="flex min-h-[70vh] items-center justify-center bg-white px-6">
+        <div className="mx-auto max-w-md rounded-2xl border border-[#E5E0D8] bg-[#FAF9F7] px-8 py-12 text-center">
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#6F6C66]">
             Khaas Fragrance
           </p>
 
-          <h1 className="text-3xl font-semibold text-[#28231e]">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#1A1A1A]">
             {error === "Product not found."
               ? "Product Not Found"
               : "Something Went Wrong"}
           </h1>
 
-          <p className="mt-4 text-sm leading-7 text-[#827b72]">
-            {error}
-          </p>
+          <p className="mt-3 text-sm leading-6 text-[#6F6C66]">{error}</p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               href="/shop"
-              className="bg-[#30291f] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#9a7950]"
+              className="rounded-lg bg-[#1A1A1A] px-6 py-3 text-[12px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#333333]"
             >
               Back to Shop
             </Link>
@@ -344,7 +365,7 @@ export default function ProductDetailsClient({ slug }) {
             <button
               type="button"
               onClick={loadProduct}
-              className="border border-[#30291f] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-[#30291f] transition hover:bg-[#30291f] hover:text-white"
+              className="rounded-lg border border-[#E5E0D8] bg-white px-6 py-3 text-[12px] font-medium uppercase tracking-[0.12em] text-[#1A1A1A] transition-colors hover:bg-[#F3F1ED]"
             >
               Try Again
             </button>
@@ -355,29 +376,53 @@ export default function ProductDetailsClient({ slug }) {
   }
 
   // =============================================
+  // SPEC ROWS (REFERENCE DIAMOND BULLETS)
+  // =============================================
+
+  const specs = [
+    product.brand && { label: "Brand", value: product.brand },
+    product.category && {
+      label: "Category",
+      value: formatLabel(product.category),
+    },
+    product.gender && {
+      label: "Fragrance For",
+      value: formatLabel(product.gender),
+    },
+    { label: "Product Code", value: product.slug },
+    { label: "Authenticity", value: "100% Original · Sealed" },
+    { label: "Delivery", value: "Ships tracked in 2–3 days" },
+  ].filter(Boolean);
+
+  // =============================================
   // PRODUCT DETAIL UI
   // =============================================
 
   return (
-    <main className="min-h-screen bg-[#fbfaf8] text-[#28231e]">
-      {/* BREADCRUMB */}
+    <main className="min-h-screen bg-white text-[#1A1A1A]">
+      <style>{`
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(14px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .pd-fade { animation: fadeUp 0.6s ease-out both; }
+        .pd-d1 { animation-delay: 0.06s; }
+        .pd-d2 { animation-delay: 0.16s; }
+      `}</style>
 
-      <div className="border-b border-[#eae5dd] bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-5 sm:px-6">
-          <nav className="flex flex-wrap items-center gap-2 text-xs text-[#827b72]">
-            <Link href="/" className="hover:text-[#9a7950]">
+      {/* BREADCRUMB */}
+      <div className="border-b border-[#EFECE6] bg-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-4 sm:px-8 lg:px-12">
+          <nav className="flex flex-wrap items-center gap-2 text-[12px] text-[#6F6C66]">
+            <Link href="/" className="transition-colors hover:text-[#1A1A1A]">
               Home
             </Link>
-
-            <span>/</span>
-
-            <Link href="/shop" className="hover:text-[#9a7950]">
+            <span className="text-[#C9C3B8]">/</span>
+            <Link href="/shop" className="transition-colors hover:text-[#1A1A1A]">
               Shop
             </Link>
-
-            <span>/</span>
-
-            <span className="font-semibold text-[#514332]">
+            <span className="text-[#C9C3B8]">/</span>
+            <span className="truncate font-medium text-[#1A1A1A]">
               {product.name}
             </span>
           </nav>
@@ -385,178 +430,177 @@ export default function ProductDetailsClient({ slug }) {
       </div>
 
       {/* MAIN PRODUCT SECTION */}
-
-      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* LEFT: PRODUCT GALLERY */}
-
-          <div>
-            <ProductGallery
-              images={images}
-              productName={product.name}
-            />
-          </div>
-
-          {/* RIGHT: PRODUCT INFORMATION */}
-
-          <div className="flex flex-col justify-center">
+      <section className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* ======================================
+              LEFT: PRODUCT DETAILS (7 cols)
+          ====================================== */}
+          <div className="pd-fade pd-d1 order-2 lg:order-1 lg:col-span-7">
+            {/* Brand eyebrow */}
             {product.brand && (
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-[#a18b6c]">
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.24em] text-[#6F6C66]">
                 {product.brand}
               </p>
             )}
 
-            <h1 className="text-3xl font-semibold leading-tight text-[#28231e] sm:text-4xl lg:text-5xl">
-              {product.name}
-            </h1>
+            {/* Title row: Title + dark pill badge + price right */}
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="text-[clamp(1.65rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em] text-[#1A1A1A]">
+                  {product.name}
+                </h1>
 
-            {/* Category and Gender */}
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              {product.category && (
-                <span className="rounded-full bg-[#eee8df] px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#655541]">
-                  {formatLabel(product.category)}
+                <span className="rounded-md bg-[#1F1F1F] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+                  {product.category ? formatLabel(product.category) : "Original"}
                 </span>
-              )}
+              </div>
 
-              {product.gender && (
-                <span className="rounded-full bg-[#eee8df] px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#655541]">
-                  {formatLabel(product.gender)}
-                </span>
-              )}
+              <div className="text-left sm:text-right">
+                <p className="text-[22px] font-semibold leading-none tracking-tight text-[#1A1A1A] sm:text-[24px]">
+                  {formatPrice(product.price)}
+                </p>
+                <p className="mt-1.5 text-[11px] text-[#8A8680]">
+                  Inclusive of all taxes
+                </p>
+              </div>
             </div>
 
-            {/* Price */}
-
-            <div className="mt-8 border-y border-[#e7e0d6] py-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#928a80]">
-                Our Price
-              </p>
-
-              <p className="mt-2 text-3xl font-bold text-[#514332]">
-                {formatPrice(product.price)}
-              </p>
-            </div>
-
-            {/* Short Description */}
-
+            {/* Short description */}
             {product.shortDescription && (
-              <div className="mt-8">
-                <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#514332]">
-                  Product Overview
-                </h2>
+              <p className="mt-4 max-w-2xl text-[14px] leading-7 text-[#3A3835]">
+                {product.shortDescription}
+              </p>
+            )}
 
-                <p className="text-sm leading-8 text-[#777067]">
-                  {product.shortDescription}
+            {/* SPECS — diamond bullet list (reference style) */}
+            <ul className="mt-6 divide-y divide-[#EFECE6] border-y border-[#EFECE6]">
+              {specs.map((spec) => (
+                <li
+                  key={spec.label}
+                  className="flex items-start gap-3 py-3 text-[14px]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-[7px] inline-block h-1.5 w-1.5 shrink-0 rotate-45 bg-[#1A1A1A]"
+                  />
+                  <span>
+                    <span className="font-medium text-[#1A1A1A]">
+                      {spec.label}
+                    </span>{" "}
+                    <span className="text-[#6F6C66]">— {spec.value}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Full description */}
+            {product.fullDescription && (
+              <div className="mt-6">
+                <h2 className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#1A1A1A]">
+                  About This Fragrance
+                </h2>
+                <p className="mt-2 max-w-2xl whitespace-pre-line text-[14px] leading-7 text-[#6F6C66]">
+                  {product.fullDescription}
                 </p>
               </div>
             )}
 
-            {/* Full Description */}
-
-            {product.fullDescription && (
-              <div className="mt-7">
-                <h2 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#514332]">
-                  About This Fragrance
-                </h2>
-
-                <div className="whitespace-pre-line text-sm leading-8 text-[#777067]">
-                  {product.fullDescription}
-                </div>
-              </div>
-            )}
-
-            {/* Product Details */}
-
-            <div className="mt-8 border-t border-[#e7e0d6] pt-6">
-              <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#514332]">
-                Product Information
-              </h2>
-
-              <div className="space-y-4 text-sm">
-                {product.brand && (
-                  <div className="flex justify-between gap-4 border-b border-[#eee8df] pb-3">
-                    <span className="text-[#928a80]">Brand</span>
-                    <span className="font-medium text-[#514332]">
-                      {product.brand}
-                    </span>
-                  </div>
-                )}
-
-                {product.category && (
-                  <div className="flex justify-between gap-4 border-b border-[#eee8df] pb-3">
-                    <span className="text-[#928a80]">Category</span>
-                    <span className="font-medium text-[#514332]">
-                      {formatLabel(product.category)}
-                    </span>
-                  </div>
-                )}
-
-                {product.gender && (
-                  <div className="flex justify-between gap-4 border-b border-[#eee8df] pb-3">
-                    <span className="text-[#928a80]">Fragrance For</span>
-                    <span className="font-medium text-[#514332]">
-                      {formatLabel(product.gender)}
-                    </span>
-                  </div>
-                )}
-
-                <div className="flex justify-between gap-4 border-b border-[#eee8df] pb-3">
-                  <span className="text-[#928a80]">Product Code</span>
-                  <span className="font-medium text-[#514332]">
-                    {product.slug}
+            {/* SELECTED OPTION CARD (Reference FULL BOTTLE box) */}
+            <div className="mt-7 rounded-xl border-2 border-[#1A1A1A] bg-white p-4 sm:p-5">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-3">
+                  {/* Selected radio */}
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 border-[#1A1A1A]"
+                  >
+                    <span className="h-2 w-2 rounded-full bg-[#1A1A1A]" />
                   </span>
+
+                  <div>
+                    <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#1A1A1A]">
+                      {product.category
+                        ? `${formatLabel(product.category)} Bottle`
+                        : "Full Bottle"}
+                    </p>
+                    <p className="mt-0.5 text-[12px] text-[#6F6C66]">
+                      {formatLabel(product.gender || "Unisex")} ·{" "}
+                      {product.brand || "Khaas Fragrance"}
+                    </p>
+
+                    <ul className="mt-2 space-y-1 text-[12px] text-[#6F6C66]">
+                      <li>✦ Lowest price guaranteed</li>
+                      <li>✦ Authenticity guaranteed</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="text-right">
+                  <p className="text-[16px] font-semibold text-[#1A1A1A]">
+                    {formatPrice(product.price)}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#8A8680]">
+                    Inclusive of taxes
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* WHATSAPP ENQUIRY BUTTON */}
-
+            {/* PRIMARY CTA — BIG BLACK BUTTON (Reference ADD TO BAG) */}
             <button
               type="button"
               onClick={handleWhatsAppEnquiry}
-              className="mt-8 flex w-full items-center justify-center gap-3 rounded-sm bg-[#25D366] px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white transition duration-300 hover:bg-[#1da851]"
+              className="mt-4 flex h-12 w-full items-center justify-center gap-2.5 rounded-lg bg-[#1A1A1A] px-6 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#333333]"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                className="h-5 w-5"
-                aria-hidden="true"
-              >
-                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.16 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.85 1.53h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.5-8.49ZM12.09 21.88h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.45 4.43-9.88 9.88-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.89 9.88Zm5.42-7.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.23-.65.08-.3-.15-1.26-.46-2.4-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.17.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.75-.72 2-1.42.25-.7.25-1.3.17-1.42-.08-.13-.27-.2-.57-.35Z" />
-              </svg>
-
-              Enquire on WhatsApp
+              <WhatsAppIcon size={17} />
+              Enquire on WhatsApp · {formatPrice(product.price)}
             </button>
 
-            {/* BACK TO SHOP */}
+            {/* TRACKING TEXT (Reference bottom caption) */}
+            <p className="mt-3 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#8A8680]">
+              Ships tracked in 2–3 days · Buyer protection on every order
+            </p>
 
-            <Link
-              href="/shop"
-              className="mt-4 flex w-full items-center justify-center bg-[#30291f] px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition duration-300 hover:bg-[#9a7950]"
-            >
-              Continue Shopping
-            </Link>
+            {/* Continue Shopping subtle link */}
+            <div className="mt-5 text-center">
+              <Link
+                href="/shop"
+                className="text-[12px] font-medium text-[#6F6C66] underline decoration-[#C9C3B8] underline-offset-4 transition-colors hover:text-[#1A1A1A] hover:decoration-[#1A1A1A]"
+              >
+                ← Continue Shopping
+              </Link>
+            </div>
+          </div>
+
+          {/* ======================================
+              RIGHT: GALLERY (5 cols)
+          ====================================== */}
+          <div className="pd-fade pd-d2 order-1 lg:order-2 lg:col-span-5">
+            <div className="lg:sticky lg:top-24">
+              <ProductGallery images={images} productName={product.name} />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* RELATED PRODUCTS */}
-
+      {/* ======================================
+          RELATED PRODUCTS
+      ====================================== */}
       {relatedProducts.length > 0 && (
-        <section className="border-t border-[#eae5dd] bg-white">
-          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:py-20">
-            <div className="mb-10 text-center">
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#a18b6c]">
-                You May Also Like
-              </p>
+        <section className="border-t border-[#EFECE6] bg-white">
+          <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+            {/* Header row (consistent with LatestProducts) */}
+            <div className="mb-8 flex flex-col items-start justify-between gap-4 border-b border-[#EFECE6] pb-6 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#6F6C66]">
+                  You May Also Like
+                </p>
+                <h2 className="mt-2 text-[clamp(1.5rem,3vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em] text-[#1A1A1A]">
+                  Related Fragrances
+                </h2>
+              </div>
 
-              <h2 className="text-3xl font-semibold text-[#28231e]">
-                Related Fragrances
-              </h2>
-
-              <p className="mt-3 text-sm text-[#827b72]">
+              <p className="max-w-md text-[14px] leading-6 text-[#6F6C66]">
                 Explore more fragrances from this category.
               </p>
             </div>
@@ -573,9 +617,10 @@ export default function ProductDetailsClient({ slug }) {
             <div className="mt-10 text-center">
               <Link
                 href="/shop"
-                className="inline-block border border-[#30291f] px-8 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-[#30291f] transition hover:bg-[#30291f] hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1A1A1A] px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#333333]"
               >
                 View All Products
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

@@ -60,7 +60,7 @@ function formatLabel(value) {
 
 function ImagePlaceholder() {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center bg-[#F5EFE3] text-neutral-400">
+    <div className="flex h-full w-full flex-col items-center justify-center bg-[#F3F1ED] text-[#8A8680]">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="36"
@@ -75,7 +75,7 @@ function ImagePlaceholder() {
         <circle cx="8.5" cy="8.5" r="1.5" />
         <path d="m21 15-5-5L5 21" />
       </svg>
-      <span className="mt-3 text-[10px] font-semibold uppercase tracking-[0.18em]">
+      <span className="mt-3 text-[10px] font-semibold uppercase tracking-[0.16em]">
         Image Coming Soon
       </span>
     </div>
@@ -83,7 +83,7 @@ function ImagePlaceholder() {
 }
 
 // =====================================================
-// PRODUCT CARD (matches LatestProducts style)
+// PRODUCT CARD (matches LatestProducts KoravaLAB style)
 // =====================================================
 
 function ProductCard({ product, isWishlisted, onToggleWishlist }) {
@@ -93,11 +93,8 @@ function ProductCard({ product, isWishlisted, onToggleWishlist }) {
 
   return (
     <article className="group flex flex-col">
-
       {/* IMAGE FRAME */}
-
-      <div className="relative overflow-hidden rounded-2xl bg-[#F5EFE3]">
-
+      <div className="relative overflow-hidden rounded-xl border border-[#EFECE6] bg-[#F3F1ED]">
         <Link
           href={productUrl}
           className="block aspect-[4/5] w-full"
@@ -108,23 +105,21 @@ function ProductCard({ product, isWishlisted, onToggleWishlist }) {
               src={image}
               alt={product.name || "Khaas Fragrance product"}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <ImagePlaceholder />
           )}
         </Link>
 
-        {/* CATEGORY PILL */}
-
+        {/* CATEGORY PILL — dark charcoal */}
         {product.category && (
-          <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-neutral-800 backdrop-blur-sm">
+          <span className="pointer-events-none absolute left-3.5 top-3.5 rounded-md bg-[#1F1F1F] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">
             {formatLabel(product.category)}
           </span>
         )}
 
         {/* WISHLIST */}
-
         {onToggleWishlist && productId && (
           <button
             type="button"
@@ -135,72 +130,64 @@ function ProductCard({ product, isWishlisted, onToggleWishlist }) {
                 : `Add ${product.name || "product"} to wishlist`
             }
             aria-pressed={isWishlisted}
-            className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-neutral-700 transition-colors duration-200 hover:bg-white hover:text-[#B8955B]"
+            className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-[#E5E0D8] bg-white/95 text-[#1A1A1A] transition-colors duration-200 hover:bg-white"
           >
             <Heart
               size={15}
               strokeWidth={1.7}
-              className={isWishlisted ? "fill-[#B8955B] text-[#B8955B]" : ""}
+              className={isWishlisted ? "fill-[#1A1A1A]" : ""}
             />
           </button>
         )}
-
       </div>
 
       {/* DETAILS */}
-
-      <div className="flex flex-1 flex-col pt-5">
-
+      <div className="flex flex-1 flex-col pt-4">
         {product.brand && (
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#B8955B]">
+          <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#6F6C66]">
             {product.brand}
           </p>
         )}
 
         <Link href={productUrl}>
-          <h3 className="font-serif text-lg leading-snug text-neutral-950 transition-colors duration-200 group-hover:text-[#B8955B]">
+          <h3 className="text-[16px] font-semibold leading-snug text-[#1A1A1A] transition-colors group-hover:text-[#4A4742]">
             {product.name || "Unnamed Fragrance"}
           </h3>
         </Link>
 
         {product.shortDescription ? (
-          <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-neutral-500">
+          <p className="mt-1.5 line-clamp-2 text-[13px] leading-6 text-[#6F6C66]">
             {product.shortDescription}
           </p>
         ) : (
-          <p className="mt-2 min-h-[2.5rem] text-[13px] leading-relaxed text-neutral-400">
+          <p className="mt-1.5 min-h-[2.5rem] text-[13px] leading-6 text-[#9E9A93]">
             Discover this beautiful fragrance.
           </p>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
           <div>
             {product.gender && (
-              <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
+              <p className="mb-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#8A8680]">
                 For {formatLabel(product.gender)}
               </p>
             )}
-
-            <p className="text-[15px] font-medium text-neutral-950">
+            <p className="text-[15px] font-semibold text-[#1A1A1A]">
               {formatPrice(product.price)}
             </p>
           </div>
 
           <Link
             href={productUrl}
-            className="group/link inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-600 transition-colors duration-200 hover:text-[#B8955B]"
+            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#6F6C66] transition-colors hover:text-[#1A1A1A]"
           >
             View
-            <span className="inline-block transition-transform duration-200 group-hover/link:translate-x-1">
+            <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
               →
             </span>
           </Link>
-
         </div>
-
       </div>
-
     </article>
   );
 }
@@ -212,12 +199,12 @@ function ProductCard({ product, isWishlisted, onToggleWishlist }) {
 function ProductSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="aspect-[4/5] w-full rounded-2xl bg-[#F5EFE3]" />
-      <div className="pt-5">
-        <div className="h-2.5 w-1/3 bg-neutral-200" />
-        <div className="mt-3 h-5 w-2/3 bg-neutral-200" />
-        <div className="mt-3 h-3 w-full bg-neutral-200" />
-        <div className="mt-5 h-4 w-1/2 bg-neutral-200" />
+      <div className="aspect-[4/5] w-full rounded-xl bg-[#F3F1ED]" />
+      <div className="pt-4">
+        <div className="h-2.5 w-1/3 rounded bg-[#E5E0D8]" />
+        <div className="mt-2.5 h-4 w-2/3 rounded bg-[#E5E0D8]" />
+        <div className="mt-2.5 h-3 w-full rounded bg-[#EFECE6]" />
+        <div className="mt-4 h-4 w-1/2 rounded bg-[#E5E0D8]" />
       </div>
     </div>
   );
@@ -245,33 +232,26 @@ function FilterSidebar({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   return (
-    <aside className="h-fit rounded-2xl border border-neutral-200 bg-white lg:sticky lg:top-28">
-
+    <aside className="h-fit rounded-xl border border-[#E5E0D8] bg-white lg:sticky lg:top-28">
       {/* HEADER */}
-
-      <div className="flex items-center justify-between border-b border-neutral-200 p-5">
-
+      <div className="flex items-center justify-between border-b border-[#EFECE6] p-5">
         <div className="flex items-center gap-3">
-
-          <div className="grid h-9 w-9 place-items-center rounded-full bg-[#F5EFE3] text-[#B8955B]">
-            <SlidersHorizontal size={16} strokeWidth={1.6} />
+          <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#F3F1ED] text-[#1A1A1A]">
+            <SlidersHorizontal size={16} strokeWidth={1.7} />
           </div>
-
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-950">
+            <h3 className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]">
               Filters
             </h3>
-            <p className="mt-0.5 text-[10px] text-neutral-500">
+            <p className="mt-0.5 text-[11px] text-[#6F6C66]">
               Refine your selection
             </p>
           </div>
-
         </div>
 
         <div className="flex items-center gap-2">
-
           {activeFilterCount > 0 && (
-            <span className="grid h-6 min-w-6 place-items-center rounded-full bg-neutral-950 px-2 text-[10px] font-semibold text-white">
+            <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#1A1A1A] px-2 text-[10px] font-semibold text-white">
               {activeFilterCount}
             </span>
           )}
@@ -279,7 +259,7 @@ function FilterSidebar({
           <button
             type="button"
             onClick={clearFilters}
-            className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B8955B] transition-colors hover:text-neutral-950 sm:block"
+            className="hidden text-[11px] font-medium text-[#6F6C66] transition-colors hover:text-[#1A1A1A] sm:block"
           >
             Reset
           </button>
@@ -289,7 +269,7 @@ function FilterSidebar({
             onClick={() => setMobileFiltersOpen((v) => !v)}
             aria-label={mobileFiltersOpen ? "Hide filters" : "Show filters"}
             aria-expanded={mobileFiltersOpen}
-            className="grid h-8 w-8 place-items-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-100 lg:hidden"
+            className="grid h-8 w-8 place-items-center rounded-lg text-[#6F6C66] transition-colors hover:bg-[#F3F1ED] hover:text-[#1A1A1A] lg:hidden"
           >
             <ChevronDown
               size={16}
@@ -298,23 +278,17 @@ function FilterSidebar({
               }`}
             />
           </button>
-
         </div>
-
       </div>
 
       {/* CONTENT */}
-
       <div className={`${mobileFiltersOpen ? "block" : "hidden"} lg:block`}>
-        <div className="space-y-7 p-5">
-
+        <div className="space-y-6 p-5">
           {/* SEARCH */}
-
           <div>
-
             <label
               htmlFor="shop-search"
-              className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-700"
+              className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3A3835]"
             >
               Search Products
             </label>
@@ -326,41 +300,36 @@ function FilterSidebar({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Find your fragrance..."
-                className="h-11 w-full rounded-xl border border-neutral-200 bg-white pl-4 pr-10 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-[#B8955B] focus:ring-4 focus:ring-[#B8955B]/15"
+                className="h-11 w-full rounded-lg border border-[#E5E0D8] bg-white pl-4 pr-10 text-sm text-[#1A1A1A] outline-none transition placeholder:text-[#9E9A93] focus:border-[#1A1A1A] focus:ring-4 focus:ring-[#1A1A1A]/10"
               />
-
               <Search
                 size={16}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#8A8680]"
               />
             </div>
-
           </div>
 
-          <div className="h-px bg-neutral-200" />
+          <div className="h-px bg-[#EFECE6]" />
 
           {/* CATEGORIES */}
-
           <div>
-
             <div className="mb-3 flex items-center justify-between">
-              <h4 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-700">
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3A3835]">
                 Categories
               </h4>
-              <span className="text-[10px] text-neutral-400">
+              <span className="text-[11px] text-[#8A8680]">
                 {categories.length}
               </span>
             </div>
 
             <div className="space-y-2.5">
-
               <button
                 type="button"
                 onClick={() => setSelectedCategory("All")}
                 className={`flex w-full items-center justify-between text-left text-[13px] transition-colors ${
                   selectedCategory === "All"
-                    ? "font-semibold text-[#B8955B]"
-                    : "text-neutral-600 hover:text-neutral-950"
+                    ? "font-semibold text-[#1A1A1A]"
+                    : "text-[#6F6C66] hover:text-[#1A1A1A]"
                 }`}
               >
                 <span>All Categories</span>
@@ -385,13 +354,13 @@ function FilterSidebar({
                     onClick={() => setSelectedCategory(category)}
                     className={`flex w-full items-center justify-between text-left text-[13px] transition-colors ${
                       isSelected
-                        ? "font-semibold text-[#B8955B]"
-                        : "text-neutral-600 hover:text-neutral-950"
+                        ? "font-semibold text-[#1A1A1A]"
+                        : "text-[#6F6C66] hover:text-[#1A1A1A]"
                     }`}
                   >
                     <span>{formatLabel(category)}</span>
                     <span className="flex items-center gap-2">
-                      <span className="text-[10px] text-neutral-400">
+                      <span className="text-[11px] text-[#8A8680]">
                         {count}
                       </span>
                       {isSelected && <Check size={14} strokeWidth={2} />}
@@ -401,29 +370,24 @@ function FilterSidebar({
               })}
 
               {categories.length === 0 && (
-                <p className="text-xs text-neutral-400">
+                <p className="text-xs text-[#8A8680]">
                   No categories available.
                 </p>
               )}
-
             </div>
-
           </div>
 
-          <div className="h-px bg-neutral-200" />
+          <div className="h-px bg-[#EFECE6]" />
 
           {/* GENDER */}
-
           <div>
-
-            <h4 className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-700">
+            <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3A3835]">
               Fragrance For
             </h4>
 
             <div className="space-y-2.5">
               {["All", "Men", "Women", "Unisex"].map((gender) => {
                 const isSelected = selectedGender === gender;
-
                 return (
                   <button
                     type="button"
@@ -431,8 +395,8 @@ function FilterSidebar({
                     onClick={() => setSelectedGender(gender)}
                     className={`flex w-full items-center justify-between text-left text-[13px] transition-colors ${
                       isSelected
-                        ? "font-semibold text-[#B8955B]"
-                        : "text-neutral-600 hover:text-neutral-950"
+                        ? "font-semibold text-[#1A1A1A]"
+                        : "text-[#6F6C66] hover:text-[#1A1A1A]"
                     }`}
                   >
                     <span>
@@ -443,24 +407,21 @@ function FilterSidebar({
                 );
               })}
             </div>
-
           </div>
 
-          <div className="h-px bg-neutral-200" />
+          <div className="h-px bg-[#EFECE6]" />
 
           {/* PRICE */}
-
           <div>
-
             <div className="mb-3 flex items-center justify-between">
-              <h4 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-700">
+              <h4 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#3A3835]">
                 Maximum Price
               </h4>
 
               <button
                 type="button"
                 onClick={() => setMaxPriceFilter(null)}
-                className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B8955B] transition-colors hover:text-neutral-950"
+                className="text-[11px] font-medium text-[#6F6C66] transition-colors hover:text-[#1A1A1A]"
               >
                 Reset
               </button>
@@ -474,44 +435,38 @@ function FilterSidebar({
                   max={maxProductPrice}
                   step={Math.max(1, Math.ceil(maxProductPrice / 100))}
                   value={activePriceLimit}
-                  onChange={(e) =>
-                    setMaxPriceFilter(Number(e.target.value))
-                  }
+                  onChange={(e) => setMaxPriceFilter(Number(e.target.value))}
                   aria-label="Maximum product price"
-                  className="w-full cursor-pointer accent-[#B8955B]"
+                  className="w-full cursor-pointer accent-[#1A1A1A]"
                 />
 
                 <div className="mt-3 flex items-center justify-between text-[11px]">
-                  <span className="text-neutral-400">Rs. 0</span>
-                  <span className="font-semibold text-neutral-950">
+                  <span className="text-[#8A8680]">Rs. 0</span>
+                  <span className="font-semibold text-[#1A1A1A]">
                     Up to {formatPrice(activePriceLimit)}
                   </span>
                 </div>
               </>
             ) : (
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-[#8A8680]">
                 Price filter will be available when products are loaded.
               </p>
             )}
-
           </div>
 
           {/* MOBILE CLEAR */}
-
           <button
             type="button"
             onClick={() => {
               clearFilters();
               setMobileFiltersOpen(false);
             }}
-            className="w-full rounded-full border border-neutral-300 px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-800 transition-colors duration-200 hover:border-neutral-950 sm:hidden"
+            className="w-full rounded-lg border border-[#E5E0D8] px-4 py-3 text-[12px] font-medium text-[#1A1A1A] transition-colors hover:bg-[#F3F1ED] sm:hidden"
           >
             Clear All Filters
           </button>
-
         </div>
       </div>
-
     </aside>
   );
 }
@@ -522,23 +477,20 @@ function FilterSidebar({
 
 function EmptyState({ hasProducts, onClear }) {
   return (
-    <div className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-2xl border border-neutral-200 bg-[#F8F5EF] px-6 py-16 text-center">
-
-      <div className="grid h-14 w-14 place-items-center rounded-full bg-[#F5EFE3] text-[#B8955B]">
-        <Search size={22} strokeWidth={1.6} />
+    <div className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-xl border border-[#E5E0D8] bg-[#FAF9F7] px-6 py-14 text-center">
+      <div className="grid h-14 w-14 place-items-center rounded-full bg-[#F3F1ED] text-[#1A1A1A]">
+        <Search size={22} strokeWidth={1.7} />
       </div>
 
-      <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#B8955B]">
+      <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#6F6C66]">
         {hasProducts ? "No Results" : "Coming Soon"}
       </p>
 
-      <h3 className="mt-3 font-serif text-2xl font-medium text-neutral-950">
-        {hasProducts
-          ? "No Matching Fragrances"
-          : "Collection Coming Soon"}
+      <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-[#1A1A1A]">
+        {hasProducts ? "No Matching Fragrances" : "Collection Coming Soon"}
       </h3>
 
-      <p className="mt-3 max-w-md text-sm leading-7 text-neutral-500">
+      <p className="mt-2.5 max-w-md text-sm leading-7 text-[#6F6C66]">
         {hasProducts
           ? "We couldn't find products matching your selected filters. Try changing your search or filters."
           : "Our fragrance collection will appear here once products are added."}
@@ -548,12 +500,11 @@ function EmptyState({ hasProducts, onClear }) {
         <button
           type="button"
           onClick={onClear}
-          className="mt-7 rounded-full bg-neutral-950 px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-[#B8955B]"
+          className="mt-6 rounded-lg bg-[#1A1A1A] px-7 py-3 text-[12px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#333333]"
         >
           Clear Filters
         </button>
       )}
-
     </div>
   );
 }
@@ -600,7 +551,7 @@ export default function ShopPage() {
   const [wishlist, setWishlist] = useState([]);
 
   // =====================================================
-  // FETCH PRODUCTS (unchanged)
+  // FETCH PRODUCTS
   // =====================================================
 
   const loadProducts = useCallback(async () => {
@@ -656,7 +607,7 @@ export default function ShopPage() {
   ]);
 
   // =====================================================
-  // DERIVED DATA (unchanged)
+  // DERIVED DATA
   // =====================================================
 
   const categories = useMemo(() => {
@@ -794,146 +745,105 @@ export default function ShopPage() {
   // =====================================================
 
   return (
-    <main className="min-h-screen bg-white text-neutral-950">
-
-      {/* =================================================
-          HERO — clean cream (matches main Hero)
-      ================================================== */}
-
-      <section className="relative w-full overflow-hidden bg-[#F8F5EF]">
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        >
-          <div className="h-[520px] w-[520px] rounded-full bg-[#B8955B]/[0.07] blur-[140px] sm:h-[640px] sm:w-[640px]" />
-        </div>
-
-        <div className="relative mx-auto max-w-[1440px] px-5 py-20 sm:px-10 sm:py-24 lg:px-16 lg:py-28">
+    <main className="min-h-screen bg-white text-[#1A1A1A]">
+      {/* HERO */}
+      <section className="relative w-full overflow-hidden bg-white">
+        <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
           <div className="mx-auto max-w-3xl text-center">
-
-            <div className="hero-reveal hero-delay-1 flex items-center justify-center gap-4">
-              <span className="h-px w-8 bg-[#B8955B] sm:w-10" />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#B8955B] sm:text-[11px]">
+            <div className="flex items-center justify-center gap-3">
+              <span className="h-px w-6 bg-[#B8B2A8]" />
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#6F6C66]">
                 The Khaas Collection
               </p>
-              <span className="h-px w-8 bg-[#B8955B] sm:w-10" />
+              <span className="h-px w-6 bg-[#B8B2A8]" />
             </div>
 
-            <h1 className="hero-reveal hero-delay-2 mt-6 text-balance font-serif text-[clamp(2rem,5vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.025em] text-neutral-950 sm:mt-8">
-              Discover Your
-              <span className="mt-1 block italic text-neutral-500">
+            <h1 className="mt-5 text-[clamp(1.9rem,4.5vw,3.1rem)] font-semibold leading-tight tracking-[-0.03em] text-[#1A1A1A]">
+              Discover Your{" "}
+              <span className="font-normal text-[#6F6C66]">
                 Signature Scent.
               </span>
             </h1>
 
-            <div className="hero-divider mx-auto my-6 h-px w-16 bg-neutral-300 sm:my-8 sm:w-20" />
-
-            <p className="hero-reveal hero-delay-3 mx-auto max-w-xl text-sm font-light leading-7 text-neutral-500 sm:text-base sm:leading-8">
+            <p className="mx-auto mt-4 max-w-xl text-[14px] leading-7 text-[#6F6C66] sm:text-[15px]">
               A fragrance is more than a scent. It is an expression of
-              personality, elegance and individuality. Explore our
-              collection and discover the fragrance that feels uniquely
-              yours.
+              personality, elegance and individuality. Explore our collection
+              and discover the fragrance that feels uniquely yours.
             </p>
 
-            <div className="hero-reveal hero-delay-4 mt-10 flex flex-wrap items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-500 sm:gap-4">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#6F6C66]">
               <span>Timeless Elegance</span>
-              <span className="h-1 w-1 rounded-full bg-[#B8955B]" />
+              <span className="h-1 w-1 rounded-full bg-[#B8B2A8]" />
               <span>Distinctive Character</span>
-              <span className="h-1 w-1 rounded-full bg-[#B8955B]" />
+              <span className="h-1 w-1 rounded-full bg-[#B8B2A8]" />
               <span>Made To Be Remembered</span>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* =================================================
-          BENEFITS STRIP
-      ================================================== */}
-
-      <section className="border-b border-neutral-200 bg-white">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-neutral-200 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-10 lg:px-16">
-
+      {/* BENEFITS STRIP */}
+      <section className="border-y border-[#EFECE6] bg-white">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-[#EFECE6] px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8 lg:px-12">
           {benefits.map((b) => {
             const Icon = b.icon;
             return (
               <div
                 key={b.title}
-                className="flex items-center justify-center gap-4 py-8"
+                className="flex items-center justify-center gap-3.5 py-7"
               >
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#F5EFE3] text-[#B8955B]">
-                  <Icon size={18} strokeWidth={1.6} />
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#F3F1ED] text-[#1A1A1A]">
+                  <Icon size={18} strokeWidth={1.7} />
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-950">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]">
                     {b.title}
                   </p>
-                  <p className="mt-1 text-[12px] leading-relaxed text-neutral-500">
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-[#6F6C66]">
                     {b.caption}
                   </p>
                 </div>
               </div>
             );
           })}
-
         </div>
       </section>
 
-      {/* =================================================
-          SHOP CONTENT
-      ================================================== */}
-
+      {/* SHOP CONTENT */}
       <section
         id="collection"
-        className="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-16 sm:px-10 lg:px-16 lg:py-20"
+        className="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-12 sm:px-8 lg:px-12 lg:py-16"
       >
-
         {/* HEADER */}
-
-        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-neutral-200 pb-8 sm:flex-row sm:items-end">
-
+        <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#EFECE6] pb-6 sm:flex-row sm:items-end">
           <div>
-
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-px w-8 bg-[#B8955B]" />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#B8955B] sm:text-[11px]">
-                Discover Something Special
-              </p>
-            </div>
-
-            <h2 className="text-balance font-serif text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium leading-[1.05] tracking-[-0.02em] text-neutral-950">
-              All
-              <span className="ml-2 italic text-neutral-500">
-                Fragrances
-              </span>
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#6F6C66]">
+              Discover Something Special
+            </p>
+            <h2 className="mt-2 text-[clamp(1.6rem,3.2vw,2.35rem)] font-semibold leading-tight tracking-[-0.025em] text-[#1A1A1A]">
+              All Fragrances
             </h2>
-
-            <p className="mt-3 max-w-xl text-sm font-light leading-7 text-neutral-500">
+            <p className="mt-2 max-w-xl text-[14px] leading-6 text-[#6F6C66]">
               Browse our available collection and find a fragrance that
               matches your personality.
             </p>
-
           </div>
 
           {!loading && !error && (
-            <div className="flex items-center gap-3 self-start rounded-full border border-neutral-200 bg-white px-4 py-2 sm:self-auto">
-              <span className="font-serif text-lg font-medium text-neutral-950">
+            <div className="flex items-center gap-2 self-start rounded-lg border border-[#E5E0D8] bg-white px-4 py-2 sm:self-auto">
+              <span className="text-[15px] font-semibold text-[#1A1A1A]">
                 {filteredProducts.length}
               </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-500">
+              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#6F6C66]">
                 {filteredProducts.length === 1 ? "Fragrance" : "Fragrances"}
               </span>
             </div>
           )}
-
         </div>
 
         {/* SIDEBAR + GRID */}
-
-        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
-
+        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
           <FilterSidebar
             products={products}
             categories={categories}
@@ -951,30 +861,26 @@ export default function ShopPage() {
           />
 
           <div className="min-w-0">
-
             {/* TOOLBAR */}
-
-            <div className="mb-5 flex flex-col justify-between gap-4 rounded-2xl border border-neutral-200 bg-white px-5 py-4 sm:flex-row sm:items-center">
-
+            <div className="mb-5 flex flex-col justify-between gap-4 rounded-xl border border-[#E5E0D8] bg-white px-4 py-3.5 sm:flex-row sm:items-center">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-700">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#1A1A1A]">
                   {loading
                     ? "Loading your collection..."
                     : `Showing ${visibleProducts.length} of ${filteredProducts.length} fragrances`}
                 </p>
 
                 {!loading && (
-                  <p className="mt-1 text-[11px] text-neutral-500">
+                  <p className="mt-0.5 text-[12px] text-[#6F6C66]">
                     Explore and discover your next signature scent.
                   </p>
                 )}
               </div>
 
-              <div className="flex items-center gap-3">
-
+              <div className="flex items-center gap-2.5">
                 <label
                   htmlFor="sort-products"
-                  className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500"
+                  className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-[#6F6C66]"
                 >
                   Sort By
                 </label>
@@ -984,7 +890,7 @@ export default function ShopPage() {
                     id="sort-products"
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="h-10 w-full appearance-none rounded-xl border border-neutral-200 bg-white pl-3.5 pr-9 text-sm text-neutral-900 outline-none transition focus:border-[#B8955B] focus:ring-4 focus:ring-[#B8955B]/15 sm:min-w-[175px]"
+                    className="h-10 w-full appearance-none rounded-lg border border-[#E5E0D8] bg-white pl-3.5 pr-9 text-sm text-[#1A1A1A] outline-none transition focus:border-[#1A1A1A] focus:ring-4 focus:ring-[#1A1A1A]/10 sm:min-w-[175px]"
                   >
                     <option value="newest">Newest First</option>
                     <option value="oldest">Oldest First</option>
@@ -995,20 +901,16 @@ export default function ShopPage() {
 
                   <ChevronDown
                     size={14}
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#8A8680]"
                   />
                 </div>
-
               </div>
-
             </div>
 
             {/* ACTIVE FILTERS */}
-
             {!loading && !error && activeFilterCount > 0 && (
-              <div className="mb-6 flex flex-wrap items-center gap-2">
-
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
+              <div className="mb-5 flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#6F6C66]">
                   Active:
                 </span>
 
@@ -1016,7 +918,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-700 transition-colors hover:border-[#B8955B] hover:text-[#B8955B]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E0D8] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#1A1A1A] transition-colors hover:bg-[#F3F1ED]"
                   >
                     Search: {searchQuery}
                     <X size={12} />
@@ -1027,7 +929,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedCategory("All")}
-                    className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-700 transition-colors hover:border-[#B8955B] hover:text-[#B8955B]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E0D8] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#1A1A1A] transition-colors hover:bg-[#F3F1ED]"
                   >
                     {formatLabel(selectedCategory)}
                     <X size={12} />
@@ -1038,7 +940,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedGender("All")}
-                    className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-700 transition-colors hover:border-[#B8955B] hover:text-[#B8955B]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E0D8] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#1A1A1A] transition-colors hover:bg-[#F3F1ED]"
                   >
                     {selectedGender}
                     <X size={12} />
@@ -1049,7 +951,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setMaxPriceFilter(null)}
-                    className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-700 transition-colors hover:border-[#B8955B] hover:text-[#B8955B]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E0D8] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#1A1A1A] transition-colors hover:bg-[#F3F1ED]"
                   >
                     Up to {formatPrice(activePriceLimit)}
                     <X size={12} />
@@ -1059,18 +961,16 @@ export default function ShopPage() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="ml-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B8955B] transition-colors hover:text-neutral-950"
+                  className="ml-1 text-[11px] font-medium text-[#6F6C66] underline decoration-[#C9C3B8] underline-offset-2 transition-colors hover:text-[#1A1A1A]"
                 >
                   Clear All
                 </button>
-
               </div>
             )}
 
             {/* LOADING */}
-
             {loading && (
-              <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <ProductSkeleton key={i} />
                 ))}
@@ -1078,35 +978,31 @@ export default function ShopPage() {
             )}
 
             {/* ERROR */}
-
             {!loading && error && (
-              <div className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-2xl border border-neutral-200 bg-[#F8F5EF] px-6 py-16 text-center">
-
+              <div className="mx-auto flex max-w-lg flex-col items-center justify-center rounded-xl border border-[#E5E0D8] bg-[#FAF9F7] px-6 py-14 text-center">
                 <div className="grid h-14 w-14 place-items-center rounded-full bg-red-50 text-red-500">
-                  <X size={22} strokeWidth={1.6} />
+                  <X size={22} strokeWidth={1.7} />
                 </div>
 
-                <h3 className="mt-5 font-serif text-xl font-medium text-neutral-950">
+                <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#1A1A1A]">
                   Products Could Not Be Loaded
                 </h3>
 
-                <p className="mt-2 max-w-md text-sm leading-7 text-neutral-500">
+                <p className="mt-2 max-w-md text-sm leading-7 text-[#6F6C66]">
                   {error}
                 </p>
 
                 <button
                   type="button"
                   onClick={loadProducts}
-                  className="mt-6 rounded-full bg-neutral-950 px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-[#B8955B]"
+                  className="mt-6 rounded-lg bg-[#1A1A1A] px-6 py-3 text-[12px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#333333]"
                 >
                   Try Again
                 </button>
-
               </div>
             )}
 
             {/* EMPTY */}
-
             {!loading && !error && filteredProducts.length === 0 && (
               <EmptyState
                 hasProducts={products.length > 0}
@@ -1115,11 +1011,9 @@ export default function ShopPage() {
             )}
 
             {/* GRID */}
-
             {!loading && !error && filteredProducts.length > 0 && (
               <>
-                <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
-
+                <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
                   {visibleProducts.map((product, index) => {
                     const id = product._id || product.id || product.slug || index;
                     return (
@@ -1133,20 +1027,15 @@ export default function ShopPage() {
                       />
                     );
                   })}
-
                 </div>
 
                 {/* LOAD MORE */}
-
                 {visibleCount < filteredProducts.length && (
-                  <div className="mt-14 text-center">
-
+                  <div className="mt-12 text-center">
                     <button
                       type="button"
-                      onClick={() =>
-                        setVisibleCount((c) => c + 9)
-                      }
-                      className="group inline-flex items-center justify-center gap-3 rounded-full bg-neutral-950 px-8 py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#B8955B] sm:text-[11px]"
+                      onClick={() => setVisibleCount((c) => c + 9)}
+                      className="group inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#1A1A1A] px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#333333]"
                     >
                       Load More Products
                       <ArrowRight
@@ -1155,65 +1044,49 @@ export default function ShopPage() {
                       />
                     </button>
 
-                    <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
+                    <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#8A8680]">
                       Showing {visibleProducts.length} of{" "}
                       {filteredProducts.length} products
                     </p>
-
                   </div>
                 )}
 
                 {/* END OF COLLECTION */}
-
                 {visibleCount >= filteredProducts.length &&
                   filteredProducts.length > 9 && (
-                    <div className="mt-14 flex items-center justify-center gap-3">
-                      <span className="h-px w-10 bg-[#B8955B]" />
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#B8955B]">
+                    <div className="mt-12 flex items-center justify-center gap-3">
+                      <span className="h-px w-8 bg-[#C9C3B8]" />
+                      <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#6F6C66]">
                         End Of Collection
                       </p>
-                      <span className="h-px w-10 bg-[#B8955B]" />
+                      <span className="h-px w-8 bg-[#C9C3B8]" />
                     </div>
                   )}
               </>
             )}
-
           </div>
         </div>
       </section>
 
-      {/* =================================================
-          BOTTOM DARK CTA (matches Footer)
-      ================================================== */}
+      {/* BOTTOM CTA (KoravaLAB warm stone) */}
+      <section className="border-t border-[#EFECE6] bg-[#F3F1ED] px-5 py-16 text-center sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-2xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#6F6C66]">
+            Khaas Fragrance
+          </p>
 
-      <section className="relative overflow-hidden bg-[#14120F] px-5 py-20 text-center sm:px-10 lg:py-24">
-
-        <div className="relative mx-auto max-w-2xl">
-
-          <div className="mb-5 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#B8955B]" />
-            <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-[#B8955B] sm:text-[11px]">
-              Khaas Fragrance
-            </p>
-            <span className="h-px w-8 bg-[#B8955B]" />
-          </div>
-
-          <h2 className="text-balance font-serif text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.1] tracking-[-0.02em] text-white">
-            Every Scent Tells
-            <span className="block italic text-neutral-400">
-              A Story.
-            </span>
+          <h2 className="mt-3 text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-tight tracking-[-0.025em] text-[#1A1A1A]">
+            Every Scent Tells A Story.
           </h2>
 
-          <p className="mx-auto mt-6 max-w-xl text-sm font-light leading-7 text-neutral-400 sm:text-base sm:leading-8">
-            Discover a fragrance that reflects who you are. Make every
-            moment memorable with a scent that leaves a lasting
-            impression.
+          <p className="mx-auto mt-3.5 max-w-xl text-[14px] leading-7 text-[#6F6C66] sm:text-[15px]">
+            Discover a fragrance that reflects who you are. Make every moment
+            memorable with a scent that leaves a lasting impression.
           </p>
 
           <Link
             href="/shop"
-            className="group mt-10 inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-950 transition-colors duration-300 hover:bg-[#B8955B] hover:text-white sm:text-[11px]"
+            className="group mt-8 inline-flex items-center gap-2.5 rounded-lg bg-[#1A1A1A] px-8 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#333333]"
           >
             Explore Our Collection
             <ArrowRight
@@ -1221,11 +1094,8 @@ export default function ShopPage() {
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
-
         </div>
-
       </section>
-
     </main>
   );
 }
