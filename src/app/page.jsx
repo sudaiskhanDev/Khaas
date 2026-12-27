@@ -11,23 +11,6 @@ export default function Home() {
       {/* <NavBar /> */}
       <Hero />
       <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-    
-
-     
       <About />
       <Footer />
     </main>
