@@ -25,30 +25,7 @@ export default function Home() {
       <LatestProducts />
       <LatestProducts />
       <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
-      <LatestProducts />
+    
 
      
       <About />
