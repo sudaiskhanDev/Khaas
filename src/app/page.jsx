@@ -12,6 +12,72 @@ export default function Home() {
       <Hero />
   
       <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
+      <LatestProducts />
       <About />
       <Footer />
     </main>
